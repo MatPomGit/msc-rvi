@@ -291,7 +291,7 @@ Before confirmation, record numeric thresholds, sample-size justification, datas
 partitions, exact baseline revisions and the analysis implementation in an immutable
 protocol release. No confirmation data may be used to tune these choices.
 
-Manuscript: [paper 03](../../papers/paper03/manuscript.tex).
+Manuscript: [paper 03](../../manuscripts/MSC-RVI-P03/main.tex).
 Publication boundaries: [research program](../README.md).
 
 ## Literature-derived humanoid ablation (unfrozen)

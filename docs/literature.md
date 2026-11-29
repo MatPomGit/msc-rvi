@@ -318,7 +318,7 @@ analysis, explicit multiplicity plan, and independent confirmation split.
 
 ## DOI, novelty and evidence release gate
 
-Before inserting citations into `papers/references.bib` or promoting a claim:
+Before inserting citations into `manuscripts/references.bib` or promoting a claim:
 
 1. Verify the DOI resolves to the **same title, authors, venue and year**;
    record a stable publisher/preprint URL and date of verification.

@@ -10,7 +10,7 @@ Use the editorial [literature audit and evidence gates](../../docs/literature.md
 and [study protocols](../../experiments/README.md) before citing or adapting.
 The drafts are stored outside the MkDocs staging tree. Bibliographic labels
 are local to each draft. Review and verify each DOI before transferring entries
-to `papers/references.bib`. Do not overwrite these reference copies during
+to `manuscripts/references.bib`. Do not overwrite these reference copies during
 editing; create curated changes in the canonical documentation instead.
 
 Original user-upload SHA-256:
@@ -32,7 +32,7 @@ All four archival drafts remain byte-for-byte unchanged.
 Run `python scripts/audit_literature.py --catalog --output results/literature_work_catalog.json`.
 The 22 checked-metadata DOI records reside in `verified_doi_metadata.json` with
 review date and source URLs. Catalogued unverified DOI strings and provisional
-DOI-free items **must not** be copied into `papers/references.bib` or cited
+DOI-free items **must not** be copied into `manuscripts/references.bib` or cited
 as verified primary evidence. Duplicate DOI mentions are grouped across studies.
 
 The [critical prior-art appraisal](../../docs/prior-art-critical.md) distinguishes

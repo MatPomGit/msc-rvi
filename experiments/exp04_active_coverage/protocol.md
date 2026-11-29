@@ -72,7 +72,7 @@ Before confirmation, record numeric thresholds, sample-size justification, datas
 partitions, exact baseline revisions and the analysis implementation in an immutable
 protocol release. No confirmation data may be used to tune these choices.
 
-Manuscript: [paper 04](../../papers/paper04/manuscript.tex).
+Manuscript: [paper 04](../../manuscripts/MSC-RVI-P04/main.tex).
 Publication boundaries: [research program](../README.md).
 
 ## Updated comparator requirement (2026-10-28)

@@ -8,7 +8,7 @@ repository:
   software_version: 1.22.2
   shared_code_root: src/rvi
   experiment_root: experiments
-  manuscript_root: papers
+  manuscript_root: manuscripts
   research_programme: experiments/README.md
   plan: AUTOPILOT_PLAN.md
   documentation: mkdocs.yml

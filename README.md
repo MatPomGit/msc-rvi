@@ -42,7 +42,7 @@ reuse limitations.
 - `config/`: neutral configuration templates, not device credentials.
 - `simulation/`: scenario fixtures and planar geometric worlds.
 - `experiments/exp01_...exp08_/`: eight prospective research protocols, not completed studies.
-- `papers/paper01/...paper08/`: candidate manuscripts and citation material, not publication evidence.
+- `manuscripts/MSC-RVI-P01/...MSC-RVI-P08/`: candidate manuscripts and citation material, not publication evidence.
 - `datasets/`: data governance; large/raw/private datasets live outside Git.
 - `tests/`: offline unit, integration and fixture checks.
 - `docs/`: architecture, methodology, safety and reproducibility.
