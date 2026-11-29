@@ -1,0 +1,41 @@
+# Structured snapshot of the public, prospective RVI protocol.
+# Source: https://github.com/MatPomGit/arc-rvi/blob/3fa18a0e6e40883fd4fe0837c64ec8cc1bbf0649/experiments/exp01_benchmark/protocol.md
+# Protocol version: 1.3.0. Source license: Apache-2.0; see source repository LICENSE.
+# Core contrast only; exploratory additions remain in the pinned source. No data or approvals inferred.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-RVI-P01",
+  "study_type": "simulation",
+  "research_question": "Does scenario diversity expose a larger loss of task success than nominal testing?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Challenge conditions cause different success degradation across the two frozen methods.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Use a nominal condition and a crossed challenge design: geometry family, occlusion, illumination and clutter. Define measurable levels in the simulator configuration, including visible surface fraction, light intensity and obstacle density. Use equal condition weights, independent scene draws and paired scenario seeds across methods. Reserve complete geometry families for confirmation; repeated seeds from one geometry remain in the same partition. Compare a fixed shot list, greedy coverage with a separate route, and the existing distance-penalized greedy baseline. Give each method the same candidate generator, observations, motion constraints and mission budget. For the planning-only benchmark, supply the correct target to every method and label identity assignment as controlled. Do not infer localization performance from these runs. Record any oracle information. An undocumented random sampler is not an acceptable experimental baseline.",
+    "unit_of_analysis": "a generated scene instance, grouped by geometry family",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Difference in nominal-to-challenge success degradation",
+      "unit": null,
+      "definition": "Define task success as correct target assignment, required valid coverage achieved, no collision or interlock violation, and completion within the frozen budget. Freeze the coverage threshold, quality tests and budget after the pilot. Success degradation is nominal success proportion minus challenge success proportion, in percentage points. Negative values are possible and must be retained. Also report each condition separately, route length, runtime and failure category."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "The independent unit is a generated scene instance, grouped by geometry family. Seeds are paired computational replicates, not independent physical objects. Estimate the paired difference in degradation with a family-clustered interval. Method-by-condition interactions and ranking changes are secondary analyses. If too few families support cluster inference, report descriptive estimates only. Before confirmation, implement scenario generation, simulator ground truth and all baselines; verify collision and coverage calculations on known geometries. A fixture suite can check the analysis pipeline but cannot establish simulator robustness."
+    ],
+    "validation": "Apply the [shared analysis plan](../analysis/README.md) and [run-record contract](../../docs/reproducibility.md). Retain failures and deviations. Before confirmation, record numeric thresholds, sample-size justification, dataset partitions, exact baseline revisions and the analysis implementation in an immutable protocol release. No confirmation data may be used to tune these choices. Manuscript: [paper 01](../../papers/paper01/manuscript.tex). Publication boundaries: [research program](../README.md)."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
