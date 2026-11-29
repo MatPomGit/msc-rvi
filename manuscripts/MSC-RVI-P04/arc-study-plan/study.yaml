@@ -1,0 +1,41 @@
+# Structured snapshot of the public, prospective RVI protocol.
+# Source: https://github.com/MatPomGit/arc-rvi/blob/3fa18a0e6e40883fd4fe0837c64ec8cc1bbf0649/experiments/exp04_active_coverage/protocol.md
+# Protocol version: 1.1.2. Source license: Apache-2.0; see source repository LICENSE.
+# Core contrast only; exploratory additions remain in the pinned source. No data or approvals inferred.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-RVI-P04",
+  "study_type": "methods",
+  "research_question": "Does uncertainty-guided next-view selection reach a fixed coverage target at lower acquisition cost than a frozen next-best-view reference?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Uncertainty-guided selection reduces budget-capped acquisition time at the frozen coverage threshold.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Use held-out shape families, controlled initial visible fractions and several occluder arrangements. Keep the true surface available only to the evaluator. Compare a static path, nearest unseen estimated surface, a specified geometric next-best-view method and uncertainty-guided selection. Freeze the reference acquisition function and its implementation before confirmation. Ablate uncertainty weighting and online surface updates independently. Keep uncertainty calibration data separate from evaluation shapes and sessions.",
+    "unit_of_analysis": "a shape/occlusion instance, clustered by shape family",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Budget-capped acquisition time",
+      "unit": null,
+      "definition": "The primary endpoint is budget-capped time to first reach the true valid-coverage threshold. Use elapsed acquisition and movement time, not a freely weighted cost. For runs that never reach the target, assign the full time budget and record failure. This capped measure is a resource endpoint; it is not uncensored completion time. Report success probability, accepted view count and travelled distance separately. Freeze threshold and budget after pilot sensitivity analysis. Compute true coverage from reference geometry. Log estimated online coverage separately to quantify premature stopping. Reaching an estimated threshold without reaching the true threshold is failure. Report uncertainty calibration against a defined surface-error event on held-out data."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "The independent unit is a shape/occlusion instance, clustered by shape family. Pair initial observations and noise streams across methods where causally compatible. Estimate paired capped-time differences with clustered intervals; give success and final coverage to interpret budget-capped failures. Before confirmation, check that hidden geometry cannot enter the planner, define physical reference-scan registration uncertainty, and validate stopping logic. Do not equate a heuristic score with epistemic uncertainty without a defined model."
+    ],
+    "validation": "Apply the [shared analysis plan](../analysis/README.md) and [run-record contract](../../docs/reproducibility.md). Retain failures and deviations. Before confirmation, record numeric thresholds, sample-size justification, dataset partitions, exact baseline revisions and the analysis implementation in an immutable protocol release. No confirmation data may be used to tune these choices. Manuscript: [paper 04](../../papers/paper04/manuscript.tex). Publication boundaries: [research program](../README.md)."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

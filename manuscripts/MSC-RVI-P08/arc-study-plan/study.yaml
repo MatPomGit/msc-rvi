@@ -1,0 +1,41 @@
+# Structured snapshot of the public, prospective RVI protocol.
+# Source: https://github.com/MatPomGit/arc-rvi/blob/3fa18a0e6e40883fd4fe0837c64ec8cc1bbf0649/experiments/exp08_field_validation/protocol.md
+# Protocol version: 1.1.1. Source license: Apache-2.0; see source repository LICENSE.
+# Core contrast only; exploratory additions remain in the pinned source. No data or approvals inferred.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-RVI-P08",
+  "study_type": "empirical",
+  "research_question": "Is autonomous documentation non-inferior to standardized manual documentation in valid coverage, while changing variability, duration or intervention requirements?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Autonomous coverage is no lower than manual coverage minus the justified non-inferiority margin.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Use an object/session crossover with randomized balanced method order. Compare manual acquisition using the same required shot list, a static robot plan when feasible, and the integrated autonomous workflow. Use the same camera and quality criteria where feasible; record unavoidable setup differences. Cross several operators with several objects and sessions. Prevent operators from seeing earlier results before their own acquisition. Assign coded acquisition packages to assessors blinded to method where possible. Remove method metadata and randomize package order. Record whether blinding was successful. Obtain independent duplicate ratings for a predeclared subset and report agreement under a frozen adjudication rule.",
+    "unit_of_analysis": "an object/session block; operators and repeated images are crossed or nested factors",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Valid coverage non-inferiority",
+      "unit": null,
+      "definition": "The primary endpoint is the paired difference in valid required-region proportion: autonomous minus manual. Required regions have equal weight in this study's shot list; this endpoint differs from mesh-area coverage in studies 03, 04, 06 and 07. Freeze an absolute non-inferiority margin with task-based justification before collection. Claim non-inferiority only if the lower bound of the predeclared 95% interval exceeds minus that margin. Do not choose the margin from confirmation results. Timeouts, interventions and incomplete packages remain in the assigned-method analysis. Report valid regions actually acquired, mission completion, human intervention count and duration. A separate complete-case analysis is a sensitivity analysis only."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "The independent unit is an object/session block; operators and repeated images are crossed or nested factors. Plan sample size for the margin and clustering after the pilot. Use a paired model that accounts for object, operator and period effects; freeze the exact model and missing-data rules before confirmation. Requires an integrated physical system, an approved operating procedure, data rights and an institutional determination of applicable human-participant requirements before operator recruitment. The main inference concerns end-to-end documentation, not the mechanistic effects assigned to earlier papers."
+    ],
+    "validation": "Apply the [shared analysis plan](../analysis/README.md) and [run-record contract](../../docs/reproducibility.md). Retain failures and deviations. Before confirmation, record numeric thresholds, sample-size justification, dataset partitions, exact baseline revisions and the analysis implementation in an immutable protocol release. No confirmation data may be used to tune these choices. Manuscript: [paper 08](../../papers/paper08/manuscript.tex). Publication boundaries: [research program](../README.md)."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

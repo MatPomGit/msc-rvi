@@ -1,0 +1,41 @@
+# Structured snapshot of the public, prospective RVI protocol.
+# Source: https://github.com/MatPomGit/arc-rvi/blob/3fa18a0e6e40883fd4fe0837c64ec8cc1bbf0649/experiments/exp03_viewpoint_planning/protocol.md
+# Protocol version: 1.1.13. Source license: Apache-2.0; see source repository LICENSE.
+# Core contrast only; exploratory additions remain in the pinned source. No data or approvals inferred.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-RVI-P03",
+  "study_type": "methods",
+  "research_question": "Does joint view and route selection increase valid surface coverage under a common mission budget compared with decoupled coverage and routing?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Joint planning increases valid coverage relative to decoupled planning at the same mission budget.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Vary object geometry, passage width, camera reach and permitted stance locations. Express dimensions in metres and joint limits in radians. Use geometry families held out from parameter tuning, with paired scenes and starts across methods. Compare fixed shot order, nearest-neighbour travel, greedy set cover followed by a route heuristic, and joint view/path planning. Name the actual route heuristic; do not describe a heuristic as an exact travelling-salesperson solver. The existing planar greedy planner is an additional low-information reference. Ablate kinematic feasibility and travel cost one at a time.",
+    "unit_of_analysis": "an object/environment instance, clustered by geometry family",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Valid surface coverage",
+      "unit": null,
+      "definition": "The primary endpoint is area-weighted valid coverage at the frozen mission deadline. A covered triangle must meet line-of-sight, distance, incidence and image-quality requirements. Count overlapping views once. Use the common surface definition in [the analysis plan](../analysis/README.md). Count unsuccessful missions in the primary denominator. For a collision or stability violation, retain only coverage accepted before termination; also report an all-zero failure sensitivity analysis and violation rate. Never score an unexecuted planned view as acquired coverage. Planning timeout consumes the same mission budget. Report executed distance, planning latency, infeasible proposals and success separately."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "The independent unit is an object/environment instance, clustered by geometry family. Estimate paired coverage differences; use family-clustered intervals. Cost-coverage curves are secondary and must use predeclared budgets. Freeze the camera model, collision margin, stability criterion, timing model and budget before confirmation. Validate each with analytic test scenes. Whole-body claims require a verified articulated model; planar fixtures are insufficient."
+    ],
+    "validation": "Apply the [shared analysis plan](../analysis/README.md) and [run-record contract](../../docs/reproducibility.md). Retain failures and deviations. Before confirmation, record numeric thresholds, sample-size justification, dataset partitions, exact baseline revisions and the analysis implementation in an immutable protocol release. No confirmation data may be used to tune these choices. Manuscript: [paper 03](../../papers/paper03/manuscript.tex). Publication boundaries: [research program](../README.md)."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

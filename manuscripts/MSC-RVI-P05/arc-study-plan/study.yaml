@@ -1,0 +1,41 @@
+# Structured snapshot of the public, prospective RVI protocol.
+# Source: https://github.com/MatPomGit/arc-rvi/blob/3fa18a0e6e40883fd4fe0837c64ec8cc1bbf0649/experiments/exp05_repeatability/protocol.md
+# Protocol version: 1.1.1. Source license: Apache-2.0; see source repository LICENSE.
+# Core contrast only; exploratory additions remain in the pinned source. No data or approvals inferred.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-RVI-P05",
+  "study_type": "empirical",
+  "research_question": "Does motion-state-conditioned capture reduce repeat-acquisition position error relative to a fixed settling-delay reference?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Motion-state-conditioned capture reduces within-block position dispersion relative to fixed-delay capture.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Use randomized blocks crossing object, camera pose, approach direction and motion state. Compare capture during permitted movement, immediate capture after stopping, a fixed settling delay and a motion-state-conditioned trigger. Hold optics, exposure, scene and target pose constant within each block. Randomize method order; log temperature, time since startup and approach history. Separate trigger development from confirmation sessions. Obtain camera pose from an independent reference system, not the same estimator used by the trigger. Synchronize reference and image timestamps and quantify reference uncertainty. A physical procedure must specify permitted motion, interlocks and stop authority.",
+    "unit_of_analysis": "a separately initialized acquisition session",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Within-block position dispersion",
+      "unit": null,
+      "definition": "The primary endpoint is the root mean square distance, in metres, of repeated camera positions from their within-block centroid. This measures precision, not absolute accuracy. Define a fixed number of approaches per block before collection. Report orientation repeatability in degrees, signed pose bias against the requested pose, focus variation and settling time as secondary endpoints. A missing capture has no position error value. Record it as a capture failure and report completion separately. Exclude incomplete blocks only under the predeclared missingness rule; include a sensitivity analysis for method-related dropout. Do not describe a method as more repeatable solely because unstable trials disappeared."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "The independent replication unit is a separately initialized acquisition session. Approaches and images are nested within session/object blocks. Compare block-level repeatability between paired methods using session-clustered intervals; a mixed-effects sensitivity model may include object and session effects. Freeze reference resolution, trigger thresholds, settling delay, repeats and session count after a separate pilot. Simulation can test noise models but cannot replace physical repeatability measurements."
+    ],
+    "validation": "Apply the [shared analysis plan](../analysis/README.md) and [run-record contract](../../docs/reproducibility.md). Retain failures and deviations. Before confirmation, record numeric thresholds, sample-size justification, dataset partitions, exact baseline revisions and the analysis implementation in an immutable protocol release. No confirmation data may be used to tune these choices. Manuscript: [paper 05](../../papers/paper05/manuscript.tex). Publication boundaries: [research program](../README.md)."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
