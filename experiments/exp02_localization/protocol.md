@@ -61,7 +61,7 @@ target requests and independently held evaluator correspondence. These
 proxies are **not** appearance embeddings or full spatial-visual fusion;
 the protocol's main hypothesis remains untested.
 
-Manuscript: [paper 02](../../papers/paper02/manuscript.tex).
+Manuscript: [paper 02](../../manuscripts/MSC-RVI-P02/main.tex).
 Publication boundaries: [research program](../README.md).
 
 ## Grouped exploratory factor pilot

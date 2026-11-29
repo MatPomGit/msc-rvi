@@ -73,7 +73,7 @@ Before confirmation, record numeric thresholds, sample-size justification, datas
 partitions, exact baseline revisions and the analysis implementation in an immutable
 protocol release. No confirmation data may be used to tune these choices.
 
-Manuscript: [paper 07](../../papers/paper07/manuscript.tex).
+Manuscript: [paper 07](../../manuscripts/MSC-RVI-P07/main.tex).
 Publication boundaries: [research program](../README.md).
 
 ## Literature-derived fidelity and bias audit

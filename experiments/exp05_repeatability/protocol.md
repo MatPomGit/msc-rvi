@@ -72,7 +72,7 @@ Before confirmation, record numeric thresholds, sample-size justification, datas
 partitions, exact baseline revisions and the analysis implementation in an immutable
 protocol release. No confirmation data may be used to tune these choices.
 
-Manuscript: [paper 05](../../papers/paper05/manuscript.tex).
+Manuscript: [paper 05](../../manuscripts/MSC-RVI-P05/main.tex).
 Publication boundaries: [research program](../README.md).
 
 ## Vehicle-part return-visit repeatability (prospective, 2026-10-28)
