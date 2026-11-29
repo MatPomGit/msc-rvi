@@ -119,3 +119,8 @@ Przed zadaniem przeczytaj ten plik i właściwe lokalne `AGENTS.md`, jeśli istn
 ### Dodatkowa dyscyplina reprodukowalności (2026-10-31)
 - Przed formułowaniem twierdzeń naukowych, analizą nowych wyników, zmianą protokołu lub planowaniem publikacji czytaj [klasy dowodów i checklistę reprodukowalności](docs/research/reproducibility.md). Dotychczasowe protokoły, bariery etyczne, fizyczne i kontrola wersji mają pierwszeństwo.
 - Dokumentuj decyzje i dowody w istniejących rejestrach, nie w nowym ledgerze. Potwierdzaj wyniki dokładnym SHA, nie przypisuj empirycznego statusu testom syntetycznym.
+
+### Runbook (obowiązkowy)
+Utrzymuj [runbook](docs/runbook.md) jako kanoniczną instrukcję operacyjną. Aktualizuj go w tym samym PR co zmiana poleceń, środowiska lub procedur awaryjnych; nie usuwaj ani nie duplikuj.
+
+KISS: wybieraj najprostszą architekturę i obsługę spełniającą wymagania. Nie dodawaj warstw, usług, frameworków, zależności, konfiguracji ani katalogów na zapas. Uzasadniaj dodatkową złożoność; testy nie blokują uzasadnionych katalogów.
