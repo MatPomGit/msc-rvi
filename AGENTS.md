@@ -121,4 +121,6 @@ Przed zadaniem przeczytaj ten plik i właściwe lokalne `AGENTS.md`, jeśli istn
 - Dokumentuj decyzje i dowody w istniejących rejestrach, nie w nowym ledgerze. Potwierdzaj wyniki dokładnym SHA, nie przypisuj empirycznego statusu testom syntetycznym.
 
 ### Runbook (obowiązkowy)
-Utrzymuj [runbook](docs/operations/runbook.md) jako kanoniczną instrukcję operacyjną. Aktualizuj go w tym samym PR co zmiana poleceń, środowiska lub procedur awaryjnych; nie usuwaj ani nie duplikuj.
+Utrzymuj [runbook](docs/runbook.md) jako kanoniczną instrukcję operacyjną. Aktualizuj go w tym samym PR co zmiana poleceń, środowiska lub procedur awaryjnych; nie usuwaj ani nie duplikuj.
+
+KISS: wybieraj najprostszą architekturę i obsługę spełniającą wymagania. Nie dodawaj warstw, usług, frameworków, zależności, konfiguracji ani katalogów na zapas. Uzasadniaj dodatkową złożoność; testy nie blokują uzasadnionych katalogów.

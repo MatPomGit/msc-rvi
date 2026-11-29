@@ -34,7 +34,7 @@ jobs:
         run: python -m compileall -q src scripts tests
       - name: Offline software regression tests
         run: |
-          test -s docs/operations/runbook.md
+          test -s docs/runbook.md
           python scripts/validate.py
 
   pilot:
