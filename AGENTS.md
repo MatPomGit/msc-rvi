@@ -43,7 +43,7 @@ Przed zadaniem przeczytaj ten plik i właściwe lokalne `AGENTS.md`, jeśli istn
 - Rejestruj pełny SHA, stan drzewa, wersje, wejścia, hashe, seed, kalibrację, jednostki, niepewność i wszystkie próby nieudane.
 - Zapisuj skrypty, raporty i wyniki badań w repozytorium zgodnie z [zasadami archiwizacji](docs/reproducibility.md#research-artifact-retention); chroń dane zastrzeżone.
 - Zamrażaj pytania, estymandy, metody, progi, jednostki i reguły braków przed badaniem potwierdzającym.
-- Nie fabrykuj wyników, cytowań i akceptacji. Osiem folderów `papers/` to kandydaci, nie osiem ukończonych publikacji.
+- Nie fabrykuj wyników, cytowań i akceptacji. Osiem folderów `manuscripts/` to kandydaci, nie osiem ukończonych publikacji.
 - Przed eksperymentem przeczytaj [metodologię](docs/methodology.md), [reprodukowalność](docs/reproducibility.md), protokół `experiments/expXX_*/protocol.md` oraz [plan analizy](experiments/analysis/README.md).
 - Przy literaturze przeczytaj [kontrolę źródeł](docs/literature.md) i odpowiednią zawartość `research/literature/`.
 - Przy pracach nad autem i zderzakiem przeczytaj [kontrakt misji](docs/vehicle-inspection-missions.md) oraz powiązane kryteria zdjęć.

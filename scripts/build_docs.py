@@ -41,7 +41,7 @@ def publication_sources(root: Path) -> dict[str, str]:
             raise ValueError("Malformed publication manifest")
         source_path = safe_relative(source.strip())
         dest_path = safe_relative(destination.strip())
-        if not (source_path.parts[0] in {"docs", "experiments", "papers"}
+        if not (source_path.parts[0] in {"docs", "experiments", "manuscripts"}
                 or source_path.parts[:2] == ("website", "content")):
             raise ValueError(f"Non-public source directory: {source_path}")
         if (source_path.parts[:2] == ("docs", "development")
