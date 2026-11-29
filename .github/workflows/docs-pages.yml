@@ -33,7 +33,9 @@ jobs:
       - name: Compile all Python sources
         run: python -m compileall -q src scripts tests
       - name: Offline software regression tests
-        run: python scripts/validate.py
+        run: |
+          test -s docs/operations/runbook.md
+          python scripts/validate.py
 
   pilot:
     name: P01 exploratory simulation pilot
