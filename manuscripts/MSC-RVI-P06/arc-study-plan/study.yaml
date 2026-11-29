@@ -1,0 +1,41 @@
+# Structured snapshot of the public, prospective RVI protocol.
+# Source: https://github.com/MatPomGit/arc-rvi/blob/3fa18a0e6e40883fd4fe0837c64ec8cc1bbf0649/experiments/exp06_quality_control/protocol.md
+# Protocol version: 1.1.2. Source license: Apache-2.0; see source repository LICENSE.
+# Core contrast only; exploratory additions remain in the pinned source. No data or approvals inferred.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-RVI-P06",
+  "study_type": "methods",
+  "research_question": "Does quality-guided reacquisition increase valid surface coverage at a fixed mission time compared with quality-triggered retries that do not change viewpoint?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Quality-guided replanning increases valid coverage relative to same-view retries at the same time budget.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Inject controlled focus, exposure and occlusion perturbations in held-out scenes. For physical trials, use measured perturbations within the approved operating envelope. Compare one-shot acquisition, fixed exposure brackets, same-view quality retries and quality-guided viewpoint replanning. Give all methods equal total mission time. Ablate focus, exposure and visibility feedback separately. Calibrate quality thresholds on development images using an independent reference criterion. The evaluator must not simply reuse the policy's own acceptance flag. Freeze processing scale and units for focus and exposure features; thresholds depend on that processing definition.",
+    "unit_of_analysis": "an object/session scene, with paired perturbation schedules",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Valid surface coverage at fixed mission time",
+      "unit": null,
+      "definition": "The primary endpoint is area-weighted coverage whose images pass the frozen independent quality criterion by the deadline. Count a surface element once even after many retries. Report rejected-image rate, false acceptance, retry count, time and unresolved regions. Freeze retry limits, per-action timeouts and stopping policy before confirmation. Retry exhaustion, no reachable replacement view and deadline expiry are recorded failures. A missing or corrupted image contributes no valid coverage. Retain previous valid coverage after an abort and report the abort reason separately. Record every attempt, including failed attempts, to expose resource consumption."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "The independent unit is an object/session scene, with paired perturbation schedules. Estimate paired valid-coverage differences with object/session clustering appropriate to the sampling design. Do not treat retries or frames as independent trials. Before confirmation, verify perturbation strength, evaluator calibration, action timing and retry accounting. The existing threshold helper is not an implemented feedback loop."
+    ],
+    "validation": "Apply the [shared analysis plan](../analysis/README.md) and [run-record contract](../../docs/reproducibility.md). Retain failures and deviations. Before confirmation, record numeric thresholds, sample-size justification, dataset partitions, exact baseline revisions and the analysis implementation in an immutable protocol release. No confirmation data may be used to tune these choices. Manuscript: [paper 06](../../papers/paper06/manuscript.tex). Publication boundaries: [research program](../README.md)."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
