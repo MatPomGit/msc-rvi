@@ -1,0 +1,36 @@
+Source parent revision: 18179fbc3e22270abb241a56a7ea47dfdd419207
+Local revision v1.3.1: version comment and candidate-permutation description only.
+Python 3.13.5; Latexmk 4.86; LuaHBTeX 1.18.0.
+PASS: original R05 SHA-256, 98/98 members and 192/192 scene hashes.
+PASS: 32/32 nested six-view subsets preserve relative order; 32/32 differ from first six shuffled indices.
+PASS: all 3 table environments and both figure environments byte-identical to v1.3.0.
+PASS: clean local anonymous and identified builds, 13 pages each; no overfull boxes or unresolved citations/references.
+PASS: visual inspection of both 13-page montages; detailed page 10 check.
+PASS: anonymous metadata and text; nine unique bibliography link targets; zero embedded attachments.
+PASS: derived evidence reproduction; full original R06 previously checked in CI on v1.3.0, not rerun in local Python.
+NOT_RUN: repository-wide validators and CI on local v1.3.1 (no clone and no remote write).
+Anonymous TeX SHA-256: 6420b74b0e4e4b610fa77aa90d3aa7e7a45e5b9100366063b1b5774375fb3b0f
+Anonymous PDF SHA-256: ed0fac4aed512dc532248046e91bc285c1eb64cb4189ba34283b4d340468460b
+
+Table 1:
+fixed_order 0 30 34 20 0
+greedy_coverage 9 23 38 14 0
+greedy_distance 62 0 22 0 0
+fixed_weight 62 4 18 0 0
+fuzzy_budget 62 4 18 0 0
+feasible_greedy 17 28 39 0 0
+gain_per_cost 70 4 10 0 0
+receding_horizon_2 41 22 21 0 0
+receding_horizon_3 56 24 4 0 0
+Table 2:
+feasible_greedy 23.25 21.0 20.0 26.0 81.3
+gain_per_cost 24.57 26.0 21.0 26.0 97.7
+receding_horizon_2 118.61 124.0 80.0 157.0 91.3
+receding_horizon_3 452.11 401.5 266.75 599.25 95.2
+Table 3:
+1.05 True 29 4 9 16 24 2
+1.4 True 20 0 1 21 0 0
+1.4 False 21 0 0 19 0 2
+Paired counts: {(0, 1): 6, (1, 1): 50, (0, 0): 8, (1, 0): 20}
+Omission range: 10.526315789473685 22.36842105263158
+PASS: all projected manuscript tables, paired outcomes, first-action labels and family omissions.
