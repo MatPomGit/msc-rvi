@@ -25,12 +25,12 @@
 | ED-02 | MINOR | naprawiono | Rycina 2: trzy wyrównane kolumny słupków, liczby poza słupkami, jedna skala 0-84 i czytelna skala szarości. Obejrzano render strony 10. |
 | ED-03 | MINOR | naprawiono | Tabela 2: Q1-Q3; jawna interpolacja liniowa, zachowane wartości. |
 | ED-04 | MINOR | naprawiono | Usunięto oznaczenia roboczej wersji i afiliacji z treści i metadanych. Wersja pozostaje w nazwie źródła i rejestrze wewnętrznym. PDF: author=Anonymous, subject=Robotic visual inspection. |
-| TECH-01 | BLOCKER | otwarta, częściowo wykonana | Czysta kompilacja dokładnych blobów źródła, klasy i ryciny 1 w odizolowanym katalogu: PASS. PDF 13 stron, kontrola wizualna i log PASS. Brakuje jeszcze zweryfikowanego binarnego PDF w ścieżce gałęzi lub odbioru artefaktu z tej rewizji. |
-| TECH-02 | BLOCKER | otwarta, częściowo wykonana | Pełny odczyt 1728 wierszy przypiętego R06 i weryfikacja 192 etykiet: zgodne wszystkie 756 wykonalnych rekordów i dziewięć rozkładów wyników. Oryginalny R05 zweryfikowano wcześniej w Pythonie; pełny tryb surowego R06 w Pythonie pozostaje NOT_RUN. Dodano wykonawczy weryfikator obu archiwów. |
+| TECH-01 | BLOCKER | otwarta, częściowo wykonana | Czysta kompilacja dokładnych blobów źródła, klasy i ryciny 1 w odizolowanym katalogu: PASS. PDF 13 stron, kontrola wizualna i log PASS. CI 47714812864: pełna kompilacja i kontrola identyfikatorów PASS. Zapis PDF zatrzymała wyłącznie kontrola końcowych spacji w generowanym raporcie pdfinfo; poprawiono generator raportu. Odbiór pliku PDF na gałęzi pozostaje do potwierdzenia. |
+| TECH-02 | BLOCKER | naprawiono | CI 47714812864, krok Verify raw archives and build PDF: PASS w Pythonie 3.12.3 dla obu oryginalnych archiwów, wszystkich agregatów referencyjnych, 192 etykiet, tabel 1-3, ryciny 2 i 8 kluczy bibliograficznych. |
 | TECH-03 | BLOCKER | otwarta | Publiczna historia zawiera tytuł i treść. Usunięcie roboczych identyfikatorów z PDF nie zapewnia anonimowości zewnętrznej. Potrzebna udokumentowana decyzja autora o zgodności i akceptowalnym ryzyku przed zgłoszeniem. |
 | TECH-04 | MAJOR | otwarta | Nie ustalono potwierdzonego zestawu autorów, afiliacji, deklaracji i prywatnego kanału przekazania. Nie publikowano identyfikujących źródeł. |
 
-Bilans: 11 naprawionych uwag, 5 pozostaje otwartych, w tym 3 częściowo wykonane. W szczególności nie zamykamy bramek zgłoszeniowych przez samą redakcję.
+Bilans: 12 naprawionych uwag, 4 pozostają otwarte, w tym 2 częściowo wykonane. W szczególności nie zamykamy bramek zgłoszeniowych przez samą redakcję.
 
 ## Odbiór wyników
 
@@ -51,10 +51,10 @@ Lokalne pliki wejściowe w czystym katalogu porównano przez `git hash-object` z
 | oracle-first-action-labels-v1.3.0.tsv | SHA-256 `5f92006f883777f8f50b6920bbe4aee1126cf0d508c20866d83d7cb5b9d27e0c` |
 | verify_v1.3.0.py | Git blob `10ae474e7d1de297934fc13c4f144391ad0c8502` |
 
-Oryginalny R06: commit f2278a3d98b3788772fde7071f3ad6ccd873a060, blob cb03c57cdde885c9e0d53ad9c55819e5b4d41383. R05: ZIP SHA-256 3b3c9d4f5da790be44748d28eeee915561d6480996ae25027396618e15adb8c7; populacja e8cffba110dd20e81f90fd2df7d8f3eb037092663ae4f4ac604eafd790a723c3. Wewnętrzny pakiet pełnych danych może być zbudowany przez `verify_v1.3.0.py --pack`, zgodnie z REPRODUKCJA-v1.3.0.md. Nie został jeszcze odebrany w trybie pełnych surowych danych. Walidatory całego repozytorium i CI: NOT_RUN.
+Oryginalny R06: commit f2278a3d98b3788772fde7071f3ad6ccd873a060, blob cb03c57cdde885c9e0d53ad9c55819e5b4d41383. R05: ZIP SHA-256 3b3c9d4f5da790be44748d28eeee915561d6480996ae25027396618e15adb8c7; populacja e8cffba110dd20e81f90fd2df7d8f3eb037092663ae4f4ac604eafd790a723c3. Wewnętrzny pakiet pełnych danych może być zbudowany przez `verify_v1.3.0.py --pack`, zgodnie z REPRODUKCJA-v1.3.0.md. Pełna weryfikacja surowych danych: PASS (CI 47714812864, Python 3.12.3). Zapis binarny PDF wymaga ponownego przebiegu po korekcie raportu. Walidatory całego repozytorium: NOT_RUN.
 
 ## Wymagania konferencji i decyzja
 
 Sprawdzono oficjalną stronę https://icaisc.eu/ oraz https://www.springer.com/gp/computer-science/lncs/forthcoming-proceedings. Termin 22 grudnia 2026, preferencyjnie około 12 stron, Springer LNAI/LNCS, podwójnie anonimowa recenzja, anonimowy PDF oraz nieanonimowe źródła. Nie stwierdzono jednoznacznego rozstrzygnięcia dopuszczalności wcześniejszego publicznego szkicu. Sam PDF bez jawnych identyfikatorów nie rozwiązuje tego problemu.
 
-Rekomendacja dla autora: utrzymać wąską eksploracyjną tezę, zakończyć pełną reprodukcję na niezmienionych danych i przygotować osobny prywatny pakiet nieanonimowy dopiero po potwierdzeniu autorstwa i zasad dystrybucji. Nie wysyłać zgłoszenia przy otwartych bramkach. Werdykt NO-GO dotyczy obecnego stanu odbioru, a nie poprawności wyników ilościowych.
+Rekomendacja dla autora: utrzymać wąską eksploracyjną tezę, zachować potwierdzoną pełną reprodukcję na niezmienionych danych i przygotować osobny prywatny pakiet nieanonimowy dopiero po potwierdzeniu autorstwa i zasad dystrybucji. Nie wysyłać zgłoszenia przy otwartych bramkach. Werdykt NO-GO dotyczy obecnego stanu odbioru, a nie poprawności wyników ilościowych.
