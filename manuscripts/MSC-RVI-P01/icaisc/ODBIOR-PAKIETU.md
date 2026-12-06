@@ -84,4 +84,9 @@ Anonimowy PDF: author=Anonymous, subject=Robotic visual inspection, creator=LaTe
 
 Źródło 1.3.1 jest identyczne bajtowo z lokalnym plikiem (blob `5cdf857a85ce7bcb84356d28dd7e4770cfeb7738`). Zachowano lokalny dowód `review-evidence/local-v1.3.1.txt` bez zmian (blob `dcffdf6e6ee3b5d3a757167c9ba558ced0c2a780`). Uruchomiono ponowną pełną reprodukcję i czystą budowę PDF na gałęzi. Binarna wersja z CI może różnić się od lokalnej wskutek wersji silnika i metadanych. Prywatne pakiety oraz decyzja autora pozostają poza repozytorium. Walidatory całego repozytorium: NOT_RUN. Werdykt dla zgłoszenia: NO-GO (SCI-08, TECH-03, TECH-04).
 
-Status CI v1.3.1: PENDING.
+Status CI v1.3.1: PASS. Pełny tryb R05/R06, 32 pary scen, tabele, ryciny i czysta budowa PDF. Rewizja źródłowa: 1342e2030fcbc50a76770d51e41f2e2f7c7e9bb7. Przebieg: https://github.com/MatPomGit/msc-rvi/actions/runs/47718242370. Wersje narzędzi i wyniki: review-evidence/ci-v1.3.1.txt.
+
+- SHA-256 PDF z CI: f07759718500d5d40d3603d554264288a2286eeff675f36bfebffa381128362e
+- SHA-256 zapisu CI: d9c0d3c319e35b1d8a10455afe4046702facab767ec4afb84bc7cb3982e4d844
+
+Bez dodatkowych symulacji. Kontrola wizualna dotyczy lokalnej budowy z identycznego źródła; odrębna kontrola renderu binarnego PDF z CI nie została wykonana.
