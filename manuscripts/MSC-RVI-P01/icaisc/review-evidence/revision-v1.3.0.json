@@ -1,0 +1,114 @@
+[
+  [
+    "pdfsubject={Internal review draft v1.2.0}",
+    "pdfsubject={Robotic visual inspection}"
+  ],
+  [
+    "\\institute{Affiliation withheld for review\\\\Internal review draft v1.2.0}",
+    "\\institute{}"
+  ],
+  [
+    "\\documentclass[runningheads]{llncs}",
+    "% Version 1.3.0; internal source revision only.\n\\documentclass[runningheads]{llncs}"
+  ],
+  [
+    "Failure to complete a robotic inspection may reflect an infeasible mission, an unrecoverable first decision, or a failure after a first decision that preserves a complete route.",
+    "Failure to complete a robotic inspection may reflect an infeasible mission, an illegal or absent first attempt, a legal dead-end first action, or a failure after a first action that preserves a complete route."
+  ],
+  [
+    "The exploratory benchmark comprises 192 scene--budget cases across eight synthetic geometry families and nine deterministic policies. Of the 84 oracle-feasible cases,",
+    "The exploratory benchmark crosses 64 base scenes (42 structurally feasible) from eight synthetic geometry families with three oracle-calibrated budget ratios and nine policies. Of the resulting 192 cases, 84 are oracle-feasible by construction;"
+  ],
+  [
+    "while separating modeled execution cost from planning effort.",
+    "while distinguishing planning checks from modeled execution cost."
+  ],
+  [
+    "how often is full coverage feasible in a finite inspection model",
+    "how does the constructed grid distribute finite-model feasibility across budget strata"
+  ],
+  [
+    "We report the number of transition checks separately from the modeled duration of the executed route.",
+    "We quantify planning effort by transition checks and distinguish this operation count from the modeled route-duration constraint."
+  ],
+  [
+    "The reference does not compete as a policy; its purpose is to identify feasible missions and classify the first actions taken by the other policies.",
+    "The reference is used only to label feasible missions and classify the recorded first actions. Mizutani et al.~\\cite{mizutani2025} formulate Graph Inspection as minimum-weight closed walks covering all colors, allowing repeated vertices. They develop exact dynamic programming and integer linear programming (Sections 2 and 3 of the full author version). Our open, distinct-candidate sequences use a fixed duration limit; enumeration supplies retrospective labels rather than an alternative optimization algorithm."
+  ],
+  [
+    "illustrating how greedy decisions can affect achievable information gain.",
+    "and show in Section 4 and Fig. 3 that initial choices based on reward or reward per cost can be arbitrarily worse than the optimal informative tour. Their objective is information utility under a resource limit with a prescribed endpoint; our endpoint is binary full coverage and the first-action label concerns existence of a continuation."
+  ],
+  [
+    "A legal route satisfies $T(r)=\\sum_{i=1}^k c(v_{i-1},v_i)\\leq B$, subject to the model's numerical tolerance, and all its transitions are collision-free.",
+    "Write $T_j(r)=\\sum_{i=1}^j c(v_{i-1},v_i)$ for prefix duration. With $\\operatorname{ulp}(x)$ the floating-point unit in the last place, the implemented budget predicate is\n\\[\n \\mathcal B(t,B)=[t\\le B]\\ \\lor\\\n [t-B\\le 8\\max\\{\\operatorname{ulp}(t),\\operatorname{ulp}(B)\\}].\n\\]\nEvery prefix must satisfy $\\mathcal B(T_j(r),B)$, and each transition must be collision-free."
+  ],
+  [
+    "Visibility in the planar model is determined by range, field of view, surface incidence and occlusion.",
+    "Visibility requires nonzero range within inclusive camera bounds, absolute heading deviation at most half the field of view, and incidence angle at most the specified maximum (angular tolerance $10^{-12}$ rad). A line of sight is blocked when its segment-to-obstacle-center distance is at most the obstacle radius plus $10^{-10}$ m; robot transitions use the same test with the additional robot radius. Angles use the absolute shortest wrapped difference."
+  ],
+  [
+    "For each candidate $a\\in V$, let $T^*(a)$ denote the minimum duration of a complete legal route beginning with $a$, with infinity assigned if no such route exists in the model. Define the immediately legal first actions $A_0$ and the completion-feasible first actions $A_f$ by\n\\begin{equation}\n A_0=\\{a\\in V: (v_0,a)\\text{ is legal within }B\\},\\qquad\n A_f=\\{a\\in A_0:T^*(a)\\leq B\\}.\n \\label{eq:sets}\n\\end{equation}",
+    "For each candidate $a\\in V$, let $\\mathcal R_B(a)$ be the set of distinct-candidate routes starting with $a$, obeying collision and prefix-budget legality and attaining full coverage. Define\n\\begin{equation}\n \\begin{split}\n A_0&=\\{a\\in V:(v_0,a)\\text{ is legal under }\\mathcal B\\},\\\\\n A_f&=\\{a\\in A_0:\\mathcal R_B(a)\\ne\\emptyset\\}.\n \\end{split}\n \\label{eq:sets}\n\\end{equation}\nThe archived minimum full-route duration conditional on $a$ is defined only when $\\mathcal R_B(a)$ is nonempty; the set definition uses the implemented tolerance rather than a second strict budget comparison."
+  ],
+  [
+    "The modeled camera range is 0.1 to 6 m, and the maximum incidence angle is $75^\\circ$. A central obstacle, when present, has radius 0.85 m.",
+    "The modeled camera range is 0.1 to 6 m, and the maximum incidence angle is $75^\\circ$. A central obstacle, when present, has radius 0.85 m.\n\nThe generator uses Python's \\texttt{random.Random(20261125)} and eight consecutive families. Let $U(l,h)$ denote an independent uniform draw from the same generator, and let $\\phi=U(-\\pi,\\pi)$ be the family phase. For $j=0,\\ldots,5$, draw patch angle $\\theta=\\phi+j\\pi/3+U(-0.16,0.16)$, radius $U(1.15,1.45)$ m and area $U(0.6,1.4)$ m$^2$, in that order; the normal points radially outward. For $j=0,\\ldots,7$, draw view angle $\\theta=\\phi+o_j+U(-0.16,0.16)$, radius $U(2.65,3.35)$ m and heading $\\theta+\\pi+U(-0.10,0.10)$, with $o_j=j\\pi/3$ for $j<6$ and $(j-6+0.5)\\pi$ otherwise. Convert polar coordinates to Cartesian and wrap headings with the floating-point remainder modulo $2\\pi$. Shuffle the eight indices once per family using the same generator; the first six form the nested six-view set. The start radius is 3.5 m, its angle is $\\phi-0.35$ and its heading is $\\phi+\\pi-0.35$. Cross candidate count, field of view and obstacle presence in that order. A nonbinding 100 s reference limit suffices for eight distinct visits; all poses lie within 3.5 m of the origin."
+  ],
+  [
+    "Five historical policies select from candidate viewpoints before the selected transition is checked for legality: fixed order, greedy coverage (number of newly observed patches), greedy distance (patch gain divided by one plus distance), fixed weighting and budget-adaptive weighting. The last two combine normalized patch gain and a modeled transition-cost term. The adaptive weight changes linearly from 0.8 toward 0.4 with the consumed fraction of budget; the fixed weight is 0.6.",
+    "Five historical policies select before checking the chosen transition. Fixed order takes the first unused candidate. The other four consider only candidates with positive patch-count gain $g=|S(v)\\setminus C|$, where $C$ is the current covered set. Greedy coverage maximizes $g$; greedy distance maximizes the lexicographic tuple $(g/(1+d),g,-d)$, where $d$ is distance in metres. The weighting rules maximize\n\\[\n \\left(w\\frac{g}{|P\\setminus C|}+(1-w)(1-\\min(1,c/B)),g,-d\\right)\n\\]\nlexicographically, with $c$ from Eq.~\\ref{eq:cost}, $w=0.6$ for fixed weighting and $w=0.8-0.4\\min(1,t/B)$ for adaptive weighting at elapsed duration $t$. Remaining ties retain the first index in the shuffled candidate order. A failed selected transition terminates the historical policy; no positive-gain candidate also terminates it."
+  ],
+  [
+    "An incomplete attempt in an oracle-feasible case is termed an avoidable failure in the limited sense that a successful legal route exists in the same model. This term does not imply that changing one decision of the same policy would necessarily produce success.",
+    "An incomplete attempt in an oracle-feasible case is termed a failed oracle-feasible case: a successful legal route exists within the model, while policy success under a different decision remains undetermined."
+  ],
+  [
+    " \\item Failed feasible mission with an illegal first attempt or no recorded first action: kept separate from legal dead ends.",
+    " \\item Failed feasible mission with an illegal first attempt.\n \\item Failed feasible mission with no recorded first action.\n"
+  ],
+  [
+    "We report paired completion counts, mean and median checks and interquartile ranges on the same 84 oracle-feasible cases.",
+    "We report paired completion counts, mean and median checks and first and third quartiles (linear interpolation at position $(n-1)p$ in the sorted zero-indexed sample) on the same 84 oracle-feasible cases."
+  ],
+  [
+    "The oracle identifies 84 feasible cases out of 192 (43.8\\%). Of the 64 base scenes, 42 are structurally feasible before the relative budget is applied. None is feasible at the 0.80 ratio; there are 42 feasible cases at each of the 1.05 and 1.40 ratios. No policy completes any of the 108 oracle-infeasible cases. The 84-case feasible subset is therefore the common denominator for distinguishing avoidable failures.",
+    "Before budget scaling, 42 of the 64 base scenes admit full coverage in the finite model. The relative budgets then yield 0/64 feasible cases at 0.80, 42/64 at 1.05 and 42/64 at 1.40. Thus 84/192 (43.8\\%) cases are feasible by the construction of this grid. This proportion characterizes the designed benchmark rather than the prevalence of feasible industrial tasks. No policy completes any of the 108 oracle-infeasible cases. The 84 feasible cases form the common denominator for the diagnosis of failed oracle-feasible cases."
+  ],
+  [
+    "IQR denotes the first and third quartiles of candidate transition checks per case.",
+    "Q1 and Q3 delimit the quartile interval of candidate transition checks per case; quartiles use linear interpolation."
+  ],
+  [
+    "Median & IQR & Coverage",
+    "Median & Q1--Q3 & Coverage"
+  ],
+  [
+    "\\includegraphics[width=\\linewidth]{figures/first-action-diagnosis-v1.2.0.pdf}",
+    "\\setlength{\\tabcolsep}{2pt}\n\\newcommand{\\diagbar}[1]{\\makebox[20mm][l]{\\rule{\\dimexpr 0.22mm*#1\\relax}{1.5mm}}\\makebox[4mm][r]{#1}}\n{\\small\n\\begin{tabular}{@{}lccc@{}}\n& Completed & \\shortstack{Legal dead-end\\\\first action} & \\shortstack{Failure after\\\\viable first action}\\\\[3pt]\nFeasible greedy &\\diagbar{17}&\\diagbar{28}&\\diagbar{39}\\\\[4pt]\nGain per cost &\\diagbar{70}&\\diagbar{4}&\\diagbar{10}\\\\[4pt]\nHorizon 2 &\\diagbar{41}&\\diagbar{22}&\\diagbar{21}\\\\[4pt]\nHorizon 3 &\\diagbar{56}&\\diagbar{24}&\\diagbar{4}\\\\[3pt]\n& \\multicolumn{3}{c}{Common bar scale: 0--84 cases; numbers are counts.}\n\\end{tabular}}"
+  ],
+  [
+    "Each bar contains 84 oracle-feasible cases.",
+    "Each row partitions 84 oracle-feasible cases. The three aligned columns share the same count scale and place numerical labels outside the bars."
+  ],
+  [
+    "Second, budget levels are calibrated using the oracle, so the infeasible 0.80 stratum and the relatively tight 1.05 stratum are partly consequences of the design.",
+    "Second, the oracle calibrates the budgets: the 0.80 stratum is infeasible by design, and the two larger strata contain the same 42 structurally feasible base scenes. The aggregate feasibility proportion reflects these design choices."
+  ],
+  [
+    "Data and source availability for publication will be resolved before submission; this document does not assert that a public anonymous replication package already exists.",
+    "A portable verification package is specified separately for controlled internal delivery. It checks the original archived population and raw outcome file against their recorded hashes and regenerates the descriptive tables without executing policies. Anonymous external access is pending a suitable controlled distribution channel and an authorship-exposure decision."
+  ],
+  [
+    "On the archived finite inspection grid, exact first-action labels distinguish infeasible missions from failures following legal dead-end actions and failures following viable actions.",
+    "On the archived finite inspection grid, exact first-action labels distinguish infeasible missions, successful feasible missions, legal dead-end choices, failures after viable first actions, illegal first attempts and absent first actions. The last category has zero observed cases in the feasible subset."
+  ],
+  [
+    "\\begin{thebibliography}{7}",
+    "\\begin{thebibliography}{8}"
+  ],
+  [
+    "\\bibitem{scott2003}",
+    "\\bibitem{mizutani2025} Mizutani, Y., Salomao, D.C., Crane, A., Bentert, M., Drange, P.G., Reidl, F., Kuntz, A., Sullivan, B.D.: Leveraging fixed-parameter tractability for robot inspection planning. In: Algorithmic Foundations of Robotics XVI, vol. 1, pp. 109--128. Springer (2025). \\url{https://doi.org/10.1007/978-3-032-09967-9_6}. Full author version: \\url{https://arxiv.org/abs/2407.00251v2}\n\\bibitem{scott2003}"
+  ]
+]
