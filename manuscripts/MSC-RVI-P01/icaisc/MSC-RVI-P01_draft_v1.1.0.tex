@@ -1,0 +1,140 @@
+\documentclass[runningheads]{llncs}
+\usepackage{url,graphicx}
+\begin{document}
+\raggedbottom
+\title{When Do Simple Heuristics Suffice? An Exact-Oracle Benchmark for Budget-Constrained Robotic Inspection}
+\titlerunning{Simulation Benchmark for Robotic Visual Inspection}
+\author{Anonymous submission}
+\authorrunning{Anonymous}
+\institute{Affiliation withheld for review}
+\maketitle
+\begin{abstract}
+A failed robotic inspection can reflect an infeasible mission or a poor choice of viewpoints. We use an exact oracle to separate these explanations and examine how the observed outcomes relate to planning effort. The exploratory, known-geometry benchmark contains 192 scene--budget cases across eight synthetic geometry families. We compare nine deterministic policies on identical cases, four of which record the number of transition checks. Among the 84 oracle-feasible cases, feasible gain per cost completed 70 while a three-step receding-horizon policy completed 56, using on average 24.57 and 452.11 transition checks per case, respectively. A legal but unrecoverable first move existed in 63 cases. Gain per cost completed 49 of those 63 and all 21 cases without such a move. The comparison shows how a finite oracle can expose avoidable failures, characterize early route risk, and separate modeled execution cost from planning effort. The results describe the archived development grid; they do not establish a general advantage of greedy policies or predict physical robot performance.
+
+\end{abstract}
+
+\section{Introduction}
+Automated inspection requires observations of specified regions, often within limits on travel, sensing time and access. A planner can fail even when another route would meet the inspection objective. Conversely, a scene with inaccessible views cannot be completed by any policy in the same model. Success rates alone combine these two kinds of failure. Likewise, a policy can evaluate substantially more candidate motions without improving its executed route when its ranking objective is only a local surrogate for complete coverage.
+
+This study asks two descriptive questions. First, how do observed mission completion and the number of transition checks trade off across implemented policies under a common execution budget? Second, is completion lower where a legal first move can eliminate all remaining full-coverage routes? Partial coverage provides a secondary measure. The contribution is an auditable diagnostic comparison: a finite-model oracle defines feasible cases and first-action risk, identically paired cases support policy comparisons, and transition counts expose planning effort without conflating it with execution time. These questions are evaluated using archived development results. They are distinct from the prospective nominal-to-challenge contrast for occlusion and clutter.
+
+\section{Related Work}
+Model-based viewpoint planning for reconstruction and inspection involves selecting sensor poses subject to coverage and task requirements \cite{scott2003}. Bircher et al.\ \cite{bircher2016} iteratively resample viewpoints and optimize the tour to achieve structural coverage. Glorieux et al.\ \cite{glorieux2020} optimize targeted viewpoint sampling to shorten inspection cycle time in two industrial sheet-metal cases. These approaches investigate route quality through view generation and tour optimization. In related budgeted sensing work, Singh et al.\ \cite{singh2009} optimize collected information under a resource constraint. Here, in contrast, the target endpoint is completion of a specified surface set; the oracle is used to classify failed attempts rather than as another policy competing on the test grid.
+
+Our question is narrower and complementary. We hold the candidate set fixed, then use an exact reference to distinguish cases where full coverage is impossible from cases where an implemented policy overlooks a valid route. We report checks involved in choosing a move separately from the modeled time taken by the chosen route. The oracle also defines a diagnostic of exposure to an unrecoverable first move. We therefore do not claim a new planning primitive or a better industrial route generator. The distinct contribution being evaluated is the combination of these diagnostics in one small, auditable paired benchmark.
+
+\section{Methods}
+\subsection{Finite inspection problem}
+Each scene contains required surface patches, candidate poses, a start pose and a modeled time budget. The known-geometry evaluator uses modeled visibility and counts the area of distinct observed patches. A legal route traverses collision-free model transitions under the time budget. The modeled duration combines translation, heading change and capture time. The inspection succeeds if a legal route observes all required patches. The planner is given the target as part of the task definition; these tests do not measure localization or defect recognition.
+
+The oracle searches legal sequences of distinct candidate poses within the finite model. It determines whether complete coverage is possible and supplies an optimal route witness. The archived audit replays that witness against a separately implemented transition and visibility evaluation and checks its elapsed time and coverage. Oracle feasibility is an evaluation label, not a policy input. Budget strata use a factor of 0.80, 1.05 or 1.40 relative to each structurally feasible scene's minimum full-coverage route time. Where no full-coverage route exists, the generator uses the number of views times the maximum permitted single-transition cost as a reference, with a default transition cost of one if no legal edge exists. This experimental design uses the oracle to calibrate difficulty, so it is not an estimate of actual industrial time budgets.
+
+\subsection{Cases, policies and outcomes}
+The development grid crosses eight geometry families with six or eight candidate poses, 18 or 55 degree horizontal field of view, and absent or present modeled obstacle. This produces 64 base scenes and 192 scene--budget cases. All nine policies were evaluated on every case, yielding 1,728 rows. Cases in the same geometry family share structure; repeated budgets are not independent samples. We report descriptive counts and avoid row-level inference.
+
+The nine policies include fixed order, coverage and distance greedy, fixed weighting, budget-adaptive weighting, feasible greedy, feasible gain per cost, and two receding-horizon baselines. Gain per cost filters transitions for current modeled feasibility, then ranks positive uncovered area per modeled transition duration. The archived \texttt{fuzzy\_budget} comparator uses a weight that changes linearly with the fraction of budget consumed. Its fixed-weight ablation holds that weight at 0.6. This comparison concerns the archived implementation, not a general fuzzy inference system. The feasible filtering and scoring conventions differ between the gain-per-cost and adaptive policies. Their direct contrast therefore compares implementations and cannot isolate a single mechanism.
+
+The primary descriptive endpoint here is binary full coverage. Avoidable failure is a failure where the oracle finds a feasible route. We report all scene--budget cases, then stratify the paired comparison by oracle feasibility and budget. A case in which neither policy succeeds remains in the denominator. The failure categories are the recorded terminal conditions and do not by themselves establish a causal mechanism.
+
+
+\subsection{Planning effort and first-move exposure}
+A planning check is a call to the modeled transition routine made while comparing candidates. For feasible greedy and gain per cost, the counter is incremented once for each candidate considered in the per-step loop. For receding-horizon search it is incremented as candidate extensions are visited, including rejected extensions. The counter excludes actual execution of selected transitions and other computation such as evaluating visibility. We summarize mean, median and interquartile range across the same oracle-feasible cases. The older five policies do not have a comparable archived counter and appear only in the completion and coverage comparison.
+
+For a case, let \(A_0\) be the candidates reachable by a legal first transition under the budget, and \(A_{\mathrm{full}}\subseteq A_0\) the first candidates for which some complete route remains. A feasible case is trap-positive if \(A_0\setminus A_{\mathrm{full}}\) is nonempty. This label is computed by the oracle for evaluation and is not provided to the policies. We also recompute the comparison after omitting each geometry family in turn. This sensitivity check does not treat the eight overlapping subsets as independent experiments.
+
+\section{Results}
+\subsection{Feasibility and full coverage}
+The oracle found a complete route in 84 of 192 cases. Forty-two cases were feasible at each of the 1.05 and 1.40 budget ratios. No case was feasible at 0.80, consistent with calibrating that stratum below the minimum full-coverage route time. No policy completed any oracle-infeasible case. Table~\ref{tab:completion} shows absolute completion and avoidable failure in the development archive.
+
+\begin{table}[t]
+\caption{Completion and avoidable failure on the synthetic development grid.}
+\label{tab:completion}
+\centering
+\begin{tabular}{lrrr}
+\hline
+Policy & Completed/192 & Completed/84 & Avoidable failures/84\\
+\hline
+Fixed order & 0 & 0 & 84\\
+Greedy coverage & 9 & 9 & 75\\
+Greedy distance & 62 & 62 & 22\\
+Fixed weight & 62 & 62 & 22\\
+Budget-adaptive weight & 62 & 62 & 22\\
+Feasible greedy & 17 & 17 & 67\\
+Gain per cost & 70 & 70 & 14\\
+Receding horizon, 2 steps & 41 & 41 & 43\\
+Receding horizon, 3 steps & 56 & 56 & 28\\
+\hline
+\end{tabular}
+\end{table}
+
+
+\subsection{Planning effort versus completion}
+Figure~\ref{fig:effort} compares the four policies with recorded transition checks. Gain per cost completed 70/84 cases, compared to 56/84 for horizon 3 (83.3\% versus 66.7\%, a descriptive difference of 16.7 percentage points). Their mean counts were 24.57 and 452.11 checks per case. The corresponding medians were 26 and 401.5, with interquartile ranges of 21--26 and 266.75--599.25. Horizon 2 completed 41/84 cases at 118.61 mean checks. Feasible greedy completed 17/84 at 23.25 mean checks.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/planning-cost.pdf}
+\caption{Completion and planning effort for four instrumented policies on the same 84 oracle-feasible cases. The horizontal axis is logarithmic and counts checked candidate transitions, not elapsed CPU or execution time.}
+\label{fig:effort}
+\end{figure}
+
+Gain per cost and horizon 3 both completed 50 cases. Only gain per cost completed 20, only horizon 3 completed six, and neither completed eight. The advantage in completion was 29 versus 16 cases at 1.05 times the reference duration and 41 versus 40 at 1.40 times, each out of 42 feasible cases. Omitting one family at a time left a difference of 10.5 to 22.4 percentage points across the eight reduced sets. Mean partial-or-full coverage across all 84 feasible cases (including successful runs) was 97.7\% for gain per cost and 95.2\% for horizon 3, compared with 89.3\% for budget-adaptive weighting.
+
+\subsection{Exposure to a first-move trap}
+A trap existed in 63 of 84 oracle-feasible cases. Gain per cost completed 21/21 cases without a trap and 49/63 with a trap. Horizon 3 completed 19/21 and 37/63, respectively (Fig.~\ref{fig:trap}). These comparisons describe performance by exposure; they do not identify which move caused an individual failure.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/first-move-trap.pdf}
+\caption{Full completion by the presence of a legal but unrecoverable first move. Counts show completed cases over all oracle-feasible cases in each subgroup.}
+\label{fig:trap}
+\end{figure}
+
+\subsection{Secondary comparison of weighting policies}
+Among oracle-feasible cases, gain per cost completed 70 of 84 (83.3\%), compared with 62 of 84 (73.8\%) for budget-adaptive weighting. The descriptive difference was 9.5 percentage points. Gain per cost won 15 discordant cases and the adaptive policy won seven (Table~\ref{tab:paired}). The pattern was not uniform across geometry families. For example, the adaptive policy completed eight versus four cases in one family and 12 versus ten in another; both policies completed eight cases in a third. The fixed-weight ablation matched adaptive weighting on completion in every case. This does not imply identical routes or partial coverage.
+
+\begin{table}[t]
+\caption{Paired completion by budget ratio in oracle-feasible cases.}
+\label{tab:paired}
+\centering
+\begin{tabular}{rrrrrr}
+\hline
+Ratio & Feasible & Both & Gain/cost only & Adaptive only & Neither\\
+\hline
+0.80 & 0 & 0 & 0 & 0 & 0\\
+1.05 & 42 & 20 & 9 & 6 & 7\\
+1.40 & 42 & 35 & 6 & 1 & 0\\
+\hline
+All & 84 & 55 & 15 & 7 & 7\\
+\hline
+\end{tabular}
+\end{table}
+
+In oracle-feasible cases the adaptive policy had 14 terminal time-budget exceedances and eight terminal path collisions. The 14 failures of gain per cost were recorded as the absence of an immediately feasible positive-gain action. The end state of a greedy route can leave no useful local action even when another sequence from the start would have succeeded. These labels help diagnose where the policies stop under the modeled rules.
+
+\section{Discussion}
+Among four instrumented policies, gain per cost achieved the highest binary completion in this grid while horizon 3 made approximately 18.4 times as many transition checks. This is a joint comparison of objective, feasibility screening and search depth, not an isolated effect of using a longer horizon. In particular, horizon 3 improved over horizon 2, and the gap between horizon 3 and gain per cost was small at the looser budget ratio. The paired outcomes include six cases in which horizon 3 succeeded and gain per cost failed. These findings do not support a blanket rule against planning ahead. They support requiring evidence that extra lookahead helps at the intended resource level.
+
+The first-move split shows where a locally legal action can be misleading. A trap is a property of the scene and budget, not evidence that a specific failed policy picked the trap. The lower completion rates in trap-positive cases could also reflect scene geometry, a tighter budget, or later choices. A causal analysis would have to inspect the specific first action taken and replay a counterfactual feasible first choice under the same downstream policy.
+
+The archive is synthetic and developmental. The oracle is exact only for the finite poses and modeled transition and visibility rules. It does not validate continuous camera placement, localization, lighting, sensor noise or hardware behavior. The search-effort counter does not measure CPU time, memory, or real-time scheduling. Families and budget repeats share scene structure; the leave-one-family-out exercise is descriptive and is not an interval estimate or external validation. The budget analysis does not estimate the prospective nominal-to-challenge contrast. The weighting comparison is secondary, and the results do not isolate filtering and adaptation across policy classes.
+
+\section{Reproducibility and Next Stage}
+The analysis uses a versioned archive and reports paired case counts. The audit checks archive member hashes, scene hashes and the optimal witness replay. Identifying repository links have been omitted from this draft for anonymous review; a separate private provenance note records the exact archive and source revisions. No new simulation or confirmatory run was added to these results.
+
+A confirmatory test would require a fixed comparator and scoring rule, family-disjoint geometries sealed before any analysis, a justified family count and a versioned analysis plan. The prospective primary contrast retains the paired difference between methods in nominal-to-challenge degradation. If an exploratory paper is pursued first, its novelty should be assessed against directly comparable reproducible benchmarks and its claims kept within this development grid.
+
+\section{Conclusion}
+On the archived development grid, feasible gain per cost completed more oracle-feasible inspections than the compared three-step receding-horizon policy while requesting fewer transition checks. Completion was lower among cases exposed to a first-move trap. The resulting benchmark separates infeasibility, observable planning effort, and incomplete coverage. These diagnostics are useful for choosing future baselines and designing a confirmatory comparison, rather than for inferring performance outside the model.
+
+\begin{thebibliography}{4}
+\bibitem{scott2003}
+Scott, W.R., Roth, G., Rivest, J.-F.: View planning for automated three-dimensional object reconstruction and inspection. ACM Comput. Surv. \textbf{35}(1), 64--96 (2003). \url{https://doi.org/10.1145/641865.641868}
+\bibitem{bircher2016}
+Bircher, A., Kamel, M., Alexis, K., Burri, M., Oettershagen, P., Omari, S., Mantel, T., Siegwart, R.: Three-dimensional coverage path planning via viewpoint resampling and tour optimization for aerial robots. Auton. Robots \textbf{40}, 1059--1078 (2016). \url{https://doi.org/10.1007/s10514-015-9517-1}
+\bibitem{glorieux2020}
+Glorieux, E., Franciosa, P., Ceglarek, D.: Coverage path planning with targetted viewpoint sampling for robotic free-form surface inspection. Robot. Comput.-Integr. Manuf. \textbf{61}, 101843 (2020). \url{https://doi.org/10.1016/j.rcim.2019.101843}
+\bibitem{singh2009}
+Singh, A., Krause, A., Guestrin, C., Kaiser, W.J.: Efficient informative sensing using multiple robots. J. Artif. Intell. Res. \textbf{34}, 707--755 (2009). \url{https://doi.org/10.1613/JAIR.2674}
+\end{thebibliography}
+\end{document}
