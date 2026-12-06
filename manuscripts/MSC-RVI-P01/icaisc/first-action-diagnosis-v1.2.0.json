@@ -1,0 +1,343 @@
+{
+  "counts": {
+    "fixed_order": {
+      "completed": 0,
+      "dead_end_first_action": 30,
+      "failure_after_viable_first_action": 34,
+      "illegal_first_attempt": 20,
+      "no_first_action": 0
+    },
+    "greedy_coverage": {
+      "completed": 9,
+      "dead_end_first_action": 23,
+      "failure_after_viable_first_action": 38,
+      "illegal_first_attempt": 14,
+      "no_first_action": 0
+    },
+    "greedy_distance": {
+      "completed": 62,
+      "dead_end_first_action": 0,
+      "failure_after_viable_first_action": 22,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    "fixed_weight": {
+      "completed": 62,
+      "dead_end_first_action": 4,
+      "failure_after_viable_first_action": 18,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    "fuzzy_budget": {
+      "completed": 62,
+      "dead_end_first_action": 4,
+      "failure_after_viable_first_action": 18,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    "feasible_greedy": {
+      "completed": 17,
+      "dead_end_first_action": 28,
+      "failure_after_viable_first_action": 39,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    "gain_per_cost": {
+      "completed": 70,
+      "dead_end_first_action": 4,
+      "failure_after_viable_first_action": 10,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    "receding_horizon_2": {
+      "completed": 41,
+      "dead_end_first_action": 22,
+      "failure_after_viable_first_action": 21,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    "receding_horizon_3": {
+      "completed": 56,
+      "dead_end_first_action": 24,
+      "failure_after_viable_first_action": 4,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    }
+  },
+  "strata": [
+    {
+      "method": "feasible_greedy",
+      "budget_ratio": 1.05,
+      "exposed": true,
+      "completed": 0,
+      "dead_end_first_action": 28,
+      "failure_after_viable_first_action": 14,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    {
+      "method": "feasible_greedy",
+      "budget_ratio": 1.4,
+      "exposed": false,
+      "completed": 7,
+      "dead_end_first_action": 0,
+      "failure_after_viable_first_action": 14,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    {
+      "method": "feasible_greedy",
+      "budget_ratio": 1.4,
+      "exposed": true,
+      "completed": 10,
+      "dead_end_first_action": 0,
+      "failure_after_viable_first_action": 11,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    {
+      "method": "fixed_order",
+      "budget_ratio": 1.05,
+      "exposed": true,
+      "completed": 0,
+      "dead_end_first_action": 26,
+      "failure_after_viable_first_action": 6,
+      "illegal_first_attempt": 10,
+      "no_first_action": 0
+    },
+    {
+      "method": "fixed_order",
+      "budget_ratio": 1.4,
+      "exposed": false,
+      "completed": 0,
+      "dead_end_first_action": 0,
+      "failure_after_viable_first_action": 15,
+      "illegal_first_attempt": 6,
+      "no_first_action": 0
+    },
+    {
+      "method": "fixed_order",
+      "budget_ratio": 1.4,
+      "exposed": true,
+      "completed": 0,
+      "dead_end_first_action": 4,
+      "failure_after_viable_first_action": 13,
+      "illegal_first_attempt": 4,
+      "no_first_action": 0
+    },
+    {
+      "method": "fixed_weight",
+      "budget_ratio": 1.05,
+      "exposed": true,
+      "completed": 26,
+      "dead_end_first_action": 4,
+      "failure_after_viable_first_action": 12,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    {
+      "method": "fixed_weight",
+      "budget_ratio": 1.4,
+      "exposed": false,
+      "completed": 19,
+      "dead_end_first_action": 0,
+      "failure_after_viable_first_action": 2,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    {
+      "method": "fixed_weight",
+      "budget_ratio": 1.4,
+      "exposed": true,
+      "completed": 17,
+      "dead_end_first_action": 0,
+      "failure_after_viable_first_action": 4,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    {
+      "method": "fuzzy_budget",
+      "budget_ratio": 1.05,
+      "exposed": true,
+      "completed": 26,
+      "dead_end_first_action": 4,
+      "failure_after_viable_first_action": 12,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    {
+      "method": "fuzzy_budget",
+      "budget_ratio": 1.4,
+      "exposed": false,
+      "completed": 19,
+      "dead_end_first_action": 0,
+      "failure_after_viable_first_action": 2,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    {
+      "method": "fuzzy_budget",
+      "budget_ratio": 1.4,
+      "exposed": true,
+      "completed": 17,
+      "dead_end_first_action": 0,
+      "failure_after_viable_first_action": 4,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    {
+      "method": "gain_per_cost",
+      "budget_ratio": 1.05,
+      "exposed": true,
+      "completed": 29,
+      "dead_end_first_action": 4,
+      "failure_after_viable_first_action": 9,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    {
+      "method": "gain_per_cost",
+      "budget_ratio": 1.4,
+      "exposed": false,
+      "completed": 21,
+      "dead_end_first_action": 0,
+      "failure_after_viable_first_action": 0,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    {
+      "method": "gain_per_cost",
+      "budget_ratio": 1.4,
+      "exposed": true,
+      "completed": 20,
+      "dead_end_first_action": 0,
+      "failure_after_viable_first_action": 1,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    {
+      "method": "greedy_coverage",
+      "budget_ratio": 1.05,
+      "exposed": true,
+      "completed": 2,
+      "dead_end_first_action": 23,
+      "failure_after_viable_first_action": 10,
+      "illegal_first_attempt": 7,
+      "no_first_action": 0
+    },
+    {
+      "method": "greedy_coverage",
+      "budget_ratio": 1.4,
+      "exposed": false,
+      "completed": 1,
+      "dead_end_first_action": 0,
+      "failure_after_viable_first_action": 15,
+      "illegal_first_attempt": 5,
+      "no_first_action": 0
+    },
+    {
+      "method": "greedy_coverage",
+      "budget_ratio": 1.4,
+      "exposed": true,
+      "completed": 6,
+      "dead_end_first_action": 0,
+      "failure_after_viable_first_action": 13,
+      "illegal_first_attempt": 2,
+      "no_first_action": 0
+    },
+    {
+      "method": "greedy_distance",
+      "budget_ratio": 1.05,
+      "exposed": true,
+      "completed": 25,
+      "dead_end_first_action": 0,
+      "failure_after_viable_first_action": 17,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    {
+      "method": "greedy_distance",
+      "budget_ratio": 1.4,
+      "exposed": false,
+      "completed": 19,
+      "dead_end_first_action": 0,
+      "failure_after_viable_first_action": 2,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    {
+      "method": "greedy_distance",
+      "budget_ratio": 1.4,
+      "exposed": true,
+      "completed": 18,
+      "dead_end_first_action": 0,
+      "failure_after_viable_first_action": 3,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    {
+      "method": "receding_horizon_2",
+      "budget_ratio": 1.05,
+      "exposed": true,
+      "completed": 10,
+      "dead_end_first_action": 22,
+      "failure_after_viable_first_action": 10,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    {
+      "method": "receding_horizon_2",
+      "budget_ratio": 1.4,
+      "exposed": false,
+      "completed": 13,
+      "dead_end_first_action": 0,
+      "failure_after_viable_first_action": 8,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    {
+      "method": "receding_horizon_2",
+      "budget_ratio": 1.4,
+      "exposed": true,
+      "completed": 18,
+      "dead_end_first_action": 0,
+      "failure_after_viable_first_action": 3,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    {
+      "method": "receding_horizon_3",
+      "budget_ratio": 1.05,
+      "exposed": true,
+      "completed": 16,
+      "dead_end_first_action": 24,
+      "failure_after_viable_first_action": 2,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    {
+      "method": "receding_horizon_3",
+      "budget_ratio": 1.4,
+      "exposed": false,
+      "completed": 19,
+      "dead_end_first_action": 0,
+      "failure_after_viable_first_action": 2,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    },
+    {
+      "method": "receding_horizon_3",
+      "budget_ratio": 1.4,
+      "exposed": true,
+      "completed": 21,
+      "dead_end_first_action": 0,
+      "failure_after_viable_first_action": 0,
+      "illegal_first_attempt": 0,
+      "no_first_action": 0
+    }
+  ],
+  "evidence_mode": "derived_projection",
+  "verified_population_members": 98,
+  "verified_scene_hashes": 192,
+  "feasible_policy_records": 756
+}

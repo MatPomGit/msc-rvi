@@ -1,0 +1,46 @@
+Source commit: 07bc839a011f8b950e30c8d1fc4747964b184f6d
+Python 3.12.3
+Latexmk, John Collins, 31 Jan. 2024. Version 4.83
+This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)
+PASS: integralność archiwum i wyniki referencyjne R06.
+192 przypadki, 84 wykonalne, 8 rodzin geometrii.
+gain_per_cost: 70/84 ukończonych; średnio 24.57 sprawdzonych przejść.
+receding_horizon_3: 56/84 ukończonych; średnio 452.11 sprawdzonych przejść.
+Pułapka pierwszego ruchu (gain_per_cost): bez pułapki 21/21, z pułapką 49/63.
+Po pominięciu jednej rodziny: różnica skuteczności od 10.5 do 22.4 p.p. (opisowo).
+Raport JSON: /home/runner/work/_temp/icaisc-verification/r06-report.json
+PASS: first-action decomposition (full_archive).
+fixed_order {'completed': 0, 'dead_end_first_action': 30, 'failure_after_viable_first_action': 34, 'illegal_first_attempt': 20, 'no_first_action': 0}
+greedy_coverage {'completed': 9, 'dead_end_first_action': 23, 'failure_after_viable_first_action': 38, 'illegal_first_attempt': 14, 'no_first_action': 0}
+greedy_distance {'completed': 62, 'dead_end_first_action': 0, 'failure_after_viable_first_action': 22, 'illegal_first_attempt': 0, 'no_first_action': 0}
+fixed_weight {'completed': 62, 'dead_end_first_action': 4, 'failure_after_viable_first_action': 18, 'illegal_first_attempt': 0, 'no_first_action': 0}
+fuzzy_budget {'completed': 62, 'dead_end_first_action': 4, 'failure_after_viable_first_action': 18, 'illegal_first_attempt': 0, 'no_first_action': 0}
+feasible_greedy {'completed': 17, 'dead_end_first_action': 28, 'failure_after_viable_first_action': 39, 'illegal_first_attempt': 0, 'no_first_action': 0}
+gain_per_cost {'completed': 70, 'dead_end_first_action': 4, 'failure_after_viable_first_action': 10, 'illegal_first_attempt': 0, 'no_first_action': 0}
+receding_horizon_2 {'completed': 41, 'dead_end_first_action': 22, 'failure_after_viable_first_action': 21, 'illegal_first_attempt': 0, 'no_first_action': 0}
+receding_horizon_3 {'completed': 56, 'dead_end_first_action': 24, 'failure_after_viable_first_action': 4, 'illegal_first_attempt': 0, 'no_first_action': 0}
+Title:           Exact-Oracle Diagnosis of First-Action Failures in Budget-Constrained Robotic Visual Inspection
+Subject:         Robotic visual inspection
+Keywords:
+Author:          Anonymous
+Creator:         LaTeX with hyperref
+Producer:        LuaTeX-1.17.0
+CreationDate:    Sun Dec  6 23:17:40 2026 UTC
+ModDate:         Sun Dec  6 23:17:40 2026 UTC
+Custom Metadata: yes
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           13
+Encrypted:       no
+Page size:       612 x 792 pts (letter)
+Page rot:        0
+File size:       206924 bytes
+Optimized:       no
+PDF version:     1.5
+008e81a3c5658dbef693f544c58b3ec12173729b535276470e4f3f0e2ea7d090  manuscripts/MSC-RVI-P01/icaisc/MSC-RVI-P01_draft_v1.3.0.pdf
+4903378de6f5625042cc025fcb3a64eb8e98d3abc2d08085eaaeaac6a83fcc67  manuscripts/MSC-RVI-P01/icaisc/MSC-RVI-P01_draft_v1.3.0.tex
+PASS: full archive verification and clean build; no new simulations.

@@ -1,0 +1,72 @@
+name: ICAISC v1.3.0 archived-data verification
+on:
+  push:
+    branches: [manuscript/msc-rvi-p01-icaisc]
+    paths:
+      - '.github/workflows/icaisc-v130-verify.yml'
+      - 'manuscripts/MSC-RVI-P01/icaisc/MSC-RVI-P01_draft_v1.3.0.tex'
+      - 'manuscripts/MSC-RVI-P01/icaisc/verify_v1.3.0.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: icaisc-v130-verify
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'MatPomGit/msc-rvi' && github.ref == 'refs/heads/manuscript/msc-rvi-p01-icaisc'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 0
+      - name: Fetch immutable R05 artifact and install build tools
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/MatPomGit/msc-rvi/actions/artifacts/14941045859/zip > "$RUNNER_TEMP/r05.zip"
+          echo "3b3c9d4f5da790be44748d28eeee915561d6480996ae25027396618e15adb8c7  $RUNNER_TEMP/r05.zip" | sha256sum --check
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends latexmk texlive-luatex texlive-latex-extra texlive-fonts-recommended poppler-utils
+      - name: Verify raw archives and build PDF (no simulation)
+        run: |
+          set -euo pipefail
+          p=manuscripts/MSC-RVI-P01/icaisc
+          python3 "$p/verify_v1.3.0.py" --population "$RUNNER_TEMP/r05.zip" --out "$RUNNER_TEMP/icaisc-verification" --build
+      - name: Retain verified anonymous draft on manuscript branch only
+        run: |
+          set -euo pipefail
+          p=manuscripts/MSC-RVI-P01/icaisc
+          output="$RUNNER_TEMP/icaisc-verification"
+          pdf=MSC-RVI-P01_draft_v1.3.0.pdf
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/manuscript/msc-rvi-p01-icaisc | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$p/$pdf"
+          cp "$output/$pdf" "$p/$pdf"
+          mkdir -p "$p/review-evidence"
+          {
+            echo "Source commit: $GITHUB_SHA"
+            python3 --version
+            latexmk -version | head -6
+            lualatex --version | head -1
+            cat "$output/r06-test.log" "$output/first-action-test.log" "$output/pdfinfo.txt"
+            sha256sum "$p/$pdf" "$p/MSC-RVI-P01_draft_v1.3.0.tex"
+            echo 'PASS: full archive verification and clean build; no new simulations.'
+          } > "$p/review-evidence/ci-v1.3.0.txt"
+          sed -i 's/[[:blank:]]*$//' "$p/review-evidence/ci-v1.3.0.txt"
+          cat "$p/review-evidence/ci-v1.3.0.txt"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$p/$pdf" "$p/review-evidence/ci-v1.3.0.txt"
+          git diff --cached --check
+          git commit -m 'docs(rvi): retain verified ICAISC v1.3.0 anonymous PDF'
+          git push origin HEAD:refs/heads/manuscript/msc-rvi-p01-icaisc
