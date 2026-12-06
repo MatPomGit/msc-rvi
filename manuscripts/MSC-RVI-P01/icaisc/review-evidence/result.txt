@@ -1,0 +1,27 @@
+zip 3b3c9d4f5da790be44748d28eeee915561d6480996ae25027396618e15adb8c7 population e8cffba110dd20e81f90fd2df7d8f3eb037092663ae4f4ac604eafd790a723c3
+members 98 True 98
+hash encoding sorted compact UTF-8 JSON
+scene hashes 192
+feasible 84 Counter({1.05: 42, 1.4: 42})
+label contradictions 0
+first min contradictions 0
+projection hash 0x733d3909
+exposure matching 84 84
+counts {'fixed_order': Counter({'viable': 34, 'dead': 30, 'illegal': 20}), 'greedy_coverage': Counter({'viable': 38, 'dead': 23, 'illegal': 14, 'done': 9}), 'greedy_distance': Counter({'done': 62, 'viable': 22}), 'fixed_weight': Counter({'done': 62, 'viable': 18, 'dead': 4}), 'fuzzy_budget': Counter({'done': 62, 'viable': 18, 'dead': 4}), 'feasible_greedy': Counter({'viable': 39, 'dead': 28, 'done': 17}), 'gain_per_cost': Counter({'done': 70, 'viable': 10, 'dead': 4}), 'receding_horizon_2': Counter({'done': 41, 'dead': 22, 'viable': 21}), 'receding_horizon_3': Counter({'done': 56, 'dead': 24, 'viable': 4})}
+bad success []
+paired Counter({(True, True): 50, (True, False): 20, (False, False): 8, (False, True): 6})
+strata {('gain_per_cost', 1.05, True): Counter({'done': 29, 'viable': 9, 'dead': 4}), ('receding_horizon_3', 1.05, True): Counter({'dead': 24, 'done': 16, 'viable': 2}), ('gain_per_cost', 1.4, True): Counter({'done': 20, 'viable': 1}), ('receding_horizon_3', 1.4, True): Counter({'done': 21}), ('gain_per_cost', 1.4, False): Counter({'done': 21}), ('receding_horizon_3', 1.4, False): Counter({'done': 19, 'viable': 2})}
+family omission [('decision_dev_001', 22.36842105263158), ('decision_dev_002', 18.42105263157895), ('decision_dev_003', 15.789473684210526), ('decision_dev_004', 10.526315789473685), ('decision_dev_005', 14.705882352941176), ('decision_dev_006', 13.88888888888889), ('decision_dev_007', 17.105263157894736), ('decision_dev_008', 20.58823529411765)]
+feasible_greedy 84 1953 23.25 21.0 [20. 26.]
+gain_per_cost 84 2064 24.571428571428573 26.0 [21. 26.]
+receding_horizon_2 84 9963 118.60714285714286 124.0 [ 80. 157.]
+receding_horizon_3 84 37977 452.10714285714283 401.5 [266.75 599.25]
+coverage feasible_greedy 84 81.3390988095238
+coverage gain_per_cost 84 97.65078214285715
+coverage receding_horizon_2 84 91.2645011904762
+coverage receding_horizon_3 84 95.23693452380952
+all projection checks passed
+strict budget violations (first minima) []
+decision_dev_001_n6_f55_o0_r105 [1, 2, 3, 4, 5, 6] [2] 19.1536513668291
+decision_dev_001_n6_f55_o0_r140 [1, 2, 3, 4, 5, 6] [1, 2, 3, 4, 5] 25.538201822438793
+stage exploratory_not_confirmatory development_decision 0 20261125
