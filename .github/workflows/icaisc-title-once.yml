@@ -1,0 +1,62 @@
+name: One-time ICAISC title layout build
+on:
+  push:
+    branches: [manuscript/p01-icaisc-layout]
+    paths: ['.github/workflows/icaisc-title-once.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.repository == 'MatPomGit/msc-rvi' && github.ref == 'refs/heads/manuscript/p01-icaisc-layout'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 0
+      - name: Compile title layout and verify unchanged scientific content
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/manuscript/p01-icaisc-layout | cut -f1)" = "$GITHUB_SHA"
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=60 -o Acquire::https::Timeout=60 update -qq
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=60 -o Acquire::https::Timeout=60 install -y --no-install-recommends latexmk texlive-luatex texlive-latex-extra texlive-fonts-recommended poppler-utils
+          p=manuscripts/MSC-RVI-P01/icaisc
+          test "$(git hash-object "$p/main.tex")" = ba62d05154db9aa4d0e3e4239353a3c2023bead6
+          tmp="$(mktemp -d)"
+          cp "$p/main.tex" "$p/llncs.cls" "$tmp/"
+          mkdir "$tmp/figures"
+          cp "$p/figures/planning-effort.pdf" "$tmp/figures/"
+          (cd "$tmp"; latexmk -pdflua -interaction=nonstopmode -halt-on-error main.tex)
+          pdftotext -layout "$p/MSC-RVI-P01.pdf" "$tmp/old.txt"
+          pdftotext -layout "$tmp/main.pdf" "$tmp/new.txt"
+          python3 - "$tmp" <<'PY'
+          from pathlib import Path
+          import sys
+          p = Path(sys.argv[1])
+          old, new = [(p / n).read_text() for n in ('old.txt', 'new.txt')]
+          assert old.split() == new.split(), 'Article text changed'
+          pages = [s for s in new.split('\f') if s.strip()]
+          assert len(pages) == 11, 'Page count changed'
+          lines = [s.strip() for s in pages[0].splitlines() if s.strip()]
+          assert lines[:3] == ['When Do Simple Heuristics Suffice?', 'An Exact-Oracle Analysis of Planning', 'Failures in Robotic Visual Inspection'], lines[:3]
+          print('PASS: requested title break, 11 pages, unchanged article text')
+          PY
+          cp "$tmp/main.pdf" "$p/MSC-RVI-P01.pdf"
+          python3 "$p/scripts/verify.py" --out "$RUNNER_TEMP/title-verified" --build
+          python3 "$p/scripts/package.py" --out "$RUNNER_TEMP/title-submission/MSC-RVI-P01-sources.zip"
+          cp "$p/MSC-RVI-P01.pdf" "$RUNNER_TEMP/title-submission/"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$p/MSC-RVI-P01.pdf"
+          git diff --cached --check
+          git commit -m 'docs(p01): retain PDF with balanced Failures title line'
+          git push origin HEAD:refs/heads/manuscript/p01-icaisc-layout
+      - name: Upload updated submission package
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: icaisc-title-submission
+          path: ${{ runner.temp }}/title-submission/
+          if-no-files-found: error
