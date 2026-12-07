@@ -1,0 +1,3458 @@
+{
+  "baseline": {
+    "1.05": {
+      "feasible_greedy": {
+        "absent": 0,
+        "dead": 28,
+        "difference_all_case_pp": -13.863378684807259,
+        "difference_matched_legal_pp": -13.863378684807259,
+        "illegal": 0,
+        "legal_n": 42,
+        "legal_rate": 0.6666666666666666,
+        "n": 42,
+        "observed_all_case_rate": 0.6666666666666666,
+        "random_all_case_rate": 0.8053004535147392,
+        "random_matched_legal_rate": 0.8053004535147392
+      },
+      "fixed_order": {
+        "absent": 0,
+        "dead": 26,
+        "difference_all_case_pp": null,
+        "difference_matched_legal_pp": -0.0855654761904745,
+        "illegal": 10,
+        "legal_n": 32,
+        "legal_rate": 0.8125,
+        "n": 42,
+        "observed_all_case_rate": 0.6190476190476191,
+        "random_all_case_rate": 0.8053004535147392,
+        "random_matched_legal_rate": 0.8133556547619047
+      },
+      "fixed_weight": {
+        "absent": 0,
+        "dead": 4,
+        "difference_all_case_pp": -71.0062358276644,
+        "difference_matched_legal_pp": -71.0062358276644,
+        "illegal": 0,
+        "legal_n": 42,
+        "legal_rate": 0.09523809523809523,
+        "n": 42,
+        "observed_all_case_rate": 0.09523809523809523,
+        "random_all_case_rate": 0.8053004535147392,
+        "random_matched_legal_rate": 0.8053004535147392
+      },
+      "fuzzy_budget": {
+        "absent": 0,
+        "dead": 4,
+        "difference_all_case_pp": -71.0062358276644,
+        "difference_matched_legal_pp": -71.0062358276644,
+        "illegal": 0,
+        "legal_n": 42,
+        "legal_rate": 0.09523809523809523,
+        "n": 42,
+        "observed_all_case_rate": 0.09523809523809523,
+        "random_all_case_rate": 0.8053004535147392,
+        "random_matched_legal_rate": 0.8053004535147392
+      },
+      "gain_per_cost": {
+        "absent": 0,
+        "dead": 4,
+        "difference_all_case_pp": -71.0062358276644,
+        "difference_matched_legal_pp": -71.0062358276644,
+        "illegal": 0,
+        "legal_n": 42,
+        "legal_rate": 0.09523809523809523,
+        "n": 42,
+        "observed_all_case_rate": 0.09523809523809523,
+        "random_all_case_rate": 0.8053004535147392,
+        "random_matched_legal_rate": 0.8053004535147392
+      },
+      "greedy_coverage": {
+        "absent": 0,
+        "dead": 23,
+        "difference_all_case_pp": null,
+        "difference_matched_legal_pp": -15.765306122448974,
+        "illegal": 7,
+        "legal_n": 35,
+        "legal_rate": 0.6571428571428571,
+        "n": 42,
+        "observed_all_case_rate": 0.5476190476190477,
+        "random_all_case_rate": 0.8053004535147392,
+        "random_matched_legal_rate": 0.8147959183673469
+      },
+      "greedy_distance": {
+        "absent": 0,
+        "dead": 0,
+        "difference_all_case_pp": -80.53004535147392,
+        "difference_matched_legal_pp": -80.53004535147392,
+        "illegal": 0,
+        "legal_n": 42,
+        "legal_rate": 0.0,
+        "n": 42,
+        "observed_all_case_rate": 0.0,
+        "random_all_case_rate": 0.8053004535147392,
+        "random_matched_legal_rate": 0.8053004535147392
+      },
+      "receding_horizon_2": {
+        "absent": 0,
+        "dead": 22,
+        "difference_all_case_pp": -28.14909297052154,
+        "difference_matched_legal_pp": -28.14909297052154,
+        "illegal": 0,
+        "legal_n": 42,
+        "legal_rate": 0.5238095238095238,
+        "n": 42,
+        "observed_all_case_rate": 0.5238095238095238,
+        "random_all_case_rate": 0.8053004535147392,
+        "random_matched_legal_rate": 0.8053004535147392
+      },
+      "receding_horizon_3": {
+        "absent": 0,
+        "dead": 24,
+        "difference_all_case_pp": -23.387188208616784,
+        "difference_matched_legal_pp": -23.387188208616784,
+        "illegal": 0,
+        "legal_n": 42,
+        "legal_rate": 0.5714285714285714,
+        "n": 42,
+        "observed_all_case_rate": 0.5714285714285714,
+        "random_all_case_rate": 0.8053004535147392,
+        "random_matched_legal_rate": 0.8053004535147392
+      }
+    },
+    "1.4": {
+      "feasible_greedy": {
+        "absent": 0,
+        "dead": 0,
+        "difference_all_case_pp": -11.626984126984127,
+        "difference_matched_legal_pp": -11.626984126984127,
+        "illegal": 0,
+        "legal_n": 42,
+        "legal_rate": 0.0,
+        "n": 42,
+        "observed_all_case_rate": 0.0,
+        "random_all_case_rate": 0.11626984126984126,
+        "random_matched_legal_rate": 0.11626984126984126
+      },
+      "fixed_order": {
+        "absent": 0,
+        "dead": 4,
+        "difference_all_case_pp": null,
+        "difference_matched_legal_pp": -0.6175595238095244,
+        "illegal": 10,
+        "legal_n": 32,
+        "legal_rate": 0.125,
+        "n": 42,
+        "observed_all_case_rate": 0.09523809523809523,
+        "random_all_case_rate": 0.11626984126984126,
+        "random_matched_legal_rate": 0.13117559523809524
+      },
+      "fixed_weight": {
+        "absent": 0,
+        "dead": 0,
+        "difference_all_case_pp": -11.626984126984127,
+        "difference_matched_legal_pp": -11.626984126984127,
+        "illegal": 0,
+        "legal_n": 42,
+        "legal_rate": 0.0,
+        "n": 42,
+        "observed_all_case_rate": 0.0,
+        "random_all_case_rate": 0.11626984126984126,
+        "random_matched_legal_rate": 0.11626984126984126
+      },
+      "fuzzy_budget": {
+        "absent": 0,
+        "dead": 0,
+        "difference_all_case_pp": -11.626984126984127,
+        "difference_matched_legal_pp": -11.626984126984127,
+        "illegal": 0,
+        "legal_n": 42,
+        "legal_rate": 0.0,
+        "n": 42,
+        "observed_all_case_rate": 0.0,
+        "random_all_case_rate": 0.11626984126984126,
+        "random_matched_legal_rate": 0.11626984126984126
+      },
+      "gain_per_cost": {
+        "absent": 0,
+        "dead": 0,
+        "difference_all_case_pp": -11.626984126984127,
+        "difference_matched_legal_pp": -11.626984126984127,
+        "illegal": 0,
+        "legal_n": 42,
+        "legal_rate": 0.0,
+        "n": 42,
+        "observed_all_case_rate": 0.0,
+        "random_all_case_rate": 0.11626984126984126,
+        "random_matched_legal_rate": 0.11626984126984126
+      },
+      "greedy_coverage": {
+        "absent": 0,
+        "dead": 0,
+        "difference_all_case_pp": null,
+        "difference_matched_legal_pp": -12.972789115646258,
+        "illegal": 7,
+        "legal_n": 35,
+        "legal_rate": 0.0,
+        "n": 42,
+        "observed_all_case_rate": 0.0,
+        "random_all_case_rate": 0.11626984126984126,
+        "random_matched_legal_rate": 0.12972789115646258
+      },
+      "greedy_distance": {
+        "absent": 0,
+        "dead": 0,
+        "difference_all_case_pp": -11.626984126984127,
+        "difference_matched_legal_pp": -11.626984126984127,
+        "illegal": 0,
+        "legal_n": 42,
+        "legal_rate": 0.0,
+        "n": 42,
+        "observed_all_case_rate": 0.0,
+        "random_all_case_rate": 0.11626984126984126,
+        "random_matched_legal_rate": 0.11626984126984126
+      },
+      "receding_horizon_2": {
+        "absent": 0,
+        "dead": 0,
+        "difference_all_case_pp": -11.626984126984127,
+        "difference_matched_legal_pp": -11.626984126984127,
+        "illegal": 0,
+        "legal_n": 42,
+        "legal_rate": 0.0,
+        "n": 42,
+        "observed_all_case_rate": 0.0,
+        "random_all_case_rate": 0.11626984126984126,
+        "random_matched_legal_rate": 0.11626984126984126
+      },
+      "receding_horizon_3": {
+        "absent": 0,
+        "dead": 0,
+        "difference_all_case_pp": -11.626984126984127,
+        "difference_matched_legal_pp": -11.626984126984127,
+        "illegal": 0,
+        "legal_n": 42,
+        "legal_rate": 0.0,
+        "n": 42,
+        "observed_all_case_rate": 0.0,
+        "random_all_case_rate": 0.11626984126984126,
+        "random_matched_legal_rate": 0.11626984126984126
+      }
+    },
+    "all": {
+      "feasible_greedy": {
+        "absent": 0,
+        "dead": 28,
+        "difference_all_case_pp": -12.745181405895694,
+        "difference_matched_legal_pp": -12.745181405895694,
+        "illegal": 0,
+        "legal_n": 84,
+        "legal_rate": 0.3333333333333333,
+        "n": 84,
+        "observed_all_case_rate": 0.3333333333333333,
+        "random_all_case_rate": 0.46078514739229026,
+        "random_matched_legal_rate": 0.46078514739229026
+      },
+      "fixed_order": {
+        "absent": 0,
+        "dead": 30,
+        "difference_all_case_pp": null,
+        "difference_matched_legal_pp": -0.3515625000000022,
+        "illegal": 20,
+        "legal_n": 64,
+        "legal_rate": 0.46875,
+        "n": 84,
+        "observed_all_case_rate": 0.35714285714285715,
+        "random_all_case_rate": 0.46078514739229026,
+        "random_matched_legal_rate": 0.472265625
+      },
+      "fixed_weight": {
+        "absent": 0,
+        "dead": 4,
+        "difference_all_case_pp": -41.31660997732426,
+        "difference_matched_legal_pp": -41.31660997732426,
+        "illegal": 0,
+        "legal_n": 84,
+        "legal_rate": 0.047619047619047616,
+        "n": 84,
+        "observed_all_case_rate": 0.047619047619047616,
+        "random_all_case_rate": 0.46078514739229026,
+        "random_matched_legal_rate": 0.46078514739229026
+      },
+      "fuzzy_budget": {
+        "absent": 0,
+        "dead": 4,
+        "difference_all_case_pp": -41.31660997732426,
+        "difference_matched_legal_pp": -41.31660997732426,
+        "illegal": 0,
+        "legal_n": 84,
+        "legal_rate": 0.047619047619047616,
+        "n": 84,
+        "observed_all_case_rate": 0.047619047619047616,
+        "random_all_case_rate": 0.46078514739229026,
+        "random_matched_legal_rate": 0.46078514739229026
+      },
+      "gain_per_cost": {
+        "absent": 0,
+        "dead": 4,
+        "difference_all_case_pp": -41.31660997732426,
+        "difference_matched_legal_pp": -41.31660997732426,
+        "illegal": 0,
+        "legal_n": 84,
+        "legal_rate": 0.047619047619047616,
+        "n": 84,
+        "observed_all_case_rate": 0.047619047619047616,
+        "random_all_case_rate": 0.46078514739229026,
+        "random_matched_legal_rate": 0.46078514739229026
+      },
+      "greedy_coverage": {
+        "absent": 0,
+        "dead": 23,
+        "difference_all_case_pp": null,
+        "difference_matched_legal_pp": -14.369047619047615,
+        "illegal": 14,
+        "legal_n": 70,
+        "legal_rate": 0.32857142857142857,
+        "n": 84,
+        "observed_all_case_rate": 0.27380952380952384,
+        "random_all_case_rate": 0.46078514739229026,
+        "random_matched_legal_rate": 0.4722619047619047
+      },
+      "greedy_distance": {
+        "absent": 0,
+        "dead": 0,
+        "difference_all_case_pp": -46.07851473922903,
+        "difference_matched_legal_pp": -46.07851473922903,
+        "illegal": 0,
+        "legal_n": 84,
+        "legal_rate": 0.0,
+        "n": 84,
+        "observed_all_case_rate": 0.0,
+        "random_all_case_rate": 0.46078514739229026,
+        "random_matched_legal_rate": 0.46078514739229026
+      },
+      "receding_horizon_2": {
+        "absent": 0,
+        "dead": 22,
+        "difference_all_case_pp": -19.888038548752835,
+        "difference_matched_legal_pp": -19.888038548752835,
+        "illegal": 0,
+        "legal_n": 84,
+        "legal_rate": 0.2619047619047619,
+        "n": 84,
+        "observed_all_case_rate": 0.2619047619047619,
+        "random_all_case_rate": 0.46078514739229026,
+        "random_matched_legal_rate": 0.46078514739229026
+      },
+      "receding_horizon_3": {
+        "absent": 0,
+        "dead": 24,
+        "difference_all_case_pp": -17.507086167800455,
+        "difference_matched_legal_pp": -17.507086167800455,
+        "illegal": 0,
+        "legal_n": 84,
+        "legal_rate": 0.2857142857142857,
+        "n": 84,
+        "observed_all_case_rate": 0.2857142857142857,
+        "random_all_case_rate": 0.46078514739229026,
+        "random_matched_legal_rate": 0.46078514739229026
+      }
+    }
+  },
+  "coverage_regret": {
+    "feasible_greedy": {
+      "all": {
+        "mean": 0.12012781155383744,
+        "median": 0.12754645297791534,
+        "n": 192,
+        "q1": 0.0,
+        "q3": 0.1825349627375967
+      },
+      "feasible": {
+        "mean": 0.18660905731274105,
+        "median": 0.16895010570525204,
+        "n": 84,
+        "q1": 0.12288027649095279,
+        "q3": 0.2954025552892199
+      },
+      "infeasible": {
+        "mean": 0.06842017596357906,
+        "median": 0.0,
+        "n": 108,
+        "q1": 0.0,
+        "q3": 0.1539178765941205
+      }
+    },
+    "fixed_order": {
+      "all": {
+        "mean": 0.4106337474512092,
+        "median": 0.39520259927398216,
+        "n": 192,
+        "q1": 0.14712761394066098,
+        "q3": 0.6018941087513453
+      },
+      "feasible": {
+        "mean": 0.5616425868421699,
+        "median": 0.44316382756128936,
+        "n": 84,
+        "q1": 0.39520259927398216,
+        "q3": 0.6828403424249633
+      },
+      "infeasible": {
+        "mean": 0.29318242792490634,
+        "median": 0.3042427523261345,
+        "n": 108,
+        "q1": 0.0,
+        "q3": 0.466387383465095
+      }
+    },
+    "fixed_weight": {
+      "all": {
+        "mean": 0.07774505029182784,
+        "median": 0.0,
+        "n": 192,
+        "q1": 0.0,
+        "q3": 0.08583148513855757
+      },
+      "feasible": {
+        "mean": 0.10659477907924579,
+        "median": 0.0,
+        "n": 84,
+        "q1": 0.0,
+        "q3": 0.12754645297791534
+      },
+      "infeasible": {
+        "mean": 0.05530637234605832,
+        "median": 0.0,
+        "n": 108,
+        "q1": 0.0,
+        "q3": 0.08318097241242772
+      }
+    },
+    "fuzzy_budget": {
+      "all": {
+        "mean": 0.07627453960527675,
+        "median": 0.0,
+        "n": 192,
+        "q1": 0.0,
+        "q3": 0.08318097241242772
+      },
+      "feasible": {
+        "mean": 0.10659477907924579,
+        "median": 0.0,
+        "n": 84,
+        "q1": 0.0,
+        "q3": 0.12754645297791534
+      },
+      "infeasible": {
+        "mean": 0.05269213112552304,
+        "median": 0.0,
+        "n": 108,
+        "q1": 0.0,
+        "q3": 0.08318097241242772
+      }
+    },
+    "gain_per_cost": {
+      "all": {
+        "mean": 0.016666075032516613,
+        "median": 0.0,
+        "n": 192,
+        "q1": 0.0,
+        "q3": 0.0
+      },
+      "feasible": {
+        "mean": 0.02349216615793311,
+        "median": 0.0,
+        "n": 84,
+        "q1": 0.0,
+        "q3": 0.0
+      },
+      "infeasible": {
+        "mean": 0.01135689304608156,
+        "median": 0.0,
+        "n": 108,
+        "q1": 0.0,
+        "q3": 0.0
+      }
+    },
+    "greedy_coverage": {
+      "all": {
+        "mean": 0.33833372234937303,
+        "median": 0.3042427523261345,
+        "n": 192,
+        "q1": 0.0,
+        "q3": 0.5179530307109552
+      },
+      "feasible": {
+        "mean": 0.4519463789578956,
+        "median": 0.39520259927398216,
+        "n": 84,
+        "q1": 0.22844459711934326,
+        "q3": 0.6995215046733999
+      },
+      "infeasible": {
+        "mean": 0.24996832276496658,
+        "median": 0.17553666499386755,
+        "n": 108,
+        "q1": 0.0,
+        "q3": 0.3990430093467998
+      }
+    },
+    "greedy_distance": {
+      "all": {
+        "mean": 0.07139668092788208,
+        "median": 0.0,
+        "n": 192,
+        "q1": 0.0,
+        "q3": 0.08318097241242772
+      },
+      "feasible": {
+        "mean": 0.09377358692718538,
+        "median": 0.0,
+        "n": 84,
+        "q1": 0.0,
+        "q3": 0.12754645297791534
+      },
+      "infeasible": {
+        "mean": 0.05399242070620175,
+        "median": 0.0,
+        "n": 108,
+        "q1": 0.0,
+        "q3": 0.08318097241242772
+      }
+    },
+    "receding_horizon_2": {
+      "all": {
+        "mean": 0.056986504069595774,
+        "median": 0.0,
+        "n": 192,
+        "q1": 0.0,
+        "q3": 0.12754913677356292
+      },
+      "feasible": {
+        "mean": 0.08735497382044394,
+        "median": 0.11023093676810558,
+        "n": 84,
+        "q1": 0.0,
+        "q3": 0.15079623304764334
+      },
+      "infeasible": {
+        "mean": 0.033366583152269425,
+        "median": 0.0,
+        "n": 108,
+        "q1": 0.0,
+        "q3": 0.0
+      }
+    },
+    "receding_horizon_3": {
+      "all": {
+        "mean": 0.02503050112759303,
+        "median": 0.0,
+        "n": 192,
+        "q1": 0.0,
+        "q3": 0.0
+      },
+      "feasible": {
+        "mean": 0.04763067462729641,
+        "median": 0.0,
+        "n": 84,
+        "q1": 0.0,
+        "q3": 0.12754645297791534
+      },
+      "infeasible": {
+        "mean": 0.007452588405601514,
+        "median": 0.0,
+        "n": 108,
+        "q1": 0.0,
+        "q3": 0.0
+      }
+    }
+  },
+  "effort_checks": {
+    "feasible_greedy": {
+      "all": {
+        "mean": 23.25,
+        "median": 21.0,
+        "n": 84,
+        "q1": 20.0,
+        "q3": 26.0
+      },
+      "completed": {
+        "mean": 24.235294117647058,
+        "median": 26.0,
+        "n": 17,
+        "q1": 21.0,
+        "q3": 26.0
+      },
+      "failed": {
+        "mean": 23.0,
+        "median": 21.0,
+        "n": 67,
+        "q1": 20.0,
+        "q3": 26.0
+      }
+    },
+    "fixed_order": null,
+    "fixed_weight": null,
+    "fuzzy_budget": null,
+    "gain_per_cost": {
+      "all": {
+        "mean": 24.571428571428573,
+        "median": 26.0,
+        "n": 84,
+        "q1": 21.0,
+        "q3": 26.0
+      },
+      "completed": {
+        "mean": 24.457142857142856,
+        "median": 26.0,
+        "n": 70,
+        "q1": 21.0,
+        "q3": 26.0
+      },
+      "failed": {
+        "mean": 25.142857142857142,
+        "median": 23.5,
+        "n": 14,
+        "q1": 18.5,
+        "q3": 32.25
+      }
+    },
+    "greedy_coverage": null,
+    "greedy_distance": null,
+    "receding_horizon_2": {
+      "all": {
+        "mean": 118.60714285714286,
+        "median": 124.0,
+        "n": 84,
+        "q1": 80.0,
+        "q3": 157.0
+      },
+      "completed": {
+        "mean": 120.6829268292683,
+        "median": 130.0,
+        "n": 41,
+        "q1": 84.0,
+        "q3": 159.0
+      },
+      "failed": {
+        "mean": 116.62790697674419,
+        "median": 103.0,
+        "n": 43,
+        "q1": 76.5,
+        "q3": 155.0
+      }
+    },
+    "receding_horizon_3": {
+      "all": {
+        "mean": 452.10714285714283,
+        "median": 401.5,
+        "n": 84,
+        "q1": 266.75,
+        "q3": 599.25
+      },
+      "completed": {
+        "mean": 453.89285714285717,
+        "median": 301.0,
+        "n": 56,
+        "q1": 210.0,
+        "q3": 634.0
+      },
+      "failed": {
+        "mean": 448.5357142857143,
+        "median": 440.0,
+        "n": 28,
+        "q1": 287.0,
+        "q3": 570.75
+      }
+    }
+  },
+  "family_aggregates": {
+    "decision_dev_001": {
+      "feasible_greedy": {
+        "completion": 0.125,
+        "first_dead_end": 0.375,
+        "n": 8
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 8
+      },
+      "fixed_weight": {
+        "completion": 0.25,
+        "first_dead_end": 0.0,
+        "n": 8
+      },
+      "fuzzy_budget": {
+        "completion": 0.25,
+        "first_dead_end": 0.0,
+        "n": 8
+      },
+      "gain_per_cost": {
+        "completion": 0.375,
+        "first_dead_end": 0.5,
+        "n": 8
+      },
+      "greedy_coverage": {
+        "completion": 0.125,
+        "first_dead_end": 0.25,
+        "n": 8
+      },
+      "greedy_distance": {
+        "completion": 0.375,
+        "first_dead_end": 0.0,
+        "n": 8
+      },
+      "receding_horizon_2": {
+        "completion": 0.5,
+        "first_dead_end": 0.375,
+        "n": 8
+      },
+      "receding_horizon_3": {
+        "completion": 0.75,
+        "first_dead_end": 0.25,
+        "n": 8
+      }
+    },
+    "decision_dev_002": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 8
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 8
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 8
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 8
+      },
+      "gain_per_cost": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 8
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 8
+      },
+      "greedy_distance": {
+        "completion": 0.75,
+        "first_dead_end": 0.0,
+        "n": 8
+      },
+      "receding_horizon_2": {
+        "completion": 0.25,
+        "first_dead_end": 0.5,
+        "n": 8
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 8
+      }
+    },
+    "decision_dev_003": {
+      "feasible_greedy": {
+        "completion": 0.375,
+        "first_dead_end": 0.25,
+        "n": 8
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.375,
+        "n": 8
+      },
+      "fixed_weight": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 8
+      },
+      "fuzzy_budget": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 8
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 8
+      },
+      "greedy_coverage": {
+        "completion": 0.25,
+        "first_dead_end": 0.5,
+        "n": 8
+      },
+      "greedy_distance": {
+        "completion": 0.375,
+        "first_dead_end": 0.0,
+        "n": 8
+      },
+      "receding_horizon_2": {
+        "completion": 0.25,
+        "first_dead_end": 0.125,
+        "n": 8
+      },
+      "receding_horizon_3": {
+        "completion": 0.75,
+        "first_dead_end": 0.25,
+        "n": 8
+      }
+    },
+    "decision_dev_004": {
+      "feasible_greedy": {
+        "completion": 0.125,
+        "first_dead_end": 0.5,
+        "n": 8
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.75,
+        "n": 8
+      },
+      "fixed_weight": {
+        "completion": 0.5,
+        "first_dead_end": 0.25,
+        "n": 8
+      },
+      "fuzzy_budget": {
+        "completion": 0.5,
+        "first_dead_end": 0.25,
+        "n": 8
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 8
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 8
+      },
+      "greedy_distance": {
+        "completion": 0.625,
+        "first_dead_end": 0.0,
+        "n": 8
+      },
+      "receding_horizon_2": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 8
+      },
+      "receding_horizon_3": {
+        "completion": 0.25,
+        "first_dead_end": 0.5,
+        "n": 8
+      }
+    },
+    "decision_dev_005": {
+      "feasible_greedy": {
+        "completion": 0.125,
+        "first_dead_end": 0.4375,
+        "n": 16
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.25,
+        "n": 16
+      },
+      "fixed_weight": {
+        "completion": 0.75,
+        "first_dead_end": 0.0,
+        "n": 16
+      },
+      "fuzzy_budget": {
+        "completion": 0.75,
+        "first_dead_end": 0.0,
+        "n": 16
+      },
+      "gain_per_cost": {
+        "completion": 0.875,
+        "first_dead_end": 0.0,
+        "n": 16
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.25,
+        "n": 16
+      },
+      "greedy_distance": {
+        "completion": 0.75,
+        "first_dead_end": 0.0,
+        "n": 16
+      },
+      "receding_horizon_2": {
+        "completion": 0.1875,
+        "first_dead_end": 0.375,
+        "n": 16
+      },
+      "receding_horizon_3": {
+        "completion": 0.625,
+        "first_dead_end": 0.375,
+        "n": 16
+      }
+    },
+    "decision_dev_006": {
+      "feasible_greedy": {
+        "completion": 0.08333333333333333,
+        "first_dead_end": 0.3333333333333333,
+        "n": 12
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 12
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 12
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 12
+      },
+      "gain_per_cost": {
+        "completion": 0.8333333333333334,
+        "first_dead_end": 0.0,
+        "n": 12
+      },
+      "greedy_coverage": {
+        "completion": 0.4166666666666667,
+        "first_dead_end": 0.0,
+        "n": 12
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 12
+      },
+      "receding_horizon_2": {
+        "completion": 0.4166666666666667,
+        "first_dead_end": 0.25,
+        "n": 12
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.3333333333333333,
+        "n": 12
+      }
+    },
+    "decision_dev_007": {
+      "feasible_greedy": {
+        "completion": 0.25,
+        "first_dead_end": 0.25,
+        "n": 8
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 8
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 8
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 8
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 8
+      },
+      "greedy_coverage": {
+        "completion": 0.125,
+        "first_dead_end": 0.0,
+        "n": 8
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 8
+      },
+      "receding_horizon_2": {
+        "completion": 0.75,
+        "first_dead_end": 0.0,
+        "n": 8
+      },
+      "receding_horizon_3": {
+        "completion": 0.875,
+        "first_dead_end": 0.125,
+        "n": 8
+      }
+    },
+    "decision_dev_008": {
+      "feasible_greedy": {
+        "completion": 0.4375,
+        "first_dead_end": 0.125,
+        "n": 16
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.3125,
+        "n": 16
+      },
+      "fixed_weight": {
+        "completion": 0.75,
+        "first_dead_end": 0.125,
+        "n": 16
+      },
+      "fuzzy_budget": {
+        "completion": 0.75,
+        "first_dead_end": 0.125,
+        "n": 16
+      },
+      "gain_per_cost": {
+        "completion": 0.9375,
+        "first_dead_end": 0.0,
+        "n": 16
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.3125,
+        "n": 16
+      },
+      "greedy_distance": {
+        "completion": 0.8125,
+        "first_dead_end": 0.0,
+        "n": 16
+      },
+      "receding_horizon_2": {
+        "completion": 0.9375,
+        "first_dead_end": 0.0625,
+        "n": 16
+      },
+      "receding_horizon_3": {
+        "completion": 0.9375,
+        "first_dead_end": 0.0625,
+        "n": 16
+      }
+    }
+  },
+  "h3_first_action_features": {
+    "first_dead_end": {
+      "area_gain": {
+        "mean": 0.25589852100154425,
+        "median": 0.24544001796355802,
+        "n": 24,
+        "q1": 0.19753743845954186,
+        "q3": 0.2989311756180621
+      },
+      "cost_fraction": {
+        "mean": 0.240529843836045,
+        "median": 0.24691193083644591,
+        "n": 24,
+        "q1": 0.21920611887485802,
+        "q3": 0.27576778215822856
+      },
+      "dead_fraction": {
+        "mean": 0.8103174603174602,
+        "median": 0.8333333333333334,
+        "n": 24,
+        "q1": 0.75,
+        "q3": 0.8616071428571428
+      },
+      "distance_m": {
+        "mean": 3.673075751027835,
+        "median": 3.8318061721321466,
+        "n": 24,
+        "q1": 3.6466366487460267,
+        "q3": 4.012664239014626
+      }
+    },
+    "other": {
+      "area_gain": {
+        "mean": 0.2538884547254898,
+        "median": 0.24544001796355802,
+        "n": 60,
+        "q1": 0.18491494184970902,
+        "q3": 0.32495785314136993
+      },
+      "cost_fraction": {
+        "mean": 0.13025100158637673,
+        "median": 0.11882446166577959,
+        "n": 60,
+        "q1": 0.08117667338361435,
+        "q3": 0.17829943671735113
+      },
+      "dead_fraction": {
+        "mean": 0.3209722222222222,
+        "median": 0.16666666666666666,
+        "n": 60,
+        "q1": 0.0,
+        "q3": 0.75
+      },
+      "distance_m": {
+        "mean": 2.450037656498547,
+        "median": 2.1624538942004152,
+        "n": 60,
+        "q1": 1.4741444716014056,
+        "q3": 3.8166537453866654
+      }
+    }
+  },
+  "paired": {
+    "gain_per_cost__receding_horizon_3": {
+      "all": {
+        "completion_difference_pp": 16.666666666666664,
+        "dead_end_overlap": 2,
+        "first_dead_end_difference_pp": -23.809523809523807,
+        "n": 84,
+        "transitions": [
+          {
+            "left": "completed",
+            "n": 50,
+            "right": "completed"
+          },
+          {
+            "left": "completed",
+            "n": 16,
+            "right": "flf_1"
+          },
+          {
+            "left": "completed",
+            "n": 4,
+            "right": "flf_later"
+          },
+          {
+            "left": "flf_1",
+            "n": 2,
+            "right": "completed"
+          },
+          {
+            "left": "flf_1",
+            "n": 2,
+            "right": "flf_1"
+          },
+          {
+            "left": "flf_later",
+            "n": 4,
+            "right": "completed"
+          },
+          {
+            "left": "flf_later",
+            "n": 6,
+            "right": "flf_1"
+          }
+        ]
+      },
+      "bootstrap": {
+        "completion": {
+          "equal_family_mean_pp": 16.666666666666664,
+          "leave_one_family_out_pp": {
+            "decision_dev_001": 22.36842105263158,
+            "decision_dev_002": 18.42105263157895,
+            "decision_dev_003": 15.789473684210526,
+            "decision_dev_004": 10.526315789473685,
+            "decision_dev_005": 14.705882352941176,
+            "decision_dev_006": 13.88888888888889,
+            "decision_dev_007": 17.105263157894736,
+            "decision_dev_008": 20.58823529411765
+          },
+          "percentile_95_pp": [
+            -1.25,
+            35.0
+          ]
+        },
+        "families": 8,
+        "first_dead_end": {
+          "equal_family_mean_pp": -23.697916666666664,
+          "leave_one_family_out_pp": {
+            "decision_dev_001": -28.94736842105263,
+            "decision_dev_002": -21.05263157894737,
+            "decision_dev_003": -23.68421052631579,
+            "decision_dev_004": -21.05263157894737,
+            "decision_dev_005": -20.58823529411765,
+            "decision_dev_006": -22.22222222222222,
+            "decision_dev_007": -25.0,
+            "decision_dev_008": -27.941176470588236
+          },
+          "percentile_95_pp": [
+            -38.04347826086956,
+            -8.695652173913043
+          ]
+        },
+        "interpretation": "exploratory family-resampling sensitivity, not population inference",
+        "replicates": 10000,
+        "seed": 20261207
+      },
+      "by_budget": {
+        "1.05": {
+          "completion_difference_pp": 30.952380952380953,
+          "dead_end_overlap": 2,
+          "first_dead_end_difference_pp": -47.61904761904761,
+          "n": 42,
+          "transitions": [
+            {
+              "left": "completed",
+              "n": 11,
+              "right": "completed"
+            },
+            {
+              "left": "completed",
+              "n": 16,
+              "right": "flf_1"
+            },
+            {
+              "left": "completed",
+              "n": 2,
+              "right": "flf_later"
+            },
+            {
+              "left": "flf_1",
+              "n": 2,
+              "right": "completed"
+            },
+            {
+              "left": "flf_1",
+              "n": 2,
+              "right": "flf_1"
+            },
+            {
+              "left": "flf_later",
+              "n": 3,
+              "right": "completed"
+            },
+            {
+              "left": "flf_later",
+              "n": 6,
+              "right": "flf_1"
+            }
+          ]
+        },
+        "1.4": {
+          "completion_difference_pp": 2.380952380952381,
+          "dead_end_overlap": 0,
+          "first_dead_end_difference_pp": 0.0,
+          "n": 42,
+          "transitions": [
+            {
+              "left": "completed",
+              "n": 39,
+              "right": "completed"
+            },
+            {
+              "left": "completed",
+              "n": 2,
+              "right": "flf_later"
+            },
+            {
+              "left": "flf_later",
+              "n": 1,
+              "right": "completed"
+            }
+          ]
+        }
+      }
+    },
+    "receding_horizon_2__receding_horizon_3": {
+      "all": {
+        "completion_difference_pp": -17.857142857142858,
+        "dead_end_overlap": 20,
+        "first_dead_end_difference_pp": -2.380952380952381,
+        "n": 84,
+        "transitions": [
+          {
+            "left": "completed",
+            "n": 36,
+            "right": "completed"
+          },
+          {
+            "left": "completed",
+            "n": 3,
+            "right": "flf_1"
+          },
+          {
+            "left": "completed",
+            "n": 2,
+            "right": "flf_later"
+          },
+          {
+            "left": "flf_1",
+            "n": 2,
+            "right": "completed"
+          },
+          {
+            "left": "flf_1",
+            "n": 20,
+            "right": "flf_1"
+          },
+          {
+            "left": "flf_later",
+            "n": 18,
+            "right": "completed"
+          },
+          {
+            "left": "flf_later",
+            "n": 1,
+            "right": "flf_1"
+          },
+          {
+            "left": "flf_later",
+            "n": 2,
+            "right": "flf_later"
+          }
+        ]
+      },
+      "bootstrap": {
+        "completion": {
+          "equal_family_mean_pp": -17.447916666666668,
+          "leave_one_family_out_pp": {
+            "decision_dev_001": -17.105263157894736,
+            "decision_dev_002": -17.105263157894736,
+            "decision_dev_003": -14.473684210526315,
+            "decision_dev_004": -22.36842105263158,
+            "decision_dev_005": -11.764705882352942,
+            "decision_dev_006": -19.444444444444443,
+            "decision_dev_007": -18.42105263157895,
+            "decision_dev_008": -22.058823529411764
+          },
+          "percentile_95_pp": [
+            -33.333333333333336,
+            -2.4999999999999996
+          ]
+        },
+        "families": 8,
+        "first_dead_end": {
+          "equal_family_mean_pp": -2.6041666666666665,
+          "leave_one_family_out_pp": {
+            "decision_dev_001": -3.9473684210526314,
+            "decision_dev_002": -2.6315789473684212,
+            "decision_dev_003": -1.3157894736842104,
+            "decision_dev_004": -2.6315789473684212,
+            "decision_dev_005": -2.9411764705882355,
+            "decision_dev_006": -1.3888888888888888,
+            "decision_dev_007": -1.3157894736842104,
+            "decision_dev_008": -2.9411764705882355
+          },
+          "percentile_95_pp": [
+            -7.142857142857143,
+            2.272727272727273
+          ]
+        },
+        "interpretation": "exploratory family-resampling sensitivity, not population inference",
+        "replicates": 10000,
+        "seed": 20261207
+      },
+      "by_budget": {
+        "1.05": {
+          "completion_difference_pp": -14.285714285714285,
+          "dead_end_overlap": 20,
+          "first_dead_end_difference_pp": -4.761904761904762,
+          "n": 42,
+          "transitions": [
+            {
+              "left": "completed",
+              "n": 7,
+              "right": "completed"
+            },
+            {
+              "left": "completed",
+              "n": 3,
+              "right": "flf_1"
+            },
+            {
+              "left": "flf_1",
+              "n": 2,
+              "right": "completed"
+            },
+            {
+              "left": "flf_1",
+              "n": 20,
+              "right": "flf_1"
+            },
+            {
+              "left": "flf_later",
+              "n": 7,
+              "right": "completed"
+            },
+            {
+              "left": "flf_later",
+              "n": 1,
+              "right": "flf_1"
+            },
+            {
+              "left": "flf_later",
+              "n": 2,
+              "right": "flf_later"
+            }
+          ]
+        },
+        "1.4": {
+          "completion_difference_pp": -21.428571428571427,
+          "dead_end_overlap": 0,
+          "first_dead_end_difference_pp": 0.0,
+          "n": 42,
+          "transitions": [
+            {
+              "left": "completed",
+              "n": 29,
+              "right": "completed"
+            },
+            {
+              "left": "completed",
+              "n": 2,
+              "right": "flf_later"
+            },
+            {
+              "left": "flf_later",
+              "n": 11,
+              "right": "completed"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "positive_gain": {
+    "by_method": {
+      "feasible_greedy": {
+        "initial_choice_outside_af_plus_n": 0,
+        "positive_gain_policy": true,
+        "stopped_viable_n": 0,
+        "stopped_without_positive_continuation_n": 0
+      },
+      "fixed_order": {
+        "initial_choice_outside_af_plus_n": 0,
+        "positive_gain_policy": false,
+        "stopped_viable_n": 24,
+        "stopped_without_positive_continuation_n": 1
+      },
+      "fixed_weight": {
+        "initial_choice_outside_af_plus_n": 0,
+        "positive_gain_policy": true,
+        "stopped_viable_n": 6,
+        "stopped_without_positive_continuation_n": 0
+      },
+      "fuzzy_budget": {
+        "initial_choice_outside_af_plus_n": 0,
+        "positive_gain_policy": true,
+        "stopped_viable_n": 6,
+        "stopped_without_positive_continuation_n": 0
+      },
+      "gain_per_cost": {
+        "initial_choice_outside_af_plus_n": 0,
+        "positive_gain_policy": true,
+        "stopped_viable_n": 0,
+        "stopped_without_positive_continuation_n": 0
+      },
+      "greedy_coverage": {
+        "initial_choice_outside_af_plus_n": 0,
+        "positive_gain_policy": true,
+        "stopped_viable_n": 27,
+        "stopped_without_positive_continuation_n": 1
+      },
+      "greedy_distance": {
+        "initial_choice_outside_af_plus_n": 0,
+        "positive_gain_policy": true,
+        "stopped_viable_n": 10,
+        "stopped_without_positive_continuation_n": 0
+      },
+      "receding_horizon_2": {
+        "initial_choice_outside_af_plus_n": 0,
+        "positive_gain_policy": false,
+        "stopped_viable_n": 0,
+        "stopped_without_positive_continuation_n": 0
+      },
+      "receding_horizon_3": {
+        "initial_choice_outside_af_plus_n": 0,
+        "positive_gain_policy": false,
+        "stopped_viable_n": 0,
+        "stopped_without_positive_continuation_n": 0
+      }
+    },
+    "cases_with_restricted_first_actions": 6,
+    "feasible_with_positive_route": 84
+  },
+  "scene_aggregates": {
+    "decision_dev_001_n6_f55_o0": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      }
+    },
+    "decision_dev_001_n6_f55_o1": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      }
+    },
+    "decision_dev_001_n8_f55_o0": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      }
+    },
+    "decision_dev_001_n8_f55_o1": {
+      "feasible_greedy": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      }
+    },
+    "decision_dev_002_n6_f55_o0": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      }
+    },
+    "decision_dev_002_n6_f55_o1": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      }
+    },
+    "decision_dev_002_n8_f55_o0": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      }
+    },
+    "decision_dev_002_n8_f55_o1": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      }
+    },
+    "decision_dev_003_n6_f55_o0": {
+      "feasible_greedy": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      }
+    },
+    "decision_dev_003_n6_f55_o1": {
+      "feasible_greedy": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      }
+    },
+    "decision_dev_003_n8_f55_o0": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 1.0,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      }
+    },
+    "decision_dev_003_n8_f55_o1": {
+      "feasible_greedy": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      }
+    },
+    "decision_dev_004_n6_f55_o0": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      }
+    },
+    "decision_dev_004_n6_f55_o1": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      }
+    },
+    "decision_dev_004_n8_f55_o0": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 1.0,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      }
+    },
+    "decision_dev_004_n8_f55_o1": {
+      "feasible_greedy": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 1.0,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      }
+    },
+    "decision_dev_005_n6_f18_o0": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      }
+    },
+    "decision_dev_005_n6_f18_o1": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      }
+    },
+    "decision_dev_005_n6_f55_o0": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      }
+    },
+    "decision_dev_005_n6_f55_o1": {
+      "feasible_greedy": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      }
+    },
+    "decision_dev_005_n8_f18_o0": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      }
+    },
+    "decision_dev_005_n8_f18_o1": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      }
+    },
+    "decision_dev_005_n8_f55_o0": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      }
+    },
+    "decision_dev_005_n8_f55_o1": {
+      "feasible_greedy": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      }
+    },
+    "decision_dev_006_n6_f55_o0": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      }
+    },
+    "decision_dev_006_n6_f55_o1": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      }
+    },
+    "decision_dev_006_n8_f18_o0": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      }
+    },
+    "decision_dev_006_n8_f18_o1": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      }
+    },
+    "decision_dev_006_n8_f55_o0": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      }
+    },
+    "decision_dev_006_n8_f55_o1": {
+      "feasible_greedy": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      }
+    },
+    "decision_dev_007_n6_f55_o0": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      }
+    },
+    "decision_dev_007_n6_f55_o1": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      }
+    },
+    "decision_dev_007_n8_f55_o0": {
+      "feasible_greedy": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      }
+    },
+    "decision_dev_007_n8_f55_o1": {
+      "feasible_greedy": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      }
+    },
+    "decision_dev_008_n6_f18_o0": {
+      "feasible_greedy": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      }
+    },
+    "decision_dev_008_n6_f18_o1": {
+      "feasible_greedy": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      }
+    },
+    "decision_dev_008_n6_f55_o0": {
+      "feasible_greedy": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      }
+    },
+    "decision_dev_008_n6_f55_o1": {
+      "feasible_greedy": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      }
+    },
+    "decision_dev_008_n8_f18_o0": {
+      "feasible_greedy": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      }
+    },
+    "decision_dev_008_n8_f18_o1": {
+      "feasible_greedy": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      }
+    },
+    "decision_dev_008_n8_f55_o0": {
+      "feasible_greedy": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 1.0,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 0.5,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      }
+    },
+    "decision_dev_008_n8_f55_o1": {
+      "feasible_greedy": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fixed_order": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "fixed_weight": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "fuzzy_budget": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "gain_per_cost": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "greedy_coverage": {
+        "completion": 0.0,
+        "first_dead_end": 0.5,
+        "n": 2
+      },
+      "greedy_distance": {
+        "completion": 0.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_2": {
+        "completion": 1.0,
+        "first_dead_end": 0.0,
+        "n": 2
+      },
+      "receding_horizon_3": {
+        "completion": 0.5,
+        "first_dead_end": 0.5,
+        "n": 2
+      }
+    }
+  }
+}

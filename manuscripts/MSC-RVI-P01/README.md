@@ -1,9 +1,8 @@
 # Paper 01
 
-**ICAISC manuscript v1.4.0:** [Article PDF](icaisc/MSC-RVI-P01.pdf) ·
-[LaTeX source](icaisc/main.tex). The article contains the
-classification rule, full family-omission results, and reproducibility
-method in its main text. No separate supplement is required to read it.
+**ICAISC manuscript v1.5.0:** [Article PDF](icaisc/MSC-RVI-P01.pdf) ·
+[LaTeX source](icaisc/main.tex). The article contains prefix-level diagnosis, paired budget comparisons, coverage regret,
+family-resampling sensitivity, and reproducibility in its main text. No separate supplement is required to read it.
 
 Working title: **Reproducible Simulation Benchmark for Autonomous Robotic Visual Inspection**
 

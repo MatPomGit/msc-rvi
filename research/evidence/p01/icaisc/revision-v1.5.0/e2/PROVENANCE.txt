@@ -1,0 +1,8 @@
+Original E2 source: 6a3aba8b774c8ea8630bfee27c7843f871b1a390
+Original run 47884754263, artifact 16088729516, ZIP SHA256 44e5626325d9da1d5c27971ec64c69453090de4492e7edc129d6797e3e704d70
+Regenerated on cf28f88ea00b86ca9feea24f58f46121a93c96cc; run 47886157009; all three JSON SHA256 values equal to original E2 outputs
+Command: python3 research/evidence/p01/icaisc/revision-v1.5.0/analyze.py --population research/evidence/p01/icaisc/r05.zip --archive research/evidence/p01/rvi-r03-r06/rvi_r06_results.json --out research/evidence/p01/icaisc/revision-v1.5.0/e2
+Evidence: exploratory, 1728 original archived trials
+Python 3.12.3
+3b3c9d4f5da790be44748d28eeee915561d6480996ae25027396618e15adb8c7  research/evidence/p01/icaisc/r05.zip
+1216f63cf7f19bddfe17f65f934fb623bd88408637846cad2603a2095929f24a  research/evidence/p01/rvi-r03-r06/rvi_r06_results.json

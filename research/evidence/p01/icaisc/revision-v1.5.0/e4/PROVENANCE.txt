@@ -1,0 +1,8 @@
+Python 3.12.3
+Source SHA: cf28f88ea00b86ca9feea24f58f46121a93c96cc
+CI run: 47886157009; attempt: 1
+Evidence: exploratory simulation archive, offline retrospective analysis; no new policy runs
+Seed: 20261207; 10000 family bootstrap replicates
+Command: python3 research/evidence/p01/icaisc/revision-v1.5.0/metrics.py --population research/evidence/p01/icaisc/r05.zip --archive research/evidence/p01/rvi-r03-r06/rvi_r06_results.json --prefix-results research/evidence/p01/icaisc/revision-v1.5.0/e2 --out research/evidence/p01/icaisc/revision-v1.5.0/e4/metrics.json
+3b3c9d4f5da790be44748d28eeee915561d6480996ae25027396618e15adb8c7  research/evidence/p01/icaisc/r05.zip
+1216f63cf7f19bddfe17f65f934fb623bd88408637846cad2603a2095929f24a  research/evidence/p01/rvi-r03-r06/rvi_r06_results.json

@@ -18,17 +18,19 @@ SPEC.loader.exec_module(verify)
 
 class ICAISCVerificationTests(unittest.TestCase):
     def setUp(self):
-        self.summary = json.loads((EVIDENCE / "history/r06-report.json").read_text())
-        self.diagnosis = json.loads((EVIDENCE / "history/first-action-diagnosis-v1.2.0.json").read_text())
+        revision = EVIDENCE / "revision-v1.5.0"
+        self.prefix = json.loads((revision / "e2/summary.json").read_text())
+        self.metrics = json.loads((revision / "e4/metrics.json").read_text())
+        self.sensitivity = json.loads((revision / "e4b/sensitivity.json").read_text())
 
     def test_reference_tables(self):
-        verify.check_tables(self.summary, self.diagnosis)
+        verify.check_v150_tables(self.prefix, self.metrics, self.sensitivity)
 
     def test_changed_aggregate_rejected(self):
-        changed = copy.deepcopy(self.summary)
-        changed["oracle_feasible_cases"]["gain_per_cost"]["transition_mean"] += 1
-        with self.assertRaisesRegex(ValueError, "Table 2 mismatch"):
-            verify.check_tables(changed, self.diagnosis)
+        changed = copy.deepcopy(self.metrics)
+        changed["effort_checks"]["gain_per_cost"]["all"]["mean"] += 1
+        with self.assertRaisesRegex(ValueError, "v1.5.0 table mismatch"):
+            verify.check_v150_tables(self.prefix, changed, self.sensitivity)
 
     def test_changed_table_rejected(self):
         source = (MANUSCRIPT / "main.tex").read_text()
@@ -38,8 +40,8 @@ class ICAISCVerificationTests(unittest.TestCase):
             root = Path(tmp)
             (root / "main.tex").write_text(changed)
             with patch.object(verify, "ROOT", root):
-                with self.assertRaisesRegex(ValueError, "Table 2 mismatch"):
-                    verify.check_tables(self.summary, self.diagnosis)
+                with self.assertRaisesRegex(ValueError, "v1.5.0 table mismatch"):
+                    verify.check_v150_tables(self.prefix, self.metrics, self.sensitivity)
 
     def test_missing_figure_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
