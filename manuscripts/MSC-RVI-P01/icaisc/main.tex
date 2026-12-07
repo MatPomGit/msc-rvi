@@ -1,12 +1,12 @@
-% Version 1.3.1; internal source revision only.
+% Version 1.4.0
 \documentclass[runningheads]{llncs}
 \usepackage{amsmath,graphicx,url,booktabs}
-\usepackage[hidelinks,pdfauthor={Anonymous},pdftitle={Exact-Oracle Diagnosis of First-Action Failures in Budget-Constrained Robotic Visual Inspection},pdfsubject={Robotic visual inspection}]{hyperref}
+\usepackage[hidelinks,pdfauthor={Mateusz Pomianek},pdftitle={Exact-Oracle Diagnosis of First-Action Failures in Budget-Constrained Robotic Visual Inspection},pdfsubject={Robotic visual inspection}]{hyperref}
 \begin{document}
 \title{Exact-Oracle Diagnosis of First-Action Failures in Budget-Constrained Robotic Visual Inspection}
 \titlerunning{Exact-Oracle Diagnosis of Inspection Failures}
-\author{Anonymous submission}
-\authorrunning{Anonymous}
+\author{Mateusz Pomianek}
+\authorrunning{M. Pomianek}
 \institute{}
 \maketitle
 \begin{abstract}
@@ -28,7 +28,7 @@ View planning for automated object reconstruction and inspection involves balanc
 
 Graph-based inspection planning provides another relevant comparison. Fu et al.~\cite{fu2023} formulate inspection on sampled roadmaps and develop efficient near-optimal graph search in a method with asymptotic optimality properties. Their framework studies the trade-off between computational effort, coverage and route length. The present benchmark instead uses exact search as an evaluation reference on a small finite model. The reference is used only to label feasible missions and classify the recorded first actions. Mizutani et al.~\cite{mizutani2025} formulate Graph Inspection as minimum-weight closed walks covering all colors, allowing repeated vertices. They develop exact dynamic programming and integer linear programming (Sections 2 and 3 of the full author version). Our open, distinct-candidate sequences use a fixed duration limit; enumeration supplies retrospective labels rather than an alternative optimization algorithm.
 
-Budgeted informative path planning addresses a related but distinct objective. Singh et al.~\cite{singh2009} optimize information collected by robots under resource limits, and show in Section 4 and Fig. 3 that initial choices based on reward or reward per cost can be arbitrarily worse than the optimal informative tour. Their objective is information utility under a resource limit with a prescribed endpoint; our endpoint is binary full coverage and the first-action label concerns existence of a continuation. Here the primary endpoint is observing every required patch, rather than maximizing information utility. This permits an explicit Boolean feasibility label for the whole mission and for each first action.
+Budgeted informative path planning addresses a related but distinct objective. Singh et al.~\cite{singh2009} optimize information collected by robots under resource limits, and show in Section 4 and Fig. 3 that initial choices based on reward or reward per cost can be arbitrarily worse than the optimal informative tour. Their objective is information utility under a resource limit with a prescribed endpoint. Here the primary endpoint is observing every required patch, yielding a Boolean feasibility label for the mission and for each first action.
 
 Dead-end analysis is not new to planning. Hoffmann~\cite{hoffmann2001} investigates the topology of heuristic search spaces in planning benchmarks. Seipp et al.~\cite{seipp2016} distinguish solvable states and dead ends in the analysis of potential heuristics, including the requirement that a heuristic avoid directing search from a solvable state into a dead end. Our use of first-action viability follows this established distinction. The narrower application studied here is the decomposition of actual inspection-policy outcomes using exact finite-model labels. This decomposition complements aggregate completion and transition-check counts; it does not establish that the concept of dead-end detection, exact enumeration, or the use of greedy rules is novel.
 
@@ -142,7 +142,7 @@ Figure~\ref{fig:effort} and Table~\ref{tab:effort} compare the four instrumented
 
 \begin{figure}[tb]
 \centering
-\includegraphics[width=\linewidth]{figures/planning-effort-v1.2.0.pdf}
+\includegraphics[width=\linewidth]{figures/planning-effort.pdf}
 \caption{Completion and mean candidate transition checks for the four instrumented policies on the same 84 oracle-feasible cases. The horizontal axis is logarithmic; the count does not measure elapsed time. The labels give completed case counts.}
 \label{fig:effort}
 \end{figure}
@@ -163,7 +163,27 @@ Horizon 3 &56&452.11&401.5&266.75--599.25&95.2\\
 \end{tabular}
 \end{table}
 
-Both gain per cost and horizon-three search complete 50 cases. Only gain per cost completes 20, only horizon-three search completes six, and neither completes eight. The difference is concentrated in the tighter feasible budget: 29 versus 16 completions at ratio 1.05, compared with 41 versus 40 at ratio 1.40, each on 42 feasible cases. Omitting one geometry family at a time leaves differences between 10.5 and 22.4 percentage points across the eight reduced sets. This sensitivity check does not create independent replication or quantify sampling uncertainty.
+Both gain per cost and horizon-three search complete 50 cases. Only gain per cost completes 20, only horizon-three search completes six, and neither completes eight. The difference is concentrated in the tighter feasible budget: 29 versus 16 completions at ratio 1.05, compared with 41 versus 40 at ratio 1.40, each on 42 feasible cases. Omitting one geometry family at a time leaves differences between 10.5 and 22.4 percentage points across the eight reduced sets (Table~\ref{tab:family}). This sensitivity check does not create independent replication or quantify sampling uncertainty.
+
+\begin{table}[tb]
+\caption{Sensitivity to omitting one geometry family. Counts are paired on the remaining oracle-feasible cases. The last column is the difference in completion between gain per cost (GPC) and horizon-three search (H3), in percentage points.}
+\label{tab:family}
+\centering\small
+\begin{tabular}{rrrrrrr}
+\toprule
+Omitted family & $n$ & Both & GPC only & H3 only & Neither & Difference \\
+\midrule
+1 & 76 & 47 & 20 & 3 & 6 & +22.4 \\
+2 & 76 & 46 & 20 & 6 & 4 & +18.4 \\
+3 & 76 & 44 & 18 & 6 & 8 & +15.8 \\
+4 & 76 & 48 & 14 & 6 & 8 & +10.5 \\
+5 & 68 & 42 & 14 & 4 & 8 & +14.7 \\
+6 & 72 & 44 & 16 & 6 & 6 & +13.9 \\
+7 & 76 & 43 & 19 & 6 & 8 & +17.1 \\
+8 & 68 & 36 & 19 & 5 & 8 & +20.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Exposure Versus Actual First-Action Failure}
 A legal dead-end first action exists in 63 of the 84 feasible cases. Gain per cost completes 49/63 cases with such exposure and 21/21 without it; horizon-three search completes 37/63 and 19/21, respectively. However, exposure is associated with the budget construction: all 42 feasible cases at ratio 1.05 are exposed, whereas exactly half of the 42 feasible cases at ratio 1.40 are exposed. A lower pooled completion rate in exposed cases cannot be attributed independently to the presence of a dead-end action.
@@ -214,11 +234,7 @@ The tied completion counts of greedy distance and the two weighting policies giv
 
 \section{Discussion and Limitations}
 \subsection{What the Diagnostic Decomposition Adds}
-The principal observation is that first-action viability and completion convey different information. On a feasible mission a legal action outside $A_f$ makes the original goal unattainable from that prefix under the modeled rules. Conversely, a failure after an action in $A_f$ indicates that the first decision alone was not sufficient to rule out completion. For the gain-per-cost policy most failures fall into the latter category, whereas for horizon-three search most follow a legal dead-end choice. The observation can inform the selection of diagnostic checks for future planners: initial feasibility screening addresses a different issue from the subsequent ability to execute a complete route.
-
-It is important that the oracle is used retrospectively rather than as an extra competing policy. The classification does not depend on which of the policies is ranked highest. It also distinguishes an illegal first attempt from a legal action that loses goal reachability. This distinction would be lost if the recorded first index were interpreted as an executed transition without checking legality. The tied historical policies illustrate the incremental value of the diagnosis even when the completion ranking is unchanged.
-
-No new dead-end concept is proposed. The contribution lies in applying established state-space reasoning to an archived, paired finite inspection benchmark and reporting its resulting failure profiles. A larger literature comparison and independent evaluation would be necessary to establish the breadth of the application's distinctiveness. The result can be useful as an exploratory diagnostic example without a claim of methodological priority.
+A legal action outside $A_f$ is sufficient to make the mission infeasible from that prefix. An action in $A_f$ leaves a feasible continuation, so later failures require a separate diagnosis. Most gain-per-cost failures follow viable actions; most horizon-three failures follow legal dead ends. The retrospective classification distinguishes both from illegal attempts and reveals differences between policies tied on completion. Its value lies in identifying different failure profiles, not in introducing a new dead-end concept.
 
 \subsection{Interpreting the Effort Comparison}
 The lower mean check count and higher completion of gain per cost relative to horizon-three search are simultaneous observations in this grid. They should not be interpreted as a general principle that greedier search is superior. In particular, horizon-three search and gain per cost optimize different local scores and handle zero-gain actions differently. A controlled comparison of search depth would need to hold these other properties fixed. The smaller completion gap at the looser budget and the six discordant cases favoring horizon-three search further constrain interpretation.
@@ -233,10 +249,33 @@ Third, this is a retrospective development analysis. The geometry families are s
 Fourth, classifying the first decision does not identify the later action at which a viable prefix loses its full-coverage continuation. Even when a legal dead-end first action is observed, replacing it with a viable action does not guarantee that the same downstream policy would succeed. This would require a counterfactual evaluation or analysis of additional prefixes. Neither has been performed here. The terminal failure reason records how a policy stopped, not necessarily why it became unable to complete its mission.
 
 \section{Reproducibility}
-The analysis combines the original development population, with per-case oracle first-action sets, and a paired archive of policy outcomes. The population archive has recorded file checksums and scene hashes. The policy records include the scene identifier, method, budget ratio, feasibility, exposure, attempted route, outcome, terminal condition, coverage and, where instrumented, the transition-check count. The join uses scene identifiers and verifies the feasibility and exposure labels; no policy execution is needed to classify its first action. The original analysis inputs are preserved. Identifying provenance links and source revisions are recorded separately for internal review and are omitted from this anonymous draft. A portable verification package is specified separately for controlled internal delivery. It checks the original archived population and raw outcome file against their recorded hashes and regenerates the descriptive tables without executing policies. Anonymous external access is pending a suitable controlled distribution channel and an authorship-exposure decision.
+\label{sec:reproducibility}
+The archived inputs comprise the R05 development population and the R06 policy outcomes. The population records the scene specification and oracle labels for each case. Each policy record contains the case identifier, policy, budget ratio, feasibility, exposure, attempted route, outcome, terminal condition, coverage and, where instrumented, the transition-check count. The analysis verifies the population's member and scene checksums and joins the records by case identifier. Every case must have exactly one record for each of the nine policies, with matching budget and feasibility labels.
+
+Table~\ref{tab:diagnostic-rule} gives the complete classification rule, evaluated from top to bottom. In the case records, candidate indices start at one and an empty attempted sequence denotes no first action. For each case, $A_f$ must be a subset of $A_0$, feasibility must equal $[A_f\neq\emptyset]$, and exposure on feasible cases must equal $[A_0\setminus A_f\neq\emptyset]$. A recorded completion must have its first index in $A_f$. Any disagreement invalidates the join for analysis.
+
+\begin{table}[!htbp]
+\caption{Classification of a joined policy record. The first matching condition determines its outcome label.}
+\label{tab:diagnostic-rule}
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Condition & Label \\
+\midrule
+$A_f=\emptyset$ & Infeasible mission \\
+Recorded completion & Completed feasible mission \\
+Attempted sequence empty & No first action \\
+First index $a\notin A_0$ & Illegal first attempt \\
+First index $a\in A_0\setminus A_f$ & Legal dead-end first action \\
+First index $a\in A_f$ & Failure after a viable first action \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The join yields 192 cases and 1,728 policy records, including 756 records on the 84 feasible cases. Completion comparisons pair policies within a case. In each family-omission row, $n$ is the number of remaining feasible cases and the completion difference is $100(n_{\mathrm{GPC\ only}}-n_{\mathrm{H3\ only}})/n$. Effort statistics use the four instrumented policy records per feasible case. These procedures reproduce the reported summaries from the archived inputs without executing new policies or substituting projected labels for the original oracle.
 
 \section{Conclusion}
-On the archived finite inspection grid, exact first-action labels distinguish infeasible missions, successful feasible missions, legal dead-end choices, failures after viable first actions, illegal first attempts and absent first actions. The last category has zero observed cases in the feasible subset. Among 84 feasible cases, gain per cost completes 70 and horizon-three search completes 56. The two policies have four and 24 failures following legal dead-end first actions, respectively, and ten and four after viable actions. Their mean candidate transition-check counts are 24.57 and 452.11. The decomposition reveals differences beyond completion rankings, including between policies with identical completion counts. It provides an exploratory basis for diagnosing and selecting future planning baselines, not a new algorithm, a causal explanation of search-depth effects or evidence of performance on physical robots.
+Exact first-action labels separate failures caused by selecting a legal dead end from failures after an initial decision that still permits completion. On the same finite inspection grid, the resulting profiles distinguish policies with identical completion counts and clarify why transition-check counts and completion rates alone are insufficient. The archive supports an exploratory diagnostic comparison, not a causal effect of search depth or a claim about physical robot performance.
 
 \begin{thebibliography}{8}
 \bibitem{bircher2016} Bircher, A., Kamel, M., Alexis, K., et al.: Three-dimensional coverage path planning via viewpoint resampling and tour optimization for aerial robots. Auton. Robots \textbf{40}, 1059--1078 (2016). \url{https://doi.org/10.1007/s10514-015-9517-1}

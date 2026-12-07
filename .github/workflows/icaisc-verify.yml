@@ -1,0 +1,51 @@
+name: ICAISC manuscript verification
+on:
+  pull_request:
+    paths:
+      - 'manuscripts/MSC-RVI-P01/**'
+      - 'research/evidence/p01/**'
+      - '.github/workflows/icaisc-verify.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'manuscripts/MSC-RVI-P01/**'
+      - 'research/evidence/p01/**'
+      - '.github/workflows/icaisc-verify.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch R05 and install build tools
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/MatPomGit/msc-rvi/actions/artifacts/14941045859/zip > "$RUNNER_TEMP/r05.zip"
+          echo "3b3c9d4f5da790be44748d28eeee915561d6480996ae25027396618e15adb8c7  $RUNNER_TEMP/r05.zip" | sha256sum --check
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends latexmk texlive-luatex texlive-latex-extra texlive-fonts-recommended poppler-utils
+      - name: Verify archived data and build manuscript
+        run: |
+          set -euo pipefail
+          python3 manuscripts/MSC-RVI-P01/icaisc/scripts/verify.py --population "$RUNNER_TEMP/r05.zip" --out "$RUNNER_TEMP/icaisc-verification" --build
+      - name: Upload verification outputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: icaisc-verification
+          path: |
+            ${{ runner.temp }}/icaisc-verification/*.log
+            ${{ runner.temp }}/icaisc-verification/SHA256SUMS.txt
+            ${{ runner.temp }}/icaisc-verification/MSC-RVI-P01.pdf
+          if-no-files-found: warn
