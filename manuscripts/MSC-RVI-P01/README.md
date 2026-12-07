@@ -1,13 +1,17 @@
 # Paper 01
 
+**ICAISC manuscript v1.4.0:** [Article PDF](icaisc/MSC-RVI-P01_v1.4.0.pdf) ·
+[LaTeX source](icaisc/MSC-RVI-P01_v1.4.0.tex). The article contains the
+classification rule, full family-omission results, and reproducibility
+method in its main text. No separate supplement is required to read it.
+
 Working title: **Reproducible Simulation Benchmark for Autonomous Robotic Visual Inspection**
 
 Experimental source: `experiments/exp01_benchmark/protocol.md`.
 
-This directory contains a manuscript **template**, not publishable findings.
-Prepare only evidence-backed claims; cite prior work and clearly distinguish
-shared datasets from new hypotheses and analyses. Keep generated figures here
-only when cleared for public release.
+The parent-directory `main.tex` retains the general study template. The ICAISC
+article above reports the archived exploratory benchmark. It is separate from
+the prospective experimental protocol and does not report physical validation.
 
 ## Publication plan (author decision, 2026-11-24)
 
