@@ -47,6 +47,18 @@ jobs:
           pdftoppm -r 120 -singlefile -png "$p/figures/planning-effort.pdf" "$out/figure-reference"
           pdftoppm -r 120 -singlefile -png "$out/figures/planning-effort.pdf" "$out/figure-generated"
           /usr/bin/python3 -c 'from PIL import Image,ImageChops,ImageStat; import sys; a,b=(Image.open(p).convert("L") for p in sys.argv[1:]); assert abs(a.width/a.height-b.width/b.height)<0.02, "Figure aspect changed"; d=ImageChops.difference(a,b.resize(a.size)); assert ImageStat.Stat(d).mean[0]/255<0.03, "Figure render differs"; print("PASS: regenerated figure labels and visual similarity")' "$out/figure-reference.png" "$out/figure-generated.png"
+      - name: Build submission source archive
+        run: |
+          set -euo pipefail
+          p=manuscripts/MSC-RVI-P01/icaisc
+          python3 "$p/scripts/package.py" --out "$RUNNER_TEMP/icaisc-submission/MSC-RVI-P01-sources.zip"
+          cp "$p/MSC-RVI-P01.pdf" "$RUNNER_TEMP/icaisc-submission/MSC-RVI-P01.pdf"
+      - name: Upload submission files
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: icaisc-submission
+          path: ${{ runner.temp }}/icaisc-submission/
+          if-no-files-found: error
       - name: Upload verification outputs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

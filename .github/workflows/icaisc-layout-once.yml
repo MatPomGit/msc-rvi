@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           fetch-depth: 0
-      - name: Build and verify 12-page layout
+      - name: Build and verify 12-page layout and submission title
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
@@ -54,6 +54,7 @@ jobs:
           PY
           cp "$tmp/main.pdf" "$p/MSC-RVI-P01.pdf"
           python3 "$p/scripts/verify.py" --out "$RUNNER_TEMP/layout-verified" --build
+          python3 "$p/scripts/package.py" --out "$RUNNER_TEMP/MSC-RVI-P01-sources.zip"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f -- "$p/MSC-RVI-P01.pdf"
@@ -66,6 +67,7 @@ jobs:
         with:
           name: icaisc-layout-check
           path: |
+            ${{ runner.temp }}/MSC-RVI-P01-sources.zip
             ${{ runner.temp }}/layout-preview.pdf
             ${{ runner.temp }}/layout-preview.txt
             ${{ runner.temp }}/layout-verified/*.log
