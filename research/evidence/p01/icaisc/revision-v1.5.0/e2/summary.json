@@ -1,0 +1,215 @@
+{
+  "baseline": {
+    "1.05": {
+      "a0_counts": {
+        "4": 4,
+        "5": 6,
+        "6": 14,
+        "7": 7,
+        "8": 11
+      },
+      "af_counts": {
+        "1": 34,
+        "2": 8
+      },
+      "af_minus_af_plus": 0,
+      "n": 42,
+      "random_dead_end": 0.8053004535147392
+    },
+    "1.4": {
+      "a0_counts": {
+        "4": 4,
+        "5": 6,
+        "6": 14,
+        "7": 7,
+        "8": 11
+      },
+      "af_counts": {
+        "3": 2,
+        "4": 6,
+        "5": 12,
+        "6": 14,
+        "7": 4,
+        "8": 4
+      },
+      "af_minus_af_plus": 10,
+      "n": 42,
+      "random_dead_end": 0.11626984126984126
+    },
+    "all": {
+      "a0_counts": {
+        "4": 8,
+        "5": 12,
+        "6": 28,
+        "7": 14,
+        "8": 22
+      },
+      "af_counts": {
+        "1": 34,
+        "2": 8,
+        "3": 2,
+        "4": 6,
+        "5": 12,
+        "6": 14,
+        "7": 4,
+        "8": 4
+      },
+      "af_minus_af_plus": 10,
+      "n": 84,
+      "random_dead_end": 0.46078514739229026
+    }
+  },
+  "independent_set_disagreements": 0,
+  "methods": {
+    "feasible_greedy": {
+      "categories": {
+        "completed": 17,
+        "flf_1": 28,
+        "flf_later": 39
+      },
+      "flf_steps": {
+        "1": 28,
+        "2": 17,
+        "3": 18,
+        "4": 4
+      },
+      "positive_constraint_at_stop": 0,
+      "stopped_viable_terminal_reasons": {}
+    },
+    "fixed_order": {
+      "categories": {
+        "flf_1": 30,
+        "flf_later": 30,
+        "stopped_viable": 24
+      },
+      "flf_steps": {
+        "1": 30,
+        "2": 17,
+        "3": 10,
+        "4": 3
+      },
+      "positive_constraint_at_stop": 1,
+      "stopped_viable_terminal_reasons": {
+        "path_collision": 23,
+        "time_budget_exceeded": 1
+      }
+    },
+    "fixed_weight": {
+      "categories": {
+        "completed": 62,
+        "flf_1": 4,
+        "flf_later": 12,
+        "stopped_viable": 6
+      },
+      "flf_steps": {
+        "1": 4,
+        "2": 12
+      },
+      "positive_constraint_at_stop": 0,
+      "stopped_viable_terminal_reasons": {
+        "path_collision": 6
+      }
+    },
+    "fuzzy_budget": {
+      "categories": {
+        "completed": 62,
+        "flf_1": 4,
+        "flf_later": 12,
+        "stopped_viable": 6
+      },
+      "flf_steps": {
+        "1": 4,
+        "2": 12
+      },
+      "positive_constraint_at_stop": 0,
+      "stopped_viable_terminal_reasons": {
+        "path_collision": 6
+      }
+    },
+    "gain_per_cost": {
+      "categories": {
+        "completed": 70,
+        "flf_1": 4,
+        "flf_later": 10
+      },
+      "flf_steps": {
+        "1": 4,
+        "2": 4,
+        "3": 3,
+        "4": 3
+      },
+      "positive_constraint_at_stop": 0,
+      "stopped_viable_terminal_reasons": {}
+    },
+    "greedy_coverage": {
+      "categories": {
+        "completed": 9,
+        "flf_1": 23,
+        "flf_later": 25,
+        "stopped_viable": 27
+      },
+      "flf_steps": {
+        "1": 23,
+        "2": 16,
+        "3": 7,
+        "4": 2
+      },
+      "positive_constraint_at_stop": 1,
+      "stopped_viable_terminal_reasons": {
+        "path_collision": 27
+      }
+    },
+    "greedy_distance": {
+      "categories": {
+        "completed": 62,
+        "flf_later": 12,
+        "stopped_viable": 10
+      },
+      "flf_steps": {
+        "2": 9,
+        "3": 3
+      },
+      "positive_constraint_at_stop": 0,
+      "stopped_viable_terminal_reasons": {
+        "path_collision": 10
+      }
+    },
+    "receding_horizon_2": {
+      "categories": {
+        "completed": 41,
+        "flf_1": 22,
+        "flf_later": 21
+      },
+      "flf_steps": {
+        "1": 22,
+        "2": 13,
+        "3": 3,
+        "4": 5
+      },
+      "positive_constraint_at_stop": 0,
+      "stopped_viable_terminal_reasons": {}
+    },
+    "receding_horizon_3": {
+      "categories": {
+        "completed": 56,
+        "flf_1": 24,
+        "flf_later": 4
+      },
+      "flf_steps": {
+        "1": 24,
+        "2": 2,
+        "3": 2
+      },
+      "positive_constraint_at_stop": 0,
+      "stopped_viable_terminal_reasons": {}
+    }
+  },
+  "n_cases": 192,
+  "n_feasible_records": 756,
+  "n_policy_records": 1728,
+  "population": {
+    "budget_infeasible": 42,
+    "feasible": 84,
+    "structural_infeasible": 66
+  }
+}
