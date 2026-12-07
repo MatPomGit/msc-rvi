@@ -14,11 +14,11 @@ The local build produces `main.pdf`. The verification command below produces the
 
 ## Reproduction
 
-Use the original R05 ZIP (default: `research/evidence/p01/icaisc/r05.zip`), with the SHA-256 recorded in the [evidence manifest](../../../research/evidence/p01/icaisc/README.md). The R06 source is pinned by commit in the verifier. From this directory:
+The original R05 ZIP is retained in the repository at `research/evidence/p01/icaisc/r05.zip`; its SHA-256 is recorded in the [evidence manifest](../../../research/evidence/p01/icaisc/README.md). The R06 source is pinned by commit in the verifier. From this directory:
 
 ```bash
 work="$(mktemp -d)"
-python3 scripts/verify.py --population "$HOME/Downloads/r05.zip" --out "$work/verified" --build
+python3 scripts/verify.py --out "$work/verified" --build
 ```
 
 The verifier first checks all 25 historical files against the archived SHA-256 manifest. The verifier uses Python 3.11+ and standard library, checks the original archived data, reference aggregates, labels, tables and clean compilation. No new simulations. CI: [icaisc-verify.yml](../../../.github/workflows/icaisc-verify.yml). Historical versions and operational prompts remain available at [the pre-consolidation revision](https://github.com/MatPomGit/msc-rvi/tree/f69de92be9b636e6703735d4c7d77b95beb526f9/manuscripts/MSC-RVI-P01/icaisc).

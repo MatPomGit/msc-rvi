@@ -15,7 +15,6 @@ on:
 
 permissions:
   contents: read
-  actions: read
 
 jobs:
   verify:
@@ -26,36 +25,16 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Fetch R05 and install build tools
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Verify retained R05 and install build tools
         run: |
           set -euo pipefail
-          archive=research/evidence/p01/icaisc/r05.zip
-          if [ -f "$archive" ]; then
-            cp "$archive" "$RUNNER_TEMP/r05.zip"
-          else
-            echo "::warning::R05 durable archive missing; using original expiring artifact"
-            for attempt in 1 2 3; do
-              if gh api repos/MatPomGit/msc-rvi/actions/artifacts/14941045859/zip > "$RUNNER_TEMP/r05.zip.tmp"; then
-                mv "$RUNNER_TEMP/r05.zip.tmp" "$RUNNER_TEMP/r05.zip"
-                break
-              fi
-              rm -f "$RUNNER_TEMP/r05.zip.tmp"
-              if [ "$attempt" -eq 3 ]; then
-                echo "::error::Original R05 download failed; durable archive required"
-                exit 1
-              fi
-              sleep "$((attempt * 5))"
-            done
-          fi
-          echo "3b3c9d4f5da790be44748d28eeee915561d6480996ae25027396618e15adb8c7  $RUNNER_TEMP/r05.zip" | sha256sum --check
+          echo "3b3c9d4f5da790be44748d28eeee915561d6480996ae25027396618e15adb8c7  research/evidence/p01/icaisc/r05.zip" | sha256sum --check
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends latexmk texlive-luatex texlive-latex-extra texlive-fonts-recommended poppler-utils python3-matplotlib
       - name: Verify archived data and build manuscript
         run: |
           set -euo pipefail
-          python3 manuscripts/MSC-RVI-P01/icaisc/scripts/verify.py --population "$RUNNER_TEMP/r05.zip" --out "$RUNNER_TEMP/icaisc-verification" --build
+          python3 manuscripts/MSC-RVI-P01/icaisc/scripts/verify.py --out "$RUNNER_TEMP/icaisc-verification" --build
       - name: Regenerate and verify external figure
         run: |
           set -euo pipefail
