@@ -1,0 +1,11 @@
+Python 3.12.3
+Source SHA: 6773c2821530ae6dce488e214b3f31063bffab00
+CI run: 47888209314; attempt: 1
+Evidence: exploratory archival simulation analysis; no new policy runs
+Exact weighted multinomial family resampling, original Monte Carlo retained
+Command: python3 research/evidence/p01/icaisc/revision-v1.5.0/sensitivity.py --population research/evidence/p01/icaisc/r05.zip --archive research/evidence/p01/rvi-r03-r06/rvi_r06_results.json --prefix-results research/evidence/p01/icaisc/revision-v1.5.0/e2 --metrics research/evidence/p01/icaisc/revision-v1.5.0/e4/metrics.json --out research/evidence/p01/icaisc/revision-v1.5.0/e4b/sensitivity.json
+3b3c9d4f5da790be44748d28eeee915561d6480996ae25027396618e15adb8c7  research/evidence/p01/icaisc/r05.zip
+1216f63cf7f19bddfe17f65f934fb623bd88408637846cad2603a2095929f24a  research/evidence/p01/rvi-r03-r06/rvi_r06_results.json
+62175a7ec8a9f79718079e0c8615e9fd4ce0e53bc0a95150604746733ae19e6a  research/evidence/p01/icaisc/revision-v1.5.0/e2/cases.json
+bea64651dedab18372dc1cf7020e9f802b7f4281bc15fe30c60b1943bef3e108  research/evidence/p01/icaisc/revision-v1.5.0/e2/prefixes.json
+f73ab12f509462cee3de25f8e8930741f611bf5967bc4f3c58849debc0905464  research/evidence/p01/icaisc/revision-v1.5.0/e4/metrics.json
