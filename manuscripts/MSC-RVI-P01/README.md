@@ -1,7 +1,7 @@
 # Paper 01
 
-**ICAISC manuscript v1.4.0:** [Article PDF](icaisc/MSC-RVI-P01_v1.4.0.pdf) ·
-[LaTeX source](icaisc/MSC-RVI-P01_v1.4.0.tex). The article contains the
+**ICAISC manuscript v1.4.0:** [Article PDF](icaisc/MSC-RVI-P01.pdf) ·
+[LaTeX source](icaisc/main.tex). The article contains the
 classification rule, full family-omission results, and reproducibility
 method in its main text. No separate supplement is required to read it.
 

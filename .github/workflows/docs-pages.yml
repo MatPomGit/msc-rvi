@@ -46,10 +46,31 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+          fetch-depth: 0
+      - name: Determine whether pilot inputs changed
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT" != workflow_dispatch && "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] &&
+             git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null &&
+             git diff --quiet "$BASE_SHA" HEAD -- . \
+               ':(exclude)manuscripts/**' ':(exclude)research/evidence/**' \
+               ':(exclude)docs/**' ':(exclude)website/**' ':(exclude)README.md' \
+               ':(exclude).github/workflows/icaisc-verify.yml'; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Pilot skipped: no experimental or software inputs changed."
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.scope.outputs.run == 'true'
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
       - name: Generate and analyze exploratory pilot
+        if: steps.scope.outputs.run == 'true'
         env:
           PYTHONPATH: src
         run: |
@@ -75,7 +96,7 @@ jobs:
           python -c 'import json; from pathlib import Path; r=json.loads(Path("results/p01-pilot/decision-comparison.json").read_text()); assert r["trial_count"] == 1728 and r["summary"]["feasible_instances"] == 84 and len(r["methods"]) == 9; s=r["summary"]["methods"]; assert [s[m]["success"] for m in ("feasible_greedy","gain_per_cost","receding_horizon_2","receding_horizon_3")] == [17,70,41,56]'
           date -u +%FT%TZ > results/p01-pilot/end-utc.txt
       - name: Exclude non-pilot scene and suite files
-        if: always()
+        if: always() && steps.scope.outputs.run == 'true'
         run: |
           rm -rf results/p01-pilot/population/scenes/{development,holdout} results/p01-pilot/population/suites/{development,holdout}
           if [ -d results/p01-pilot ]; then
@@ -84,7 +105,7 @@ jobs:
             sha256sum --check SHA256SUMS
           fi
       - name: Upload exploratory research artifacts
-        if: always()
+        if: always() && steps.scope.outputs.run == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: p01-exploratory-pilot-${{ github.sha }}-${{ github.run_attempt }}
