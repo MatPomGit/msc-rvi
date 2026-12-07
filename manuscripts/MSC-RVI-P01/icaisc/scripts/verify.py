@@ -226,9 +226,10 @@ def check_revision_receipts(root, generated):
     for stage, names in (
         ("e2", ("cases.json", "prefixes.json", "summary.json")),
         ("e4", ("metrics.json",)),
+        ("e4b", ("sensitivity.json",)),
     ):
         directory = root / stage
-        expected = set(names) | ({"PROVENANCE.txt"} if stage == "e4" else set())
+        expected = set(names) | ({"PROVENANCE.txt"} if stage != "e2" else set())
         entries = {}
         for line in (directory / "SHA256SUMS").read_text().splitlines():
             digest, name = line.split()
@@ -242,7 +243,7 @@ def check_revision_receipts(root, generated):
         for name in names:
             require(sha(generated / name) == entries[name],
                     "Revision result differs from retained evidence: " + name)
-    print("PASS: E2/E4 permanent evidence and byte-identical reproduction", flush=True)
+    print("PASS: E2/E4/E4b permanent evidence and byte-identical reproduction", flush=True)
 
 
 def main():
@@ -287,6 +288,11 @@ def main():
          out / "revision-v1.5.0", "--out", out / "revision-v1.5.0/metrics.json"],
         log=out / "revision-metrics.log")
     print((out / "revision-metrics.log").read_text(), flush=True)
+    run([sys.executable, EVIDENCE.parent / "revision-v1.5.0/sensitivity.py",
+         "--population", population, "--archive", archive, "--prefix-results",
+         out / "revision-v1.5.0", "--metrics", out / "revision-v1.5.0/metrics.json",
+         "--out", out / "revision-v1.5.0/sensitivity.json"], log=out / "sensitivity.log")
+    print((out / "sensitivity.log").read_text(), flush=True)
     check_revision_receipts(EVIDENCE.parent / "revision-v1.5.0",
                             out / "revision-v1.5.0")
     if args.build:

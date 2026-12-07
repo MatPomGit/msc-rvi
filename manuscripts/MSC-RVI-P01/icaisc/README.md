@@ -2,6 +2,10 @@
 
 Version **1.4.0**. [Article PDF](MSC-RVI-P01.pdf), [LaTeX source](main.tex). The scientific text and existing PDF are retained from [PR #156](https://github.com/MatPomGit/msc-rvi/pull/156). The second figure is defined in LaTeX; the external figure is in `figures/`. The LNCS class and license are included.
 
+## Scientific revision v1.5.0 (in progress)
+
+Author-approved title: **When Do Simple Heuristics Suffice? An Exact-Oracle Analysis of Planning Failures in Robotic Visual Inspection**. The [revision evidence](../../../research/evidence/p01/icaisc/revision-v1.5.0/README.md) contains the completed offline analyses. The manuscript PDF and source above remain v1.4.0 until the revised manuscript and corresponding PDF are validated together.
+
 ## Build
 
 From this directory (Fedora with latexmk, LuaLaTeX and Poppler):
