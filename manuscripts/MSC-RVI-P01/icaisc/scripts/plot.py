@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Regenerate the current external planning-effort figure from archived summary."""
+import argparse
 import json
 from pathlib import Path
 import matplotlib
@@ -14,8 +15,10 @@ NAMES = ('Feasible greedy', 'Gain per cost', 'Horizon 2', 'Horizon 3')
 
 def main():
     report = json.loads((EVIDENCE / 'r06-report.json').read_text())['oracle_feasible_cases']
-    out = ROOT / 'figures'
-    out.mkdir(exist_ok=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path, default=ROOT / 'figures')
+    out = parser.parse_args().out
+    out.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({'font.size': 9, 'font.family': 'sans-serif',
                          'pdf.use14corefonts': True, 'axes.spines.top': False,
                          'axes.spines.right': False, 'savefig.bbox': 'tight'})

@@ -19,6 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parents[2]
 EVIDENCE = REPO / "research/evidence/p01/icaisc/history"
 SOURCE = "main.tex"
+R05_SHA256 = "3b3c9d4f5da790be44748d28eeee915561d6480996ae25027396618e15adb8c7"
+R05_LOCAL = EVIDENCE.parent / "r05.zip"
 REV = "f2278a3d98b3788772fde7071f3ad6ccd873a060"
 ARCHIVE = "research/evidence/p01/rvi-r03-r06/rvi_r06_results.json"
 LABELS = "oracle-first-action-labels-v1.3.0.tsv"
@@ -43,6 +45,33 @@ def require(ok, msg):
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def check_evidence_manifest(directory):
+    """Check all archived objects, including binary figures, before analysis."""
+    expected = {}
+    for line in (directory / "SHA256SUMS").read_text().splitlines():
+        digest, name = line.split("  ", 1)
+        path = Path(name)
+        require(re.fullmatch(r"[0-9a-f]{64}", digest) is not None
+                and not path.is_absolute() and ".." not in path.parts
+                and path.parts[0] == "history" and name not in expected,
+                "Invalid evidence manifest entry")
+        expected[name] = digest
+    actual = {path.relative_to(directory).as_posix()
+              for path in (directory / "history").rglob("*")
+              if path.is_file() and "__pycache__" not in path.parts}
+    require(len(expected) == 25 and actual == set(expected),
+            "Evidence manifest membership mismatch")
+    for name, digest in expected.items():
+        require(sha(directory / name) == digest, f"Evidence SHA-256 mismatch: {name}")
+    print("PASS: 25 archived evidence objects", flush=True)
+
+
+def check_build_inputs(root):
+    for name in (SOURCE, "llncs.cls", "figures/planning-effort.pdf"):
+        require((root / name).is_file() and (root / name).stat().st_size > 0,
+                f"Missing build input: {name}")
 
 
 def run(args, cwd=None, log=None):
@@ -164,6 +193,7 @@ def check_tables(summary, diagnosis):
 
 
 def build(out):
+    check_build_inputs(ROOT)
     build_dir = out / "build"
     build_dir.mkdir()
     for name in (SOURCE, "llncs.cls", "figures/planning-effort.pdf"):
@@ -193,18 +223,20 @@ def build(out):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--population", type=Path, required=True)
+    parser.add_argument("--population", type=Path, default=R05_LOCAL,
+                        help="Exact R05 ZIP; defaults to archived r05.zip")
     parser.add_argument("--archive", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--build", action="store_true")
     args = parser.parse_args()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
+    check_evidence_manifest(EVIDENCE.parent)
     population = args.population.resolve(strict=True)
     archive = args.archive.resolve(strict=True) if args.archive else out / "r06-input.json"
     if not args.archive:
         archive.write_bytes(run(["git", "-C", ROOT, "show", f"{REV}:{ARCHIVE}"]))
-    require(sha(population) == "3b3c9d4f5da790be44748d28eeee915561d6480996ae25027396618e15adb8c7", "R05 SHA-256 mismatch")
+    require(sha(population) == R05_SHA256, "R05 SHA-256 mismatch")
     print(f"Python: {sys.version}", flush=True)
     run([sys.executable, EVIDENCE / SCRIPTS[0], "--archive", archive, "--out",
          out / "r06-report.json"], log=out / "r06-test.log")
@@ -227,7 +259,8 @@ def main():
     files = [(ROOT / n, f"source/{n}") for n in INPUTS]
     files += [(EVIDENCE / n, f"evidence/{n}") for n in (*SCRIPTS, LABELS,
               "r06-report.json", "first-action-diagnosis-v1.2.0.json")]
-    files += [(population, "input/r05.zip"), (archive, "input/r06.json")]
+    files += [(EVIDENCE.parent / "SHA256SUMS", "evidence/SHA256SUMS"),
+              (population, "input/r05.zip"), (archive, "input/r06.json")]
     files += [(p, f"output/{p.name}") for p in sorted(out.iterdir()) if p.is_file()]
     (out / "SHA256SUMS.txt").write_text("".join(f"{sha(p)}  {n}\n" for p, n in files))
     print("PASS: verification completed; consult logs and visual check", flush=True)

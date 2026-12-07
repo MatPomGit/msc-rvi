@@ -2,7 +2,11 @@
 
 Scientific version 1.4.0; original archive source: [f69de92be9b636e6703735d4c7d77b95beb526f9](https://github.com/MatPomGit/msc-rvi/tree/f69de92be9b636e6703735d4c7d77b95beb526f9/manuscripts/MSC-RVI-P01/icaisc). Issue #157. The files under `history/` are retained byte-for-byte, using the original Git blob IDs. They are historical records; dated operational instructions and relative paths refer to their original tree. To execute a historical procedure, check out the pinned revision in a separate worktree. The current procedure is in [the manuscript README](../../../../manuscripts/MSC-RVI-P01/icaisc/README.md).
 
-R06: commit f2278a3d98b3788772fde7071f3ad6ccd873a060, blob cb03c57cdde885c9e0d53ad9c55819e5b4d41383. Original R05: [Actions run 45434788504](https://github.com/MatPomGit/msc-rvi/actions/runs/45434788504), artifact 14941045859, SHA-256 3b3c9d4f5da790be44748d28eeee915561d6480996ae25027396618e15adb8c7. Downloaded and SHA-256 checked during E2.0; upstream expiration 2027-02-22 16:14:28 UTC. Durable repository storage of the ZIP remains pending; do not treat temporary Actions retention as permanent. Historical SHA-256 receipts are preserved unchanged. The inventory records Git blob SHA-1, not SHA-256.
+R06: commit f2278a3d98b3788772fde7071f3ad6ccd873a060, blob cb03c57cdde885c9e0d53ad9c55819e5b4d41383. Original R05: [Actions run 45434788504](https://github.com/MatPomGit/msc-rvi/actions/runs/45434788504), artifact 14941045859, SHA-256 3b3c9d4f5da790be44748d28eeee915561d6480996ae25027396618e15adb8c7. Downloaded and SHA-256 checked during E2.0; upstream expiration 2027-02-22 16:14:28 UTC. Durable repository storage of the ZIP remains pending; do not treat temporary Actions retention as permanent. Historical SHA-256 receipts are preserved unchanged. The inventory records original Git blob SHA-1. [SHA256SUMS](SHA256SUMS) contains independently computed SHA-256 checksums of all 25 archived files.
+
+## Durable R05 retention
+
+Place the exact original ZIP at `research/evidence/p01/icaisc/r05.zip` after verifying permitted retention and the hash above. Do not unpack or recompress it. The canonical verifier and CI prefer this file; until it is committed or an approved persistent retrieval reference is available, the R05 retention gate is BLOCKED. The existing original Actions artifact is a temporary fallback only.
 
 ## Retained evidence (original Git blob SHA-1)
 
