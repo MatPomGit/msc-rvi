@@ -18,6 +18,12 @@ metrics = importlib.util.module_from_spec(METRIC_SPEC)
 with patch.dict(sys.modules, {"analyze": analysis}):
     METRIC_SPEC.loader.exec_module(metrics)
 
+SENSITIVITY_SPEC = importlib.util.spec_from_file_location(
+    "revision_sensitivity", SPEC.origin.replace("analyze.py", "sensitivity.py"))
+sensitivity = importlib.util.module_from_spec(SENSITIVITY_SPEC)
+with patch.dict(sys.modules, {"metrics": metrics}):
+    SENSITIVITY_SPEC.loader.exec_module(sensitivity)
+
 
 class PrefixTests(unittest.TestCase):
     def scene(self, budget=10.):
@@ -151,6 +157,18 @@ class PrefixTests(unittest.TestCase):
     def test_empty_baseline_rejected(self):
         with self.assertRaisesRegex(ValueError, "Empty baseline denominator"):
             metrics.baseline([], {}, "gain_per_cost")
+
+    def test_exact_resampling_two_families(self):
+        r = sensitivity.exact_resampling([(1, 1, -1), (2, 0, 1)])
+        self.assertEqual(r["ordered_draws"], 4)
+        self.assertEqual(r["valid_draws"], 4)
+        self.assertEqual(r["count_vectors"], 3)
+        self.assertEqual(r["completion_95_pp"], [0., 100.])
+        self.assertEqual(r["first_dead_end_95_pp"], [-100., 50.])
+
+    def test_exact_resampling_empty_family_rejected(self):
+        with self.assertRaisesRegex(ValueError, "Empty family denominator"):
+            sensitivity.exact_resampling([(0, 0, 0), (1, 0, 0)])
 
 
 if __name__ == "__main__":
