@@ -60,6 +60,65 @@ class PrefixTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Invalid attempted route"):
             analysis.replay(scene, [1, 1], analysis.search(scene))
 
+    def test_visibility_angular_tolerances(self):
+        from math import pi
+        scene = self.scene()
+        pose = dict(scene["route"][-1], yaw_rad=0.5 + 0.5e-12)
+        self.assertEqual(analysis.visible(scene, pose), {"p"})
+        pose["yaw_rad"] = 0.5 + 2e-12
+        self.assertEqual(analysis.visible(scene, pose), set())
+        pose["yaw_rad"] = 0.
+        scene["patches"][0]["normal_rad"] = pi - 1. - 0.5e-12
+        self.assertEqual(analysis.visible(scene, pose), {"p"})
+        scene["patches"][0]["normal_rad"] = pi - 1. - 2e-12
+        self.assertEqual(analysis.visible(scene, pose), set())
+
+    def test_visibility_range_boundary(self):
+        scene = self.scene()
+        pose = scene["route"][-1]
+        scene["camera"]["max_range_m"] = 1.
+        self.assertEqual(analysis.visible(scene, pose), {"p"})
+        scene["camera"]["max_range_m"] = nextafter(1., 0.)
+        self.assertEqual(analysis.visible(scene, pose), set())
+
+    def test_collision_tolerance(self):
+        scene = self.scene()
+        obstacle = {"x": .5, "y": .3 + .5e-10, "radius_m": .2}
+        scene["obstacles"] = [obstacle]
+        a, b = scene["start"], scene["route"][0]
+        self.assertEqual(analysis.transition(scene, a, b, 0.)[0], "path_collision")
+        obstacle["y"] = .3 + 2e-10
+        self.assertIsNone(analysis.transition(scene, a, b, 0.)[0])
+
+    def test_transition_budget_boundary(self):
+        scene = self.scene()
+        a, b = scene["start"], scene["route"][0]
+        budget = 1.25
+        for _ in range(8):
+            budget = nextafter(budget, 0.)
+        scene["motion"]["max_time_s"] = budget
+        self.assertIsNone(analysis.transition(scene, a, b, 0.)[0])
+        scene["motion"]["max_time_s"] = nextafter(budget, 0.)
+        self.assertEqual(analysis.transition(scene, a, b, 0.)[0],
+                         "time_budget_exceeded")
+
+    def test_label_stopped_viable_and_dead_end(self):
+        scene = self.scene(3.25)
+        scene["scene_id"] = "fixture"
+        result = analysis.search(scene)
+        case = {"scene": scene}
+        row = {"scene_id": "fixture", "method": "fixed_order", "family": "fixture",
+               "ratio": 1.0, "success": False, "route": [],
+               "coverage": 0., "elapsed_s": 0., "travel_m": 0.,
+               "failure_reason": "unreachable_regions"}
+        self.assertEqual(analysis.label(case, row, result, True)["category"], "stopped_viable")
+        row.update(route=[1], elapsed_s=1.25, travel_m=1.)
+        self.assertEqual(analysis.label(case, row, result, True)["flf"], 1)
+        row.update(route=[1, 3], failure_reason="time_budget_exceeded")
+        label = analysis.label(case, row, result, True)
+        self.assertEqual(label["flf"], 1)
+        self.assertEqual(label["illegal_attempt"], "time_budget_exceeded")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -258,6 +258,11 @@ def main():
          "--population", population, "--archive", archive, "--out",
          out / "revision-v1.5.0"], log=out / "prefix-analysis.log")
     print((out / "prefix-analysis.log").read_text(), flush=True)
+    run([sys.executable, EVIDENCE.parent / "revision-v1.5.0/metrics.py",
+         "--population", population, "--archive", archive, "--prefix-results",
+         out / "revision-v1.5.0", "--out", out / "revision-v1.5.0/metrics.json"],
+        log=out / "revision-metrics.log")
+    print((out / "revision-metrics.log").read_text(), flush=True)
     if args.build:
         build(out)
     files = [(ROOT / n, f"source/{n}") for n in INPUTS]
