@@ -1,0 +1,50 @@
+name: One-time ICAISC revised PDF generation
+on:
+  push:
+    branches: [manuscript/p01-icaisc-v150]
+    paths: ['.github/workflows/icaisc-build-v150-once.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.repository == 'MatPomGit/msc-rvi' && github.ref == 'refs/heads/manuscript/p01-icaisc-v150'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 0
+      - name: Build and verify revised figure and manuscript
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/manuscript/p01-icaisc-v150 | cut -f1)" = "$GITHUB_SHA"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends latexmk texlive-luatex texlive-latex-extra texlive-fonts-recommended poppler-utils python3-matplotlib
+          p=manuscripts/MSC-RVI-P01/icaisc
+          /usr/bin/python3 "$p/scripts/plot.py"
+          tmp="$(mktemp -d)"
+          cp "$p/main.tex" "$p/llncs.cls" "$tmp/"
+          mkdir "$tmp/figures"
+          cp "$p/figures/planning-effort.pdf" "$tmp/figures/"
+          (cd "$tmp"; latexmk -pdflua -interaction=nonstopmode -halt-on-error main.tex)
+          cp "$tmp/main.pdf" "$p/MSC-RVI-P01.pdf"
+          python3 "$p/scripts/verify.py" --out "$RUNNER_TEMP/icaisc-v150" --build
+          pdfinfo "$p/MSC-RVI-P01.pdf"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$p/MSC-RVI-P01.pdf" "$p/figures/planning-effort.pdf"
+          git diff --cached --check
+          git commit -m 'docs(p01): retain verified revised manuscript PDF and figure'
+          git push origin HEAD:refs/heads/manuscript/p01-icaisc-v150
+      - name: Upload verification
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: icaisc-v150-build
+          path: |
+            ${{ runner.temp }}/icaisc-v150/*.log
+            ${{ runner.temp }}/icaisc-v150/*.txt
+            ${{ runner.temp }}/icaisc-v150/MSC-RVI-P01.pdf
+          if-no-files-found: warn

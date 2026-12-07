@@ -132,8 +132,9 @@ def check_labels(population):
 
 
 
-def check_tables(summary, diagnosis):
-    source = (ROOT / SOURCE).read_text()
+def check_tables(summary, diagnosis, source=None):
+    if source is None:
+        source = (ROOT / SOURCE).read_text()
     compact = lambda s: re.sub(r"\s+", "", s)
     document = compact(source)
     for name, method in METHOD_NAMES:
@@ -192,6 +193,62 @@ def check_tables(summary, diagnosis):
     print("PASS: quantitative tables, classification, Figure 2 and 8 reference keys", flush=True)
 
 
+def check_v150_tables(prefix, metrics, sensitivity):
+    source = (ROOT / SOURCE).read_text()
+    compact = lambda x: re.sub(r"\s+", "", x)
+    document = compact(source)
+
+    def row(values, label):
+        require(compact("&".join(map(str, values)) + r"\\") in document,
+                "v1.5.0 table mismatch: " + label)
+
+    fmt = lambda x: f"{x:.2f}"
+    method_names = [(n.replace("Budget-adaptive weight", "Adaptive weight"), m)
+                    for n, m in METHOD_NAMES]
+    for name, method in method_names:
+        c = prefix["methods"][method]["categories"]
+        require(sum(c.values()) == 84, "Feasible denominator")
+        v = sensitivity["coverage_vs_regret"][method]["all"]
+        row([name, *(c.get(k, 0) for k in ("completed", "flf_1", "flf_later", "stopped_viable")),
+             fmt(100*v["coverage"]["mean"]), fmt(100*v["regret"]["mean"]),
+             fmt(100*v["regret"]["median"]), fmt(100*v["regret"]["q3"])], name)
+    for name, method in method_names[5:]:
+        v = metrics["effort_checks"][method]
+        row([name, fmt(v["all"]["mean"]), fmt(v["completed"]["median"]),
+             fmt(v["completed"]["q1"]) + "--" + fmt(v["completed"]["q3"]),
+             fmt(v["failed"]["median"]), fmt(v["failed"]["q1"]) + "--" + fmt(v["failed"]["q3"])],
+            name + " effort")
+    for k in ("1.05", "1.4", "all"):
+        g = metrics["baseline"][k]
+        row(["Both" if k == "all" else fmt(float(k)), g["gain_per_cost"]["n"],
+             fmt(100*g["gain_per_cost"]["random_all_case_rate"]),
+             *(fmt(100*g[m]["observed_all_case_rate"]) for _, m in method_names[5:])],
+            k + " baseline")
+    for n, m in (("GPC", "gain_per_cost"), ("H2", "receding_horizon_2"), ("H3", "receding_horizon_3")):
+        v = sensitivity["first_choice_by_budget"][m]
+        row([n, v["same_first"], v["low_dead_end"], v["same_first_and_viable_high"],
+             v["high_completed_among_low_dead_end"]], n + " budget")
+    for n, k in (("GPC--H3", "gain_per_cost__receding_horizon_3"),
+                 ("H2--H3", "receding_horizon_2__receding_horizon_3")):
+        v, e = metrics["paired"][k], sensitivity["comparisons"][k]["exact"]
+        for label, x, y, z in (("Completion", "completion_difference_pp", "completion", "completion_95_pp"),
+                               ("First loss", "first_dead_end_difference_pp", "first_dead_end", "first_dead_end_95_pp")):
+            interval = lambda xs: "[" + ", ".join(map(fmt, xs)) + "]"
+            row([n, label, fmt(v["all"][x]), interval(v["bootstrap"][y]["percentile_95_pp"]),
+                 interval(e[z])], n + " " + label)
+    abstract = source.split(r"\begin{abstract}", 1)[1].split(r"\keywords", 1)[0].strip().replace(r"\%", "%")
+    require(len(abstract) <= 700 and abstract, "Abstract character limit")
+    title = "When Do Simple Heuristics Suffice? An Exact-Oracle Analysis of Planning Failures in Robotic Visual Inspection"
+    require(r"\title{" + title + "}" in source and "pdftitle={" + title + "}" in source,
+            "Approved title mismatch")
+    keys = set(re.findall(r"\\bibitem\{([^}]+)\}", source))
+    cites = {k.strip() for group in re.findall(r"\\cite\{([^}]+)\}", source)
+             for k in group.split(",")}
+    require(keys == cites and len(keys) == 11, "v1.5.0 bibliography mismatch")
+    require("% Version 1.5.0" in source, "Version mismatch")
+    print("PASS: v1.5.0 tables, title, abstract and 11 reference keys", flush=True)
+
+
 def build(out):
     check_build_inputs(ROOT)
     build_dir = out / "build"
@@ -209,7 +266,8 @@ def build(out):
     pdf = build_dir / (stem + ".pdf")
     info = run(["pdfinfo", pdf], log=out / "pdfinfo.txt").decode(errors="replace")
     text = run(["pdftotext", "-layout", pdf, "-"], log=out / "pdf-text.txt").decode(errors="replace")
-    require("Mizutani" in text and "24.57" in text and "452.11" in text,
+    require("Mizutani" in text and "24.57" in text and "452.11" in text and
+            "When Do Simple Heuristics Suffice?" in info,
             "PDF content check")
     run(["pdfdetach", "-list", pdf], log=out / "pdf-attachments.txt")
     require((out / "pdf-attachments.txt").read_text().startswith("0 embedded files"),
@@ -277,7 +335,9 @@ def main():
     expected["evidence_mode"] = "full_archive"
     compare(diagnosis, expected)
     check_labels(population)
-    check_tables(summary, diagnosis)
+    historical = run(["git", "-C", ROOT, "show",
+                      "c2b3efe8438b918659ad6908d633d4e242daaedc:manuscripts/MSC-RVI-P01/icaisc/main.tex"]).decode("utf-8")
+    check_tables(summary, diagnosis, historical)
     print("PASS: raw R06 and original R05, all reference aggregates and labels", flush=True)
     run([sys.executable, EVIDENCE.parent / "revision-v1.5.0/analyze.py",
          "--population", population, "--archive", archive, "--out",
@@ -295,6 +355,9 @@ def main():
     print((out / "sensitivity.log").read_text(), flush=True)
     check_revision_receipts(EVIDENCE.parent / "revision-v1.5.0",
                             out / "revision-v1.5.0")
+    check_v150_tables(read(out / "revision-v1.5.0/summary.json"),
+                      read(out / "revision-v1.5.0/metrics.json"),
+                      read(out / "revision-v1.5.0/sensitivity.json"))
     if args.build:
         build(out)
     files = [(ROOT / n, f"source/{n}") for n in INPUTS]
