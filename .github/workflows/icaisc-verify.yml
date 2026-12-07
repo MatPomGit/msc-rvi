@@ -53,6 +53,7 @@ jobs:
         with:
           name: icaisc-verification
           path: |
+            ${{ runner.temp }}/icaisc-verification/revision-v1.5.0/
             ${{ runner.temp }}/icaisc-verification/*.log
             ${{ runner.temp }}/icaisc-verification/SHA256SUMS.txt
             ${{ runner.temp }}/icaisc-verification/MSC-RVI-P01.pdf

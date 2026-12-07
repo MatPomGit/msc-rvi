@@ -254,6 +254,10 @@ def main():
     check_labels(population)
     check_tables(summary, diagnosis)
     print("PASS: raw R06 and original R05, all reference aggregates and labels", flush=True)
+    run([sys.executable, EVIDENCE.parent / "revision-v1.5.0/analyze.py",
+         "--population", population, "--archive", archive, "--out",
+         out / "revision-v1.5.0"], log=out / "prefix-analysis.log")
+    print((out / "prefix-analysis.log").read_text(), flush=True)
     if args.build:
         build(out)
     files = [(ROOT / n, f"source/{n}") for n in INPUTS]
