@@ -36,7 +36,18 @@ jobs:
             cp "$archive" "$RUNNER_TEMP/r05.zip"
           else
             echo "::warning::R05 durable archive missing; using original expiring artifact"
-            gh api repos/MatPomGit/msc-rvi/actions/artifacts/14941045859/zip > "$RUNNER_TEMP/r05.zip"
+            for attempt in 1 2 3; do
+              if gh api repos/MatPomGit/msc-rvi/actions/artifacts/14941045859/zip > "$RUNNER_TEMP/r05.zip.tmp"; then
+                mv "$RUNNER_TEMP/r05.zip.tmp" "$RUNNER_TEMP/r05.zip"
+                break
+              fi
+              rm -f "$RUNNER_TEMP/r05.zip.tmp"
+              if [ "$attempt" -eq 3 ]; then
+                echo "::error::Original R05 download failed; durable archive required"
+                exit 1
+              fi
+              sleep "$((attempt * 5))"
+            done
           fi
           echo "3b3c9d4f5da790be44748d28eeee915561d6480996ae25027396618e15adb8c7  $RUNNER_TEMP/r05.zip" | sha256sum --check
           sudo apt-get update -qq
@@ -50,13 +61,13 @@ jobs:
           set -euo pipefail
           p=manuscripts/MSC-RVI-P01/icaisc
           out="$RUNNER_TEMP/icaisc-verification"
-          python3 "$p/scripts/plot.py" --out "$out/figures"
+          /usr/bin/python3 "$p/scripts/plot.py" --out "$out/figures"
           pdftotext -layout "$p/figures/planning-effort.pdf" "$out/figure-reference.txt"
           pdftotext -layout "$out/figures/planning-effort.pdf" "$out/figure-generated.txt"
           python3 -c 'from pathlib import Path; import sys; a,b=(Path(p).read_text().split() for p in sys.argv[1:]); assert a==b, "Figure labels or values differ"' "$out/figure-reference.txt" "$out/figure-generated.txt"
           pdftoppm -r 120 -singlefile -png "$p/figures/planning-effort.pdf" "$out/figure-reference"
           pdftoppm -r 120 -singlefile -png "$out/figures/planning-effort.pdf" "$out/figure-generated"
-          python3 -c 'from PIL import Image,ImageChops,ImageStat; import sys; a,b=(Image.open(p).convert("L") for p in sys.argv[1:]); assert abs(a.width/a.height-b.width/b.height)<0.02, "Figure aspect changed"; d=ImageChops.difference(a,b.resize(a.size)); assert ImageStat.Stat(d).mean[0]/255<0.03, "Figure render differs"; print("PASS: regenerated figure labels and visual similarity")' "$out/figure-reference.png" "$out/figure-generated.png"
+          /usr/bin/python3 -c 'from PIL import Image,ImageChops,ImageStat; import sys; a,b=(Image.open(p).convert("L") for p in sys.argv[1:]); assert abs(a.width/a.height-b.width/b.height)<0.02, "Figure aspect changed"; d=ImageChops.difference(a,b.resize(a.size)); assert ImageStat.Stat(d).mean[0]/255<0.03, "Figure render differs"; print("PASS: regenerated figure labels and visual similarity")' "$out/figure-reference.png" "$out/figure-generated.png"
       - name: Upload verification outputs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
