@@ -1,0 +1,41 @@
+name: One-time R05 archival
+on:
+  push:
+    branches: [refactor/p01-icaisc-consolidation]
+    paths: ['.github/workflows/icaisc-retain-r05-once.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  archive:
+    if: github.repository == 'MatPomGit/msc-rvi' && github.ref == 'refs/heads/refactor/p01-icaisc-consolidation' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - name: Retain immutable R05 on the working branch only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          p=research/evidence/p01/icaisc/r05.zip
+          test ! -e "$p"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/refactor/p01-icaisc-consolidation | cut -f1)" = "$GITHUB_SHA"
+          for attempt in 1 2 3; do
+            if gh api repos/MatPomGit/msc-rvi/actions/artifacts/14941045859/zip > "$RUNNER_TEMP/r05.zip"; then break; fi
+            rm -f "$RUNNER_TEMP/r05.zip"
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep "$((attempt * 5))"
+          done
+          echo "3b3c9d4f5da790be44748d28eeee915561d6480996ae25027396618e15adb8c7  $RUNNER_TEMP/r05.zip" | sha256sum --check
+          cp "$RUNNER_TEMP/r05.zip" "$p"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$p"
+          git diff --cached --check
+          git commit -m 'data(p01): retain exact original R05 evidence archive'
+          git push origin HEAD:refs/heads/refactor/p01-icaisc-consolidation
