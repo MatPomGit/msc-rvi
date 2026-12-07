@@ -252,7 +252,7 @@ def check_v150_tables(prefix, metrics, sensitivity):
     require(source.splitlines()[0] == "% Version 1.5.1", "Version mismatch")
     require(not re.search(r"\\section\{Reproducibility\}|SHA-256|Git blob|retained manifests", source),
             "Repository-specific provenance leaked into manuscript")
-    require("Python 3.12.3" in source and "random.Random(20261125)" in source
+    require("Python 3.12.3" in source and r"\texttt{random.Random}" in source and "seeded with 20261125" in source
             and "seed 20261207" in source, "Missing computational reproducibility parameters")
     print("PASS: v1.5.0 tables, title, abstract and 11 reference keys", flush=True)
 
