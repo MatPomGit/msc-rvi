@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           fetch-depth: 0
-      - name: Build and verify 12-page layout and submission title
+      - name: Build and verify concise scientific manuscript
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
@@ -46,11 +46,10 @@ jobs:
           assert len(pages) <= 12, f"Layout target: {len(pages)} pages"
           fig = next(p for p in pages if re.search(r"Fig\.\s*1\.\s*Planning-effort distributions", p))
           assert re.search(r"GPC uses fewer|Mean checks|Among the 84 cases|H2 and H3 share|and failed runs are considered|conditional distributions|completion contrast|paired full-case contrast", fig), "Figure-only page"
-          provenance = next(p for p in pages if "cb03c57cdde885c9e0d53ad9c55819e5b4d41383" in p)
-          assert "The paired-result JSON is pinned by Git blob" in provenance
-          assert "3b3c9d4f5da790be44748d28eeee9155" in provenance
-          assert "61d6480996ae25027396618e15adb8c7" in provenance
-          print("PASS: layout, page count, figure with Results text, intact provenance")
+          article = " ".join(pages)
+          assert "Git blob" not in article and "SHA-256 digest" not in article
+          assert "Python 3.12.3" in article and "20261125" in article and "20261207" in article
+          print("PASS: layout, page count, figure with Results text and computational parameters")
           PY
           cp "$tmp/main.pdf" "$p/MSC-RVI-P01.pdf"
           python3 "$p/scripts/verify.py" --out "$RUNNER_TEMP/layout-verified" --build

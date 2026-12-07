@@ -41,3 +41,6 @@ Decisions implement the author-approved scope in [Issue #159](https://github.com
 | 20 | PARTIAL | Author-approved title retained; abstract explicitly identifies synthetic finite model and exploratory analysis, within 700 characters. |
 
 Final acceptance requires full CI and separate technical/scientific review at the final SHA. No supplementary article or additional policy simulations are required by the accepted revision scope.
+
+## Editorial refinement v1.5.1
+The author requested removal of the standalone Reproducibility section and repository-specific digests and archive terminology from the article. The exact R05 SHA-256 and R06 Git blob remain in the retained E2/E4/E4b provenance and canonical verifier. Methods retain Python 3.12.3, the simulation seed 20261125, statistical seed 20261207, all mathematical definitions, geometry, policy and resampling parameters. Redundant narrative and speculative computational directions were shortened; all five numeric tables, the figure, abstract, title, keywords, conclusions and 11 references retain their scientific substance. No source evidence or scientific computations changed.
