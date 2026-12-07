@@ -1,6 +1,6 @@
 % Version 1.5.0
 \documentclass[runningheads]{llncs}
-\usepackage{amsmath,graphicx,url,booktabs}
+\usepackage{amsmath,graphicx,url,booktabs,placeins}
 \usepackage[hidelinks,pdfauthor={Mateusz Pomianek},pdftitle={When Do Simple Heuristics Suffice? An Exact-Oracle Analysis of Planning Failures in Robotic Visual Inspection},pdfsubject={Robotic visual inspection}]{hyperref}
 \setlength{\emergencystretch}{2em}
 \begin{document}
@@ -25,7 +25,7 @@ View planning for automated reconstruction and inspection balances visibility, s
 
 Maximizing covered area within a budget is related to submodular orienteering, for which Chekuri and P\'al~\cite{chekuri2005} study recursive greedy approximation. Singh et al.~\cite{singh2009} demonstrate limitations of simple reward-based and reward-to-cost choices in budgeted informative paths (Section 4, Fig.~3, pp.~714--715). Here the primary endpoint is full coverage and the exact reference evaluates its attainability after recorded actions.
 
-Dead-end reasoning is established in classical planning. Hoffmann~\cite{hoffmann2001} studies heuristic search-space topology, while Seipp et al.~\cite{seipp2016} define dead-end avoidance in terms of solvable improving successors of alive states (Definition 5). Lipovetzky et al.~\cite{lipovetzky2016} formalize traps and dead-end formulas and derive them in preprocessing; Steinmetz and Hoffmann~\cite{steinmetz2017} extend dead-end detectors through trap learning during search, including resource-constrained domains. The 2016 Unsolvability IPC evaluated detection of unsolvable planning tasks. Our contribution is retrospective, exhaustive labeling of executed inspection prefixes, rather than a new online detector.
+Dead-end reasoning is established in classical planning. Hoffmann~\cite{hoffmann2001} studies heuristic search-space topology, while Seipp et al.~\cite{seipp2016} define dead-end avoidance in terms of solvable improving successors of alive states (Definition 5). Lipovetzky et al.~\cite{lipovetzky2016} formalize traps and dead-end formulas and derive them in preprocessing; Steinmetz and Hoffmann~\cite{steinmetz2017} extend dead-end detectors through trap learning during search, including resource-constrained domains. Our contribution is retrospective, exhaustive labeling of executed inspection prefixes, rather than a new online detector.
 
 \section{Methods}
 \subsection{Finite Inspection Model}
@@ -49,7 +49,7 @@ Write $T_j(r)=\sum_{i=1}^j c(v_{i-1},v_i)$ for prefix duration. With $\operatorn
 Every prefix must satisfy $\operatorname{Ok}(T_j(r),B)$, and each transition must be collision-free. The parameters are $s=1$ m/s, $\omega=1.5$ rad/s, $t_c=0.25$ s and modeled robot radius $0.15$ m. Full completion requires observing all patches within the legal route. No return to the start pose is required. Repeated candidate visits, continuous trajectory optimization and physical dynamic constraints are outside this model.
 
 \subsection{Exact Reference and Prefix Feasibility}
-The oracle enumerates collision-free, budget-legal prefixes of distinct candidates, including moves with zero coverage gain. Let $\mathcal R_B$ be the set of full-coverage routes at budget $B$. For a legal prefix $r_{1:k}$ (including the empty prefix), define
+The oracle enumerates collision-free, budget-legal prefixes of distinct candidates, including moves with zero coverage gain. Let $\mathcal R_B$ be the set of legal routes at budget $B$ ending at their first achievement of full coverage. For a legal prefix $r_{1:k}$ (including the empty prefix), define
 \[
  V_B(r_{1:k})=\mathbf{1}[\exists q\in\mathcal R_B:\ r_{1:k}\text{ is a prefix of }q].
 \]
@@ -147,7 +147,7 @@ Both & 84 & 46.08 & 33.33 & 4.76 & 26.19 & 28.57 \\
 At ratio 1.05 all 42 feasible cases are exposed to at least one legal dead end, compared with 21 at 1.40. The expected uniform legal first-choice dead-end rate is 80.53\% at 1.05 and 11.63\% at 1.40 (Table~\ref{tab:baseline}). Across both budgets, GPC and H3 are 41.32 and 17.51 percentage points below the uniform reference. At the tighter budget, GPC completes 29 cases and H3 16; at the looser budget, they complete 41 and 40, respectively. At ratio 1.40, H3 completes all 21 exposed cases and 19 of the 21 unexposed cases. The two failures in the latter group illustrate why binary exposure should be interpreted with the budget and the actual action choice.
 
 \begin{table}[tb]
-\caption{Matched first actions across the two feasible budgets in 42 base scenes. Viable at 1.40 denotes the same first action regaining a full continuation among first dead ends at 1.05.}
+\caption{Matched first actions across the two feasible budgets in 42 base scenes. The last two columns concern only first dead ends at 1.05: the same first action is viable at 1.40, and the recorded policy completes at 1.40, respectively.}
 \label{tab:budget}
 \centering\small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrrr@{}}
@@ -165,7 +165,7 @@ GPC, H2 and H3 each retain the same first index across the two feasible budgets 
 At ratio 1.05, H3's 24 first dead ends have median first-transition cost 24.69\% of the budget and median distance 3.83 m, compared with 11.08\% and 1.56 m for its other 18 cases. Median exposure fraction is 83.33\% in both groups. The cost contrast persists within the tighter budget and suggests that expensive initial moves merit diagnostic attention; geometry and selection remain intertwined. The positive-gain oracle admits a full route in all 84 feasible cases. At ratio 1.40, ten unrestricted viable first actions across six cases have no exclusively positive-gain full route starting with them. Among the viable stops of gain-restricted policies, one greedy-coverage trace lacks a positive-gain continuation and terminates on a collision attempt.
 
 \subsection{Paired Completion, Planning Effort and Uncertainty}
-\begin{figure}[tb]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/planning-effort.pdf}
 \caption{Planning-effort distributions by outcome (top; logarithmic count axis) and first-loss step distributions for the four screened policies (bottom). Each policy is evaluated on 84 initially feasible cases. Boxes span the first and third quartiles, vertical lines indicate medians, whiskers follow the 1.5-IQR convention, and points outside the whiskers are retained. The lower panel describes failed runs with a localized first loss.}
@@ -188,7 +188,7 @@ Horizon 3 & 452.11 & 301.00 & 210.00--634.00 & 440.00 & 287.00--570.75 \\
 \bottomrule
 \end{tabular}
 \end{table}
-GPC uses fewer transition checks than H3 in every paired case, with a mean difference of $-427.54$ checks and median difference of $-375.5$ (Q1--Q3: $-568$ to $-248.25$). H2 likewise uses fewer checks than H3 in all 84 cases, with mean difference $-333.50$. The four methods show different distributions when completed and failed runs are considered separately (Fig.~\ref{fig:effort}, Table~\ref{tab:effort}). These distributions are conditional on outcomes and should be read alongside the paired full-case contrast.
+GPC uses fewer transition checks than H3 in every paired case, with a mean difference of $-427.54$ checks and median difference of $-375.5$ (Q1--Q3: $-568$ to $-248.25$). H2 likewise uses fewer checks than H3 in all 84 cases, with mean difference $-333.50$. The four methods show different distributions when completed and failed runs are considered separately (Fig.~\ref{fig:effort}, Table~\ref{tab:effort}). Mean checks for completed and failed runs, respectively, are 24.24 and 23.00 for feasible greedy, 24.46 and 25.14 for GPC, 120.68 and 116.63 for H2, and 453.89 and 448.54 for H3. Group sizes appear in the figure; Table~\ref{tab:effort} gives medians and quartiles. These conditional distributions complement the paired full-case contrast.
 
 Among the 84 cases, GPC and H3 both complete 50; 20 complete only under GPC, six only under H3, and eight under neither. H2 and H3 share 20 first losses. Of H2's 21 later-loss cases, 18 complete under H3 (ten lost feasibility at step 2 under H2, three at step 3 and five at step 4). Conversely, five H2 completions fail under H3. H3 achieves more completions with fewer later losses in this grid, while the initial-loss count remains similar.
 
@@ -209,6 +209,7 @@ H2--H3 & First loss & -2.38 & [-7.14, 2.27] & [-7.14, 2.27] \\
 \end{table}
 The completion contrast (GPC minus H3) is 16.67 points, with an interval spanning zero. The initial-loss contrast is $-23.81$ points. H2 minus H3 yields a negative completion contrast and a small first-loss contrast with an interval spanning zero (Table~\ref{tab:uncertainty}). Equal-family weighting gives contrasts for GPC minus H3 of 16.67 and $-23.70$ points, respectively. The completion contrast remains positive (10.53--22.37 points) upon omitting any one family. Exact resampling gives substantively similar intervals to the preplanned Monte Carlo procedure.
 
+\FloatBarrier
 \section{Discussion and Limitations}
 The prefix-level reference distinguishes missions that begin without a complete solution, those that enter a dead end, and those that stop while a continuation remains viable. In the archived grid, the improvement in completion from H2 to H3 coincides principally with fewer later losses; the paired transition table also shows cases changing in the opposite direction. Initial dead ends remain a substantial part of horizon-search failures at the tighter budget. GPC performs well under both feasible budgets with consistently fewer candidate checks than H3, although both the six discordant cases favoring H3 and the family-resampling interval qualify its completion advantage.
 

@@ -269,6 +269,20 @@ def build(out):
     require("Mizutani" in text and "24.57" in text and "452.11" in text and
             "When Do Simple Heuristics Suffice?" in info,
             "PDF content check")
+    pages = text.split("\f")
+    figure_pages = [i for i, page in enumerate(pages)
+                    if re.search(r"Fig\.\s*1\.\s*Planning-effort distributions", page)]
+    reference_pages = [i for i, page in enumerate(pages)
+                       if re.search(r"(?m)^\s*References\s*$", page)]
+    require(len(figure_pages) == 1 and len(reference_pages) == 1
+            and figure_pages[0] <= reference_pages[0],
+            "Results figure is missing or follows the bibliography")
+    if figure_pages[0] == reference_pages[0]:
+        page = pages[figure_pages[0]]
+        require(re.search(r"Fig\.\s*1\.\s*Planning-effort distributions", page).start()
+                < re.search(r"(?m)^\s*References\s*$", page).start(),
+                "Results figure follows references on the same page")
+    print("PASS: Results figure precedes bibliography", flush=True)
     run(["pdfdetach", "-list", pdf], log=out / "pdf-attachments.txt")
     require((out / "pdf-attachments.txt").read_text().startswith("0 embedded files"),
             "Unexpected PDF attachments")

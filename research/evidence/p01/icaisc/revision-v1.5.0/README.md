@@ -13,3 +13,31 @@ The canonical verifier regenerates all three stages, checks manifests and exact 
 - Steinmetz and Hoffmann (2017), https://ijcai.org/proceedings/2017/614: full-text Sections 2-3 and conclusion; online trap learning and resource-constrained cases. Bibliography pp. 4398-4404, DOI 10.24963/ijcai.2017/614.
 - Chekuri and Pal (2005), https://doi.org/10.1109/SFCS.2005.9: publisher abstract and bibliographic record; claim limited to budgeted submodular walk approximation.
 - ICAPS 2016 competition description: https://icaps16.icaps-conference.org/contests.html. ICAISC 2027 official instructions: https://icaisc.eu/, full papers preferably around 12 pages.
+
+## Reviewer response and claim-to-evidence map (v1.5.0)
+Decisions implement the author-approved scope in [Issue #159](https://github.com/MatPomGit/msc-rvi/issues/159). ACCEPT means the requested scientific correction is addressed; PARTIAL means the relevant concern is addressed within the archived exploratory design, with the specified extension deferred. This is the author's revision record, not an independent acceptance review. All results remain exploratory.
+
+| R | Decision | Response in the manuscript and evidence |
+|---|---|---|
+| 1 | ACCEPT | Methods: FLF on every executed legal prefix; Results: 1728 labels, step distribution, explicit (4,5,1,3) example. [E2](e2/prefixes.json), [E4b](e4b/sensitivity.json). Counterfactual reruns deferred. |
+| 2 | ACCEPT | Uniform legal first-action dead-end expectation, case-weighted and budget-specific; separate legal-start denominators. Table 2, [E2 cases](e2/cases.json), [E4](e4/metrics.json). |
+| 3 | PARTIAL | Finite distinct-route enumeration bound and nine-candidate implementation limit, discussion of DP/pruning; scaling experiments deferred. Methods, Discussion. |
+| 4 | PARTIAL | Distinguish structural and budget infeasibility (66/42/84); matched budgets, 42 scenes nested in eight families; negative control retained. [E2](e2/summary.json), [E4](e4/metrics.json). New geometries/budgets deferred. |
+| 5 | PARTIAL | Specify all nine policies, screening, objective and tie-breaking; paired comparisons and mechanism features. [E4](e4/metrics.json), [E4b](e4b/sensitivity.json). New comparator runs deferred. |
+| 6 | ACCEPT | Separate unrestricted and strictly positive-gain continuation classes; identify six cases and ten restricted first actions; distinguish stopping from causal attribution. [E2 cases](e2/cases.json), [E4](e4/metrics.json). |
+| 7 | ACCEPT | Independent geometry and enumeration compare complete action sets, minima, witnesses and replay; 192 cases and 1728 traces. [analyze.py](analyze.py), [E2](e2/summary.json). |
+| 8 | PARTIAL | Explicit operation-count scope, paired contrasts, stratified group sizes, means, medians, quartiles; Fig. 1 and Table 4. [E4](e4/metrics.json), [E4b](e4b/sensitivity.json). Runtime/instrumentation changes deferred. |
+| 9 | ACCEPT | Locate losses in paired traces, distinguish same first choice from changed budget-dependent viability; avoid causal attribution to depth alone. Results, Discussion, [E4b](e4b/sensitivity.json). |
+| 10 | PARTIAL | State open routes, distinct candidates, known deterministic geometry, planar costs, absence of physical validation; model extensions deferred. Methods, Discussion. |
+| 11 | ACCEPT | Define area-weighted coverage regret; all-case and feasibility-stratified results; compare coverage and regret without claiming a different ranking on identical cases. Table 1, [E4](e4/metrics.json), [E4b](e4b/sensitivity.json). |
+| 12 | ACCEPT | Scope claims to the archived grid; paired discordances and resampling qualify completion comparisons. Abstract, Results, Discussion, Conclusion. |
+| 13 | PARTIAL | 10000 valid family bootstrap draws, exact 6435-vector sensitivity, equal-family and omission checks; no independent-case inference. Table 5, [E4](e4/metrics.json), [E4b](e4b/sensitivity.json). |
+| 14 | PARTIAL | Targeted literature on dead-end reasoning and budgeted inspection; source-specific record above. Chekuri and Pal claim limited to verified abstract; broader review deferred. Related Work. |
+| 15 | PARTIAL | Frozen input identities and reproducible analysis; permanent hashes, manifests, provenance, canonical verifier. [E2](e2/PROVENANCE.txt), [E4](e4/PROVENANCE.txt), [E4b](e4b/PROVENANCE.txt). External availability handled separately by author. |
+| 16 | ACCEPT | Consolidate scope and limitations, remove repetitive editorial qualifications while retaining evidence boundaries. Main text. |
+| 17 | ACCEPT | Consistent names GPC/H2/H3, adaptive weighting, FLF and viable continuation. Methods, tables. |
+| 18 | ACCEPT | Define cost, Ok predicate, legal prefixes, A0/Af/Af+ and FLF; specify termination at first full coverage. Methods. |
+| 19 | ACCEPT | Replace redundant figures with outcome-stratified effort and first-loss-step distributions; Fig. 1, [plot.py](../../../../../manuscripts/MSC-RVI-P01/icaisc/scripts/plot.py). |
+| 20 | PARTIAL | Author-approved title retained; abstract explicitly identifies synthetic finite model and exploratory analysis, within 700 characters. |
+
+Final acceptance requires full CI and separate technical/scientific review at the final SHA. No supplementary article or additional policy simulations are required by the accepted revision scope.
