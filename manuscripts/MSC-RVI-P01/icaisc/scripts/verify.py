@@ -239,13 +239,21 @@ def check_v150_tables(prefix, metrics, sensitivity):
     abstract = source.split(r"\begin{abstract}", 1)[1].split(r"\keywords", 1)[0].strip().replace(r"\%", "%")
     require(len(abstract) <= 700 and abstract, "Abstract character limit")
     title = "When Do Simple Heuristics Suffice? An Exact-Oracle Analysis of Planning Failures in Robotic Visual Inspection"
-    require(r"\title{" + title + "}" in source and "pdftitle={" + title + "}" in source,
+    displayed_title = re.search(r"\\title\{([^}]+)\}", source).group(1)
+    normalized_title = " ".join(displayed_title.replace(r"\\", " ").split())
+    require(normalized_title == title and "pdftitle={" + title + "}" in source,
             "Approved title mismatch")
     keys = set(re.findall(r"\\bibitem\{([^}]+)\}", source))
     cites = {k.strip() for group in re.findall(r"\\cite\{([^}]+)\}", source)
              for k in group.split(",")}
     require(keys == cites and len(keys) == 11, "v1.5.0 bibliography mismatch")
-    require("% Version 1.5.0" in source, "Version mismatch")
+    keywords = re.search(r"\\keywords\{([^}]+)\}", source).group(1)
+    require(keywords == r"Robotic visual inspection \and Budget-constrained planning \and Heuristic search \and Exact feasibility oracle \and Dead-end analysis", "Keywords mismatch")
+    require(source.splitlines()[0] == "% Version 1.5.1", "Version mismatch")
+    require(not re.search(r"\\section\{Reproducibility\}|SHA-256|Git blob|retained manifests", source),
+            "Repository-specific provenance leaked into manuscript")
+    require("Python 3.12.3" in source and r"\texttt{random.Random}" in source and "seeded with 20261125" in source
+            and "seed 20261207" in source, "Missing computational reproducibility parameters")
     print("PASS: v1.5.0 tables, title, abstract and 11 reference keys", flush=True)
 
 
