@@ -1,6 +1,6 @@
 # Paper 01
 
-**ICAISC manuscript v1.5.0:** [Article PDF](icaisc/MSC-RVI-P01.pdf) ·
+**ICAISC manuscript v1.5.1:** [Article PDF](icaisc/MSC-RVI-P01.pdf) ·
 [LaTeX source](icaisc/main.tex). The article contains prefix-level diagnosis, paired budget comparisons, coverage regret,
 family-resampling sensitivity, and reproducibility in its main text. No separate supplement is required to read it.
 

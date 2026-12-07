@@ -1,5 +1,5 @@
 # MSC-RVI-P01 | ICAISC
-Version **1.5.0** (scientific revision in Draft PR #160). [Article PDF](MSC-RVI-P01.pdf), [LaTeX source](main.tex).
+Version **1.5.1** (layout correction; scientific results from PR #160 unchanged). [Article PDF](MSC-RVI-P01.pdf), [LaTeX source](main.tex).
 
 **When Do Simple Heuristics Suffice? An Exact-Oracle Analysis of Planning Failures in Robotic Visual Inspection**
 

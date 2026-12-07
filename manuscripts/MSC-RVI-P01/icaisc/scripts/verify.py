@@ -245,7 +245,7 @@ def check_v150_tables(prefix, metrics, sensitivity):
     cites = {k.strip() for group in re.findall(r"\\cite\{([^}]+)\}", source)
              for k in group.split(",")}
     require(keys == cites and len(keys) == 11, "v1.5.0 bibliography mismatch")
-    require("% Version 1.5.0" in source, "Version mismatch")
+    require(source.splitlines()[0] == "% Version 1.5.1", "Version mismatch")
     print("PASS: v1.5.0 tables, title, abstract and 11 reference keys", flush=True)
 
 

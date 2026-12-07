@@ -1,4 +1,4 @@
-% Version 1.5.0
+% Version 1.5.1
 \documentclass[runningheads]{llncs}
 \usepackage{amsmath,graphicx,url,booktabs,placeins}
 \usepackage[hidelinks,pdfauthor={Mateusz Pomianek},pdftitle={When Do Simple Heuristics Suffice? An Exact-Oracle Analysis of Planning Failures in Robotic Visual Inspection},pdfsubject={Robotic visual inspection}]{hyperref}
@@ -165,7 +165,7 @@ GPC, H2 and H3 each retain the same first index across the two feasible budgets 
 At ratio 1.05, H3's 24 first dead ends have median first-transition cost 24.69\% of the budget and median distance 3.83 m, compared with 11.08\% and 1.56 m for its other 18 cases. Median exposure fraction is 83.33\% in both groups. The cost contrast persists within the tighter budget and suggests that expensive initial moves merit diagnostic attention; geometry and selection remain intertwined. The positive-gain oracle admits a full route in all 84 feasible cases. At ratio 1.40, ten unrestricted viable first actions across six cases have no exclusively positive-gain full route starting with them. Among the viable stops of gain-restricted policies, one greedy-coverage trace lacks a positive-gain continuation and terminates on a collision attempt.
 
 \subsection{Paired Completion, Planning Effort and Uncertainty}
-\begin{figure}[!htbp]
+\begin{figure}[!t]
 \centering
 \includegraphics[width=\linewidth]{figures/planning-effort.pdf}
 \caption{Planning-effort distributions by outcome (top; logarithmic count axis) and first-loss step distributions for the four screened policies (bottom). Each policy is evaluated on 84 initially feasible cases. Boxes span the first and third quartiles, vertical lines indicate medians, whiskers follow the 1.5-IQR convention, and points outside the whiskers are retained. The lower panel describes failed runs with a localized first loss.}
@@ -218,13 +218,16 @@ A simple gain-to-cost rule can therefore suffice in many of the observed small, 
 The exact reference is deliberately offline. Its factorial prefix growth limits direct extension to larger candidate sets. Dynamic programming over used-candidate and coverage bitmasks, dominance tests, branch-and-bound, admissible coverage bounds and learned dead-end detectors are possible computational directions for related models. Our conclusions apply to the specified planar geometry, distinct candidate visits, open routes, deterministic visibility and additive modeled duration. Continuous motion, repeated visits, return constraints, physical dynamics and sensing uncertainty would change the feasible continuations. The oracle-calibrated budget strata and eight realizations of a common ring template define the scope of the exploratory comparison. The repeated cases are dependent, and eight families provide limited precision; the resampling intervals characterize sensitivity within this grid. The transition-check count isolates a defined operation and leaves other computation, including visibility evaluation, unmeasured.
 
 \section{Reproducibility}
-The analysis uses a frozen population archive and paired policy records with matching case identifiers, attempted routes, feasibility, outcomes, terminal reasons, coverage and available transition counts. The independent Python implementation verifies archive and member hashes, 192 scene hashes, all 1,728 unique paired policy records and the exact action sets, then reconstructs prefix labels, diagnostic tables, effort distributions, regret and resampling contrasts. The recorded statistical environment is Python 3.12.3 with standard-library computation; Matplotlib generates Fig.~\ref{fig:effort}. The population ZIP has the following SHA-256 digest (concatenate the lines):
-\begin{quote}\ttfamily\small
-3b3c9d4f5da790be44748d28eeee9155\\
-61d6480996ae25027396618e15adb8c7
-\end{quote}
-The paired-result JSON is pinned by Git blob
-\begin{quote}\ttfamily\small cb03c57cdde885c9e0d53ad9c55819e5b4d41383\end{quote} The verifier regenerates the analysis and compares the output hashes with the retained manifests. All results, including the negative feasibility control and failed runs, are included in the analysis.
+The analysis uses a frozen population archive and paired policy records with matching case identifiers, attempted routes, feasibility, outcomes, terminal reasons, coverage and available transition counts. The independent Python implementation verifies archive and member hashes, 192 scene hashes, all 1,728 unique paired policy records and the exact action sets, then reconstructs prefix labels, diagnostic tables, effort distributions, regret and resampling contrasts. The recorded statistical environment is Python 3.12.3 with standard-library computation; Matplotlib generates Fig.~\ref{fig:effort}. 
+
+\noindent\begin{minipage}{\linewidth}
+The population ZIP has the following SHA-256 digest (concatenate the lines):\par
+{\small\ttfamily 3b3c9d4f5da790be44748d28eeee9155\\
+61d6480996ae25027396618e15adb8c7}\par
+The paired-result JSON is pinned by Git blob\par
+{\small\ttfamily cb03c57cdde885c9e0d53ad9c55819e5b4d41383}
+\end{minipage}\par
+The verifier regenerates the analysis and compares the output hashes with the retained manifests. All results, including the negative feasibility control and failed runs, are included in the analysis.
 
 \section{Conclusion}
 Exact prefix labeling provides a diagnostic complement to completion and operation-count rankings. In the finite model, gain per cost completes 70 of 84 feasible cases and uses fewer transition checks than H3 in every pair. Compared with horizon two, H3 exhibits fewer later losses of feasibility. An identical initial choice can lose feasibility under a tight budget and preserve it under a looser one. The distinction between initial loss, later loss and stopping with a viable continuation clarifies when simple heuristics suffice in this benchmark.
