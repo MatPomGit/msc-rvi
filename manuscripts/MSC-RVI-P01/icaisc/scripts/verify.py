@@ -221,6 +221,30 @@ def build(out):
           flush=True)
 
 
+def check_revision_receipts(root, generated):
+    """Check permanent E2/E4 manifests and byte-identical regenerated results."""
+    for stage, names in (
+        ("e2", ("cases.json", "prefixes.json", "summary.json")),
+        ("e4", ("metrics.json",)),
+    ):
+        directory = root / stage
+        expected = set(names) | ({"PROVENANCE.txt"} if stage == "e4" else set())
+        entries = {}
+        for line in (directory / "SHA256SUMS").read_text().splitlines():
+            digest, name = line.split()
+            require(name not in entries and name in expected, "Revision manifest entry")
+            entries[name] = digest
+        require(set(entries) == expected, "Revision manifest membership")
+        require({p.name for p in directory.iterdir()} ==
+                set(names) | {"PROVENANCE.txt", "SHA256SUMS"}, "Revision receipt membership")
+        for name, digest in entries.items():
+            require(sha(directory / name) == digest, "Revision receipt checksum: " + name)
+        for name in names:
+            require(sha(generated / name) == entries[name],
+                    "Revision result differs from retained evidence: " + name)
+    print("PASS: E2/E4 permanent evidence and byte-identical reproduction", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--population", type=Path, default=R05_LOCAL,
@@ -263,6 +287,8 @@ def main():
          out / "revision-v1.5.0", "--out", out / "revision-v1.5.0/metrics.json"],
         log=out / "revision-metrics.log")
     print((out / "revision-metrics.log").read_text(), flush=True)
+    check_revision_receipts(EVIDENCE.parent / "revision-v1.5.0",
+                            out / "revision-v1.5.0")
     if args.build:
         build(out)
     files = [(ROOT / n, f"source/{n}") for n in INPUTS]

@@ -1,5 +1,8 @@
 """Offline regression checks for independent prefix search."""
 import importlib.util
+import copy
+import sys
+from unittest.mock import patch
 from math import nextafter, inf
 from pathlib import Path
 import unittest
@@ -9,6 +12,11 @@ SPEC = importlib.util.spec_from_file_location(
     "revision_analysis", ROOT / "research/evidence/p01/icaisc/revision-v1.5.0/analyze.py")
 analysis = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(analysis)
+METRIC_SPEC = importlib.util.spec_from_file_location(
+    "revision_metrics", SPEC.origin.replace("analyze.py", "metrics.py"))
+metrics = importlib.util.module_from_spec(METRIC_SPEC)
+with patch.dict(sys.modules, {"analyze": analysis}):
+    METRIC_SPEC.loader.exec_module(metrics)
 
 
 class PrefixTests(unittest.TestCase):
@@ -118,6 +126,31 @@ class PrefixTests(unittest.TestCase):
         label = analysis.label(case, row, result, True)
         self.assertEqual(label["flf"], 1)
         self.assertEqual(label["illegal_attempt"], "time_budget_exceeded")
+
+    def test_later_loss_and_label_corruption(self):
+        scene = self.scene(3.5)
+        scene["scene_id"] = "fixture"
+        result = analysis.search(scene)
+        row = {"scene_id": "fixture", "method": "fixed_order", "family": "fixture",
+               "ratio": 1.0, "success": False, "route": [1, 2],
+               "coverage": 0., "elapsed_s": 2.5, "travel_m": 2.,
+               "failure_reason": "unreachable_regions"}
+        r = analysis.label({"scene": scene}, row, result, True)
+        self.assertEqual(r["flf"], 2)
+        case = {"structural": True, "af": result["af"], "a0": result["a0"]}
+        metrics.validate_label(r, row, case)
+        altered = copy.deepcopy(r)
+        altered["flf"] = 1
+        with self.assertRaisesRegex(ValueError, "FLF mismatch"):
+            metrics.validate_label(altered, row, case)
+        altered = copy.deepcopy(r)
+        altered["prefix_viable"].pop()
+        with self.assertRaisesRegex(ValueError, "Missing prefix label"):
+            metrics.validate_label(altered, row, case)
+
+    def test_empty_baseline_rejected(self):
+        with self.assertRaisesRegex(ValueError, "Empty baseline denominator"):
+            metrics.baseline([], {}, "gain_per_cost")
 
 
 if __name__ == "__main__":
