@@ -54,6 +54,14 @@ Przed zadaniem przeczytaj ten plik i właściwe lokalne `AGENTS.md`, jeśli istn
 - Aktualizuj istniejące dokumenty zamiast tworzyć równoległe; nie modyfikuj wygenerowanego `.build/`.
 - Witryna publiczna ma własny katalog `website/` i jawny manifest `website/public-sources.txt`. Publikuj wyłącznie treści naukowe; nie publikuj instrukcji agentów, automatyzacji ani procedur wewnętrznych. Przed publikacją sprawdź także `python scripts/audit_public_site.py`.
 
+### Wkład naukowy (2026-12-10)
+
+W planach i audytach wszystkich artykułów oceniaj udokumentowaną wartość naukową zamiast bezwzględnej nowości. Wkładem może być przyrost wiedzy, rozszerzenie lub porównanie metod, replikacja, walidacja, analiza ograniczeń albo zastosowanie metody w innym kontekście.
+
+Wskaż źródła, podobieństwa, pytanie badawcze i adekwatną metodę. Ogranicz wnioski do dowodów i zachowaj odrębność publikacji. Sama zbieżność z literaturą nie uzasadnia blokady. Oceń ponownie blokady oparte wyłącznie na nowości. Uzasadnij decyzję przed przejściem do pierwszego dopuszczalnego zadania.
+
+Wymogi metodologiczne, etyczne, bezpieczeństwa, uprawnień, CI i publikacji pozostają w mocy. Ocena wkładu nie potwierdza wyników ani nie zastępuje zgody na pomiary, scalenie lub publikację.
+
 ### GitHub, walidacja i integracja
 - Wybieraj zadania z aktualnych Issues; sprawdzaj rozpoczęte PR i zależności. M0-M5 P03: [Issue #6](https://github.com/MatPomGit/arc-rvi/issues/6).
 - Przy pracach autonomicznych przeczytaj [procedurę agentów](docs/development/agent-workflow.md), [AUTOPILOT_PLAN.md](AUTOPILOT_PLAN.md) i aktualne Issues.
@@ -124,11 +132,3 @@ Przed zadaniem przeczytaj ten plik i właściwe lokalne `AGENTS.md`, jeśli istn
 Utrzymuj [runbook](docs/runbook.md) jako kanoniczną instrukcję operacyjną. Aktualizuj go w tym samym PR co zmiana poleceń, środowiska lub procedur awaryjnych; nie usuwaj ani nie duplikuj.
 
 KISS: wybieraj najprostszą architekturę i obsługę spełniającą wymagania. Nie dodawaj warstw, usług, frameworków, zależności, konfiguracji ani katalogów na zapas. Uzasadniaj dodatkową złożoność; testy nie blokują uzasadnionych katalogów.
-
-## Wkład naukowy (2026-12-10)
-
-W planach i audytach wszystkich artykułów oceniaj udokumentowaną wartość naukową zamiast bezwzględnej nowości. Wkładem może być przyrost wiedzy, rozszerzenie lub porównanie metod, replikacja, walidacja, analiza ograniczeń albo zastosowanie metody w innym kontekście.
-
-Wskaż źródła, podobieństwa, pytanie badawcze i adekwatną metodę. Ogranicz wnioski do dowodów i zachowaj odrębność publikacji. Sama zbieżność z literaturą nie uzasadnia blokady. Oceń ponownie blokady oparte wyłącznie na nowości. Uzasadnij decyzję przed przejściem do pierwszego dopuszczalnego zadania.
-
-Wymogi metodologiczne, etyczne, bezpieczeństwa, uprawnień, CI i publikacji pozostają w mocy. Ocena wkładu nie potwierdza wyników ani nie zastępuje zgody na pomiary, scalenie lub publikację.
