@@ -14,8 +14,10 @@ python -m mkdocs build --strict
 ```
 
 The first command discovers `unittest` tests under `tests/`. The second
-checks the agent workflow, all published Markdown links, navigation coverage
-and package version consistency. Install pinned MkDocs packages as described in
+checks essential agent contracts, local Markdown links, navigation coverage
+and package version consistency. Agent documents may use any heading layout,
+step order, length and scenario numbering. The audit checks required content,
+not editorial structure. Existing safety and publication boundaries remain mandatory. Install pinned MkDocs packages as described in
 [the website guide](../website.md) before its build. MkDocs is not a core
 package dependency.
 

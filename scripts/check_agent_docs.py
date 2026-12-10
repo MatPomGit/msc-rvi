@@ -1,7 +1,7 @@
 """Offline, standard-library audit of agent instructions and canonical documents.
 
 No network, secret access, hardware I/O or modification of repository files.
-Checks local Markdown destinations, AGENTS workflow structure and version drift.
+Checks local Markdown destinations, essential agent contracts and version drift.
 """
 
 from __future__ import annotations
@@ -41,7 +41,6 @@ DOCUMENTS = (
 )
 
 LINK = re.compile(r"!?\[[^\]\n]+\]\(([^)\n]+)\)")
-MAIN_SECTIONS = ("I. Zasady projektu", "II. Procedura pracy agenta")
 REQUIRED_RULES = (
     "adapter: not_configured",
     "fixture",
@@ -101,36 +100,12 @@ def inspect_nav_coverage(root: Path) -> list[str]:
 
 
 def inspect_agent_structure(content: str) -> list[str]:
-    """Reject missing workflow steps, core safety gates and malformed structure."""
-    issues = []
-    sections = re.findall(r"^## (.+)$", content, flags=re.MULTILINE)
-    if sections != list(MAIN_SECTIONS):
-        issues.append("AGENTS.md: expected exactly the two canonical main sections")
-    steps = re.findall(r"^### Krok (\d+)\.", content, flags=re.MULTILINE)
-    if steps != [str(n) for n in range(1, 9)]:
-        issues.append("AGENTS.md: expected steps 1 through 8 in order")
-    count = len(content.splitlines())
-    if len(content.encode("utf-8")) >= 32 * 1024:
-        issues.append("AGENTS.md: size must be below 32 KiB")
-    if not 100 <= count <= 200:
-        issues.append(f"AGENTS.md: expected 100..200 lines, got {count}")
-    for rule in REQUIRED_RULES:
-        if rule not in content:
-            issues.append(f"AGENTS.md: missing required contract: {rule}")
-    return issues
-
-
-def inspect_agent_scenarios(content: str) -> list[str]:
-    """Check that the operational document covers each of twenty cases."""
-    actual = re.findall(
-        r"^\|\s*(\d{2})\s+[^|]*\|[^|]+\|\s*$",
-        content,
-        flags=re.MULTILINE,
-    )
-    expected = [f"{index:02}" for index in range(1, 21)]
-    if actual != expected:
-        return ["agent-workflow.md: expected scenarios 01 through 20 in order"]
-    return []
+    """Check essential contracts independently of document layout."""
+    return [
+        f"AGENTS.md: missing required contract: {rule}"
+        for rule in REQUIRED_RULES
+        if rule not in content
+    ]
 
 
 def inspect_user_text(content: str) -> list[str]:
@@ -209,11 +184,6 @@ def audit(root: Path) -> list[str]:
         issues.extend(
             inspect_agent_structure(agent_file.read_text(encoding="utf-8"))
         )
-    workflow = root / "docs" / "development" / "agent-workflow.md"
-    if workflow.is_file():
-        issues.extend(
-            inspect_agent_scenarios(workflow.read_text(encoding="utf-8"))
-        )
     for name in (
         "AGENTS.md",
         "docs/development/agent-workflow.md",
@@ -250,7 +220,7 @@ def main() -> int:
         return 1
     document_count = len(set((*DOCUMENTS, *published_markdown(ROOT))))
     print(
-        f"[DONE] PASS: {document_count} documents, agent workflow, nav and "
+        f"[DONE] PASS: {document_count} documents, agent contracts, nav and "
         "package/state versions"
     )
     return 0

@@ -66,7 +66,7 @@ Wymogi metodologiczne, etyczne, bezpieczeństwa, uprawnień, CI i publikacji poz
 - Wybieraj zadania z aktualnych Issues; sprawdzaj rozpoczęte PR i zależności. M0-M5 P03: [Issue #6](https://github.com/MatPomGit/arc-rvi/issues/6).
 - Przy pracach autonomicznych przeczytaj [procedurę agentów](docs/development/agent-workflow.md), [AUTOPILOT_PLAN.md](AUTOPILOT_PLAN.md) i aktualne Issues.
 - Przed PR przeczytaj [testowanie i CI](docs/development/testing.md) oraz [publikację dokumentacji](docs/website.md).
-- Zawsze uruchom `python scripts/validate.py` i `python scripts/check_agent_docs.py`; przy dokumentacji także `python scripts/build_docs.py` i `python -m mkdocs build --strict`.
+- Zawsze uruchom `python scripts/validate.py` i `python scripts/check_agent_docs.py`; przy dokumentacji także `python scripts/build_docs.py` i `python -m mkdocs build --strict`. Waliduj wymagane kontrakty, odnośniki i spójność; układ nagłówków, długość i numeracja dokumentacji są elastyczne.
 - W CI sprawdzaj Python 3.11, 3.12 i 3.13 oraz MkDocs strict. Raportuj `PASS`, `FAIL`, `BLOCKED` i `NOT_RUN` na dokładnym SHA.
 - Dla PR zmieniających kod, bezpieczeństwo, metodologię lub zasady agentów wymagaj odrębnej recenzji technicznej. Recenzja zapisana jako GitHub `COMMENTED` albo merytoryczny komentarz PR jest dopuszczalna przy wspólnym koncie człowieka i agenta, jeśli wskazuje rolę recenzenta, SHA, zakres, ustalenia, wynik i dowody. Komentarz autora bez odrębnej oceny nie wystarcza; `COMMENTED` nie oznacza GitHub `APPROVED`.
 - Nie obchodź ochrony `main`, nie wykonuj force push na wspólnych gałęziach; nie deklaruj wdrożenia na podstawie scalenia.
