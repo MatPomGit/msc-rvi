@@ -1,7 +1,7 @@
 # AGENTS.md | ARC-RVI
 **Submission-first editorial directive (2026-11-07)**
 
-Follow [RESEARCH.md](RESEARCH.md#submission-first-publication-policy-author-directive-2026-11-07): prioritize author-approved submission of a scientifically defensible, completed manuscript over indefinite polishing driven by fear of rejection. An achievable publication even at 20 verified Polish evaluation points is preferable to an unpublished manuscript, but points and acceptance are not guaranteed. Prepare a journal shortlist, requirements, submission package and author decision; after rejection, propose revision and resubmission. Never bypass evidence, ethics, consent, novelty, safety or author-approval gates; do not submit, contact publishers or incur APC without explicit author approval.
+Follow [RESEARCH.md](RESEARCH.md#submission-first-publication-policy-author-directive-2026-11-07): prioritize author-approved submission of a scientifically defensible, completed manuscript over indefinite polishing driven by fear of rejection. An achievable publication even at 20 verified Polish evaluation points is preferable to an unpublished manuscript, but points and acceptance are not guaranteed. Prepare a journal shortlist, requirements, submission package and author decision; after rejection, propose revision and resubmission. Require evidence, ethics, consent, documented scientific contribution (including incremental contributions), safety and author approval; do not submit, contact publishers or incur APC without explicit author approval.
 
 
 Instrukcja dla uprawnionych agentów pracujących nad badaniami Autonomous Robotic Visual Inspection.
@@ -53,6 +53,14 @@ Przed zadaniem przeczytaj ten plik i właściwe lokalne `AGENTS.md`, jeśli istn
 - Przed tworzeniem materiałów dydaktycznych przeczytaj [standard dydaktyczny](docs/teaching-standards.md); nie generuj ich bez zadania.
 - Aktualizuj istniejące dokumenty zamiast tworzyć równoległe; nie modyfikuj wygenerowanego `.build/`.
 - Witryna publiczna ma własny katalog `website/` i jawny manifest `website/public-sources.txt`. Publikuj wyłącznie treści naukowe; nie publikuj instrukcji agentów, automatyzacji ani procedur wewnętrznych. Przed publikacją sprawdź także `python scripts/audit_public_site.py`.
+
+### Wkład naukowy (2026-12-10)
+
+W planach i audytach wszystkich artykułów oceniaj udokumentowaną wartość naukową zamiast bezwzględnej nowości. Wkładem może być przyrost wiedzy, rozszerzenie lub porównanie metod, replikacja, walidacja, analiza ograniczeń albo zastosowanie metody w innym kontekście.
+
+Wskaż źródła, podobieństwa, pytanie badawcze i adekwatną metodę. Ogranicz wnioski do dowodów i zachowaj odrębność publikacji. Sama zbieżność z literaturą nie uzasadnia blokady. Oceń ponownie blokady oparte wyłącznie na nowości. Uzasadnij decyzję przed przejściem do pierwszego dopuszczalnego zadania.
+
+Wymogi metodologiczne, etyczne, bezpieczeństwa, uprawnień, CI i publikacji pozostają w mocy. Ocena wkładu nie potwierdza wyników ani nie zastępuje zgody na pomiary, scalenie lub publikację.
 
 ### GitHub, walidacja i integracja
 - Wybieraj zadania z aktualnych Issues; sprawdzaj rozpoczęte PR i zależności. M0-M5 P03: [Issue #6](https://github.com/MatPomGit/arc-rvi/issues/6).
