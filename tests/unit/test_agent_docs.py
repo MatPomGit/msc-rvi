@@ -8,7 +8,7 @@ from pathlib import Path
 
 from scripts.check_agent_docs import (
     inspect_agent_structure,
-    inspect_agent_scenarios,
+    REQUIRED_RULES,
     inspect_user_text,
     inspect_links,
     inspect_nav_coverage,
@@ -113,20 +113,31 @@ class AgentDocsAuditTests(unittest.TestCase):
         self.assertEqual(len(failures), 1)
         self.assertIn("differs", failures[0])
 
-    def test_agent_structure_detects_missing_steps(self):
-        problems = inspect_agent_structure(
-            "## I. Zasady projektu\n## II. Procedura pracy agenta\n"
+    def test_agent_contracts_accept_flexible_layout(self):
+        contracts = "\n".join(f"- {rule}" for rule in REQUIRED_RULES)
+        layouts = (
+            contracts,
+            "## Workflow\n" + contracts + "\n## Notes\n## Science\n",
+            "### Krok 3. Work\n" + contracts + "\n### Krok 1. Start\n",
+            contracts + "\n" + ("Additional guidance.\n" * 2500),
         )
-        self.assertTrue(any("steps 1 through 8" in p for p in problems))
-        self.assertTrue(any("100..200 lines" in p for p in problems))
+        for content in layouts:
+            with self.subTest(lines=len(content.splitlines())):
+                self.assertEqual(inspect_agent_structure(content), [])
 
-    def test_all_twenty_scenario_rows_are_required(self):
-        rows = "\n".join(f"| {n:02} Case | Decision |" for n in range(1, 21))
-        self.assertEqual(inspect_agent_scenarios(rows), [])
-        self.assertNotEqual(
-            inspect_agent_scenarios(rows.replace("| 14 Case | Decision |", "")),
-            [],
-        )
+    def test_missing_essential_contract_remains_rejected(self):
+        for required in REQUIRED_RULES:
+            with self.subTest(contract=required):
+                content = "\n".join(
+                    rule for rule in REQUIRED_RULES if rule != required
+                )
+                self.assertEqual(
+                    inspect_agent_structure(content),
+                    [f"AGENTS.md: missing required contract: {required}"],
+                )
+
+    def test_empty_agent_document_is_rejected(self):
+        self.assertTrue(inspect_agent_structure(""))
 
     def test_shared_account_comment_review_is_documented(self):
         root = Path(__file__).resolve().parents[2]
