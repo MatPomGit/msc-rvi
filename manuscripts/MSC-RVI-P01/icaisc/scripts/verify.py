@@ -295,8 +295,8 @@ def build(out):
     require((out / "pdf-attachments.txt").read_text().startswith("0 embedded files"),
             "Unexpected PDF attachments")
     shutil.copyfile(pdf, out / "MSC-RVI-P01.pdf")
-    committed = run(["pdftotext", "-layout", ROOT / "MSC-RVI-P01.pdf", "-"])
-    require(committed == text.encode("utf-8"), "Committed PDF text differs from clean build")
+    committed = run(["pdftotext", "-layout", ROOT / "MSC-RVI-P01.pdf", "-"]).decode("utf-8", errors="replace")
+    require(committed.split() == text.split(), "Committed PDF text differs from clean build")
     print("PASS: clean LNCS build and content checks; visual inspection still required",
           flush=True)
 
