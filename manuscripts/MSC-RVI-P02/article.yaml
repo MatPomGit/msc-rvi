@@ -14,6 +14,7 @@ metadata:
     path: manuscripts/MSC-RVI-P02/main.tex
     format: latex
   study_plan: manuscripts/MSC-RVI-P02/article.yaml
+  area: visual-inspection
 overview: |
   # Paper 02
 
@@ -30,20 +31,27 @@ study:
     schema_version: 1
     paper_id: MSC-RVI-P02
     study_type: methods
-    research_question: null
-    hypotheses: []
+    research_question: unimodal reference? Choose the reference using development data only.
+    hypotheses:
+    - id: H1
+      statement: Fusion reduces wrong-instance selection while satisfying the frozen correct-selection requirement.
+      status: proposed
     design:
-      type: null
+      type: Prospective protocol (not preregistered or frozen); see experiments/exp02_localization/protocol.md.
       unit_of_analysis: null
       population: null
       sample_size: null
     outcomes:
-      primary: null
+      primary:
+        name: The primary endpoint is wrong-instance selection count divided by all eligible target requests, including abstentions and absent-target requests
+        unit: null
+        definition: The primary endpoint is wrong-instance selection count divided by all eligible target requests, including abstentions and absent-target requests. Correct rejection is not a wrong selection. Report abstention and correct-selection proportions alongside it, so a method that always abstains cannot be interpreted as successful localization. Freeze a minimum correct-selection requirement before confirm
       secondary: []
     analysis:
       methods: []
-      validation: null
-  description: ''
+      validation: Independent family/unit-level validation; see experiments/exp02_localization/protocol.md.
+  description: |
+    Canonical protocol reference: `experiments/exp02_localization/protocol.md`.
   provenance: |-
     # Created during ARC 2.0.0 standardization from existing main.tex, README.md, and ROADMAP.md.
     # Null fields are intentionally unpopulated; no facts, approvals, DOIs, or results were fabricated.

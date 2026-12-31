@@ -14,6 +14,7 @@ metadata:
     path: manuscripts/MSC-RVI-P06/main.tex
     format: latex
   study_plan: manuscripts/MSC-RVI-P06/article.yaml
+  area: visual-inspection
 overview: |
   # Paper 06
 
@@ -30,20 +31,27 @@ study:
     schema_version: 1
     paper_id: MSC-RVI-P06
     study_type: methods
-    research_question: null
-    hypotheses: []
+    research_question: time compared with quality-triggered retries that do not change viewpoint?
+    hypotheses:
+    - id: H1
+      statement: Quality-guided replanning increases valid coverage relative to same-view retries at the same time budget.
+      status: proposed
     design:
-      type: null
+      type: Prospective protocol (not preregistered or frozen); see experiments/exp06_quality_control/protocol.md.
       unit_of_analysis: null
       population: null
       sample_size: null
     outcomes:
-      primary: null
+      primary:
+        name: The primary endpoint is area-weighted coverage whose images pass the frozen independent quality criterion by the deadline
+        unit: null
+        definition: The primary endpoint is area-weighted coverage whose images pass the frozen independent quality criterion by the deadline. Count a surface element once even after many retries. Report rejected-image rate, false acceptance, retry count, time and unresolved regions.
       secondary: []
     analysis:
       methods: []
-      validation: null
-  description: ''
+      validation: Independent family/unit-level validation; see experiments/exp06_quality_control/protocol.md.
+  description: |
+    Canonical protocol reference: `experiments/exp06_quality_control/protocol.md`.
   provenance: |-
     # Created during ARC 2.0.0 standardization from existing main.tex, README.md, and ROADMAP.md.
     # Null fields are intentionally unpopulated; no facts, approvals, DOIs, or results were fabricated.

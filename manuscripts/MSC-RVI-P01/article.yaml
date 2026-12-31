@@ -14,6 +14,7 @@ metadata:
     path: manuscripts/MSC-RVI-P01/main.tex
     format: latex
   study_plan: manuscripts/MSC-RVI-P01/article.yaml
+  area: visual-inspection
 overview: |
   # Paper 01
 
@@ -81,20 +82,27 @@ study:
     schema_version: 1
     paper_id: MSC-RVI-P01
     study_type: methods
-    research_question: null
-    hypotheses: []
+    research_question: Does scenario diversity expose a larger loss of task success than nominal testing?
+    hypotheses:
+    - id: H1
+      statement: Challenge conditions cause different success degradation across the two frozen methods.
+      status: proposed
     design:
-      type: null
-      unit_of_analysis: null
+      type: Prospective protocol (not preregistered or frozen); see experiments/exp01_benchmark/protocol.md.
+      unit_of_analysis: the generated geometry family
       population: null
       sample_size: null
     outcomes:
-      primary: null
+      primary:
+        name: Define task success as correct target assignment, required valid coverage achieved, no collision or interlock violation, and completion within the frozen budget
+        unit: null
+        definition: Define task success as correct target assignment, required valid coverage achieved, no collision or interlock violation, and completion within the frozen budget. Freeze the coverage threshold, quality tests and budget after the pilot. Success degradation is nominal success proportion minus challenge success proportion, in percentage points. Negative values are possible and must be retained. Also r
       secondary: []
     analysis:
       methods: []
-      validation: null
-  description: ''
+      validation: Independent family/unit-level validation; see experiments/exp01_benchmark/protocol.md.
+  description: |
+    Canonical protocol reference: `experiments/exp01_benchmark/protocol.md`.
   provenance: |-
     # Created during ARC 2.0.0 standardization from existing main.tex, README.md, and ROADMAP.md.
     # Null fields are intentionally unpopulated; no facts, approvals, DOIs, or results were fabricated.

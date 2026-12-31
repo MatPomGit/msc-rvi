@@ -14,6 +14,7 @@ metadata:
     path: manuscripts/MSC-RVI-P07/main.tex
     format: latex
   study_plan: manuscripts/MSC-RVI-P07/article.yaml
+  area: visual-inspection
 overview: |
   # Paper 07
 
@@ -30,20 +31,27 @@ study:
     schema_version: 1
     paper_id: MSC-RVI-P07
     study_type: methods
-    research_question: null
-    hypotheses: []
+    research_question: compared with nominal simulation? Keep the inspection policy fixed in this study.
+    hypotheses:
+    - id: H1
+      statement: Calibrated bounded randomization reduces physical-coverage prediction error relative to nominal simulation.
+      status: proposed
     design:
-      type: null
+      type: Prospective protocol (not preregistered or frozen); see experiments/exp07_transfer/protocol.md.
       unit_of_analysis: null
       population: null
       sample_size: null
     outcomes:
-      primary: null
+      primary:
+        name: The primary endpoint is absolute error between predicted mean valid coverage and observed physical valid coverage, computed per held-out matched scenario
+        unit: null
+        definition: The primary endpoint is absolute error between predicted mean valid coverage and observed physical valid coverage, computed per held-out matched scenario. Report signed error, prediction-interval coverage and interval width as secondary endpoints. Also report physical success, localization and timing discrepancies. Good predictive agreement does not itself demonstrate acceptable physical performan
       secondary: []
     analysis:
       methods: []
-      validation: null
-  description: ''
+      validation: Independent family/unit-level validation; see experiments/exp07_transfer/protocol.md.
+  description: |
+    Canonical protocol reference: `experiments/exp07_transfer/protocol.md`.
   provenance: |-
     # Created during ARC 2.0.0 standardization from existing main.tex, README.md, and ROADMAP.md.
     # Null fields are intentionally unpopulated; no facts, approvals, DOIs, or results were fabricated.

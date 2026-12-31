@@ -14,6 +14,7 @@ metadata:
     path: manuscripts/MSC-RVI-P08/main.tex
     format: latex
   study_plan: manuscripts/MSC-RVI-P08/article.yaml
+  area: visual-inspection
 overview: |
   # Paper 08
 
@@ -30,20 +31,27 @@ study:
     schema_version: 1
     paper_id: MSC-RVI-P08
     study_type: methods
-    research_question: null
-    hypotheses: []
+    research_question: coverage, while changing variability, duration or intervention requirements?
+    hypotheses:
+    - id: H1
+      statement: Autonomous coverage is no lower than manual coverage minus the justified non-inferiority margin.
+      status: proposed
     design:
-      type: null
+      type: Prospective protocol (not preregistered or frozen); see experiments/exp08_field_validation/protocol.md.
       unit_of_analysis: null
       population: null
       sample_size: null
     outcomes:
-      primary: null
+      primary:
+        name: 'The primary endpoint is the paired difference in valid required-region proportion: autonomous minus manual'
+        unit: null
+        definition: 'The primary endpoint is the paired difference in valid required-region proportion: autonomous minus manual. Required regions have equal weight in this study''s shot list; this endpoint differs from mesh-area coverage in studies 03, 04, 06 and 07. Freeze an absolute non-inferiority margin with task-based justification before collection. Claim non-inferiority only if the lower bound of the predeclare'
       secondary: []
     analysis:
       methods: []
-      validation: null
-  description: ''
+      validation: Independent family/unit-level validation; see experiments/exp08_field_validation/protocol.md.
+  description: |
+    Canonical protocol reference: `experiments/exp08_field_validation/protocol.md`.
   provenance: |-
     # Created during ARC 2.0.0 standardization from existing main.tex, README.md, and ROADMAP.md.
     # Null fields are intentionally unpopulated; no facts, approvals, DOIs, or results were fabricated.

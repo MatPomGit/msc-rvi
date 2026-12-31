@@ -14,6 +14,7 @@ metadata:
     path: manuscripts/MSC-RVI-P05/main.tex
     format: latex
   study_plan: manuscripts/MSC-RVI-P05/article.yaml
+  area: visual-inspection
 overview: |
   # Paper 05
 
@@ -30,20 +31,27 @@ study:
     schema_version: 1
     paper_id: MSC-RVI-P05
     study_type: methods
-    research_question: null
-    hypotheses: []
+    research_question: relative to a fixed settling-delay reference?
+    hypotheses:
+    - id: H1
+      statement: Motion-state-conditioned capture reduces within-block position dispersion relative to fixed-delay capture.
+      status: proposed
     design:
-      type: null
+      type: Prospective protocol (not preregistered or frozen); see experiments/exp05_repeatability/protocol.md.
       unit_of_analysis: null
       population: null
       sample_size: null
     outcomes:
-      primary: null
+      primary:
+        name: The primary endpoint is the root mean square distance, in metres, of repeated camera positions from their within-block centroid
+        unit: null
+        definition: The primary endpoint is the root mean square distance, in metres, of repeated camera positions from their within-block centroid. This measures precision, not absolute accuracy. Define a fixed number of approaches per block before collection. Report orientation repeatability in degrees, signed pose bias against the requested pose, focus variation and settling time as secondary endpoints.
       secondary: []
     analysis:
       methods: []
-      validation: null
-  description: ''
+      validation: Independent family/unit-level validation; see experiments/exp05_repeatability/protocol.md.
+  description: |
+    Canonical protocol reference: `experiments/exp05_repeatability/protocol.md`.
   provenance: |-
     # Created during ARC 2.0.0 standardization from existing main.tex, README.md, and ROADMAP.md.
     # Null fields are intentionally unpopulated; no facts, approvals, DOIs, or results were fabricated.

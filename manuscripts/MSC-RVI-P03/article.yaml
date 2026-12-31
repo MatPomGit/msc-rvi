@@ -14,6 +14,7 @@ metadata:
     path: manuscripts/MSC-RVI-P03/main.tex
     format: latex
   study_plan: manuscripts/MSC-RVI-P03/article.yaml
+  area: visual-inspection
 overview: |
   # Paper 03
 
@@ -30,20 +31,27 @@ study:
     schema_version: 1
     paper_id: MSC-RVI-P03
     study_type: methods
-    research_question: null
-    hypotheses: []
+    research_question: mission budget compared with decoupled coverage and routing?
+    hypotheses:
+    - id: H1
+      statement: Joint planning increases valid coverage relative to decoupled planning at the same mission budget.
+      status: proposed
     design:
-      type: null
+      type: Prospective protocol (not preregistered or frozen); see experiments/exp03_viewpoint_planning/protocol.md.
       unit_of_analysis: null
       population: null
       sample_size: null
     outcomes:
-      primary: null
+      primary:
+        name: The primary endpoint is area-weighted valid coverage at the frozen mission deadline
+        unit: null
+        definition: The primary endpoint is area-weighted valid coverage at the frozen mission deadline. A covered triangle must meet line-of-sight, distance, incidence and image-quality requirements. Count overlapping views once. Use the common surface definition in [the analysis plan](../analysis/README.md).
       secondary: []
     analysis:
       methods: []
-      validation: null
-  description: ''
+      validation: Independent family/unit-level validation; see experiments/exp03_viewpoint_planning/protocol.md.
+  description: |
+    Canonical protocol reference: `experiments/exp03_viewpoint_planning/protocol.md`.
   provenance: |-
     # Created during ARC 2.0.0 standardization from existing main.tex, README.md, and ROADMAP.md.
     # Null fields are intentionally unpopulated; no facts, approvals, DOIs, or results were fabricated.

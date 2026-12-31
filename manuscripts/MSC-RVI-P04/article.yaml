@@ -14,6 +14,7 @@ metadata:
     path: manuscripts/MSC-RVI-P04/main.tex
     format: latex
   study_plan: manuscripts/MSC-RVI-P04/article.yaml
+  area: visual-inspection
 overview: |
   # Paper 04
 
@@ -30,20 +31,27 @@ study:
     schema_version: 1
     paper_id: MSC-RVI-P04
     study_type: methods
-    research_question: null
-    hypotheses: []
+    research_question: acquisition cost than a frozen next-best-view reference?
+    hypotheses:
+    - id: H1
+      statement: Uncertainty-guided selection reduces budget-capped acquisition time at the frozen coverage threshold.
+      status: proposed
     design:
-      type: null
+      type: Prospective protocol (not preregistered or frozen); see experiments/exp04_active_coverage/protocol.md.
       unit_of_analysis: null
       population: null
       sample_size: null
     outcomes:
-      primary: null
+      primary:
+        name: The primary endpoint is budget-capped time to first reach the true valid-coverage threshold
+        unit: null
+        definition: The primary endpoint is budget-capped time to first reach the true valid-coverage threshold. Use elapsed acquisition and movement time, not a freely weighted cost. For runs that never reach the target, assign the full time budget and record failure. This capped measure is a resource endpoint; it is not uncensored completion time. Report success probability, accepted view count and travelled distan
       secondary: []
     analysis:
       methods: []
-      validation: null
-  description: ''
+      validation: Independent family/unit-level validation; see experiments/exp04_active_coverage/protocol.md.
+  description: |
+    Canonical protocol reference: `experiments/exp04_active_coverage/protocol.md`.
   provenance: |-
     # Created during ARC 2.0.0 standardization from existing main.tex, README.md, and ROADMAP.md.
     # Null fields are intentionally unpopulated; no facts, approvals, DOIs, or results were fabricated.
