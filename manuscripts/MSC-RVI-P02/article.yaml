@@ -38,7 +38,7 @@ study:
       status: proposed
     design:
       type: Prospective protocol (not preregistered or frozen); see experiments/exp02_localization/protocol.md.
-      unit_of_analysis: null
+      unit_of_analysis: The independent unit is an object-set/session block
       population: null
       sample_size: null
     outcomes:
@@ -48,7 +48,8 @@ study:
         definition: The primary endpoint is wrong-instance selection count divided by all eligible target requests, including abstentions and absent-target requests. Correct rejection is not a wrong selection. Report abstention and correct-selection proportions alongside it, so a method that always abstains cannot be interpreted as successful localization. Freeze a minimum correct-selection requirement before confirm
       secondary: []
     analysis:
-      methods: []
+      methods:
+      - The independent unit is an object-set/session block. Requests and video frames are nested observations. Estimate paired wrong-selection risk differences with intervals clustered at the independent block; report absent/present strata separately. Freeze pose tolerances, deadlines and the abstention policy after the pilot. Before confirmation, verify identity scoring, coordinate transforms, timestamp alignment and independent ground truth. Synthetic localization alone supports simulation claims.
       validation: Independent family/unit-level validation; see experiments/exp02_localization/protocol.md.
   description: |
     Canonical protocol reference: `experiments/exp02_localization/protocol.md`.

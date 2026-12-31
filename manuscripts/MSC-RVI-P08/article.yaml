@@ -38,7 +38,7 @@ study:
       status: proposed
     design:
       type: Prospective protocol (not preregistered or frozen); see experiments/exp08_field_validation/protocol.md.
-      unit_of_analysis: null
+      unit_of_analysis: The independent unit is an object/session block; operators and repeated images are crossed or nested factors
       population: null
       sample_size: null
     outcomes:
@@ -48,7 +48,8 @@ study:
         definition: 'The primary endpoint is the paired difference in valid required-region proportion: autonomous minus manual. Required regions have equal weight in this study''s shot list; this endpoint differs from mesh-area coverage in studies 03, 04, 06 and 07. Freeze an absolute non-inferiority margin with task-based justification before collection. Claim non-inferiority only if the lower bound of the predeclare'
       secondary: []
     analysis:
-      methods: []
+      methods:
+      - The independent unit is an object/session block; operators and repeated images are crossed or nested factors. Plan sample size for the margin and clustering after the pilot. Use a paired model that accounts for object, operator and period effects; freeze the exact model and missing-data rules before confirmation. Requires an integrated physical system, an approved operating procedure, data rights and an institutional determination of applicable human-participant requirements before operator recr
       validation: Independent family/unit-level validation; see experiments/exp08_field_validation/protocol.md.
   description: |
     Canonical protocol reference: `experiments/exp08_field_validation/protocol.md`.

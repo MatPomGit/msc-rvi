@@ -38,7 +38,7 @@ study:
       status: proposed
     design:
       type: Prospective protocol (not preregistered or frozen); see experiments/exp06_quality_control/protocol.md.
-      unit_of_analysis: null
+      unit_of_analysis: The independent unit is an object/session scene, with paired perturbation schedules
       population: null
       sample_size: null
     outcomes:
@@ -48,7 +48,8 @@ study:
         definition: The primary endpoint is area-weighted coverage whose images pass the frozen independent quality criterion by the deadline. Count a surface element once even after many retries. Report rejected-image rate, false acceptance, retry count, time and unresolved regions.
       secondary: []
     analysis:
-      methods: []
+      methods:
+      - The independent unit is an object/session scene, with paired perturbation schedules. Estimate paired valid-coverage differences with object/session clustering appropriate to the sampling design. Do not treat retries or frames as independent trials. Before confirmation, verify perturbation strength, evaluator calibration, action timing and retry accounting. The existing threshold helper is not an implemented feedback loop.
       validation: Independent family/unit-level validation; see experiments/exp06_quality_control/protocol.md.
   description: |
     Canonical protocol reference: `experiments/exp06_quality_control/protocol.md`.

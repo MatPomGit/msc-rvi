@@ -38,7 +38,7 @@ study:
       status: proposed
     design:
       type: Prospective protocol (not preregistered or frozen); see experiments/exp05_repeatability/protocol.md.
-      unit_of_analysis: null
+      unit_of_analysis: The independent replication unit is a separately initialized acquisition session
       population: null
       sample_size: null
     outcomes:
@@ -48,7 +48,8 @@ study:
         definition: The primary endpoint is the root mean square distance, in metres, of repeated camera positions from their within-block centroid. This measures precision, not absolute accuracy. Define a fixed number of approaches per block before collection. Report orientation repeatability in degrees, signed pose bias against the requested pose, focus variation and settling time as secondary endpoints.
       secondary: []
     analysis:
-      methods: []
+      methods:
+      - The independent replication unit is a separately initialized acquisition session. Approaches and images are nested within session/object blocks. Compare block-level repeatability between paired methods using session-clustered intervals; a mixed-effects sensitivity model may include object and session effects. Freeze reference resolution, trigger thresholds, settling delay, repeats and session count after a separate pilot. Simulation can test noise models but cannot replace physical repeatability
       validation: Independent family/unit-level validation; see experiments/exp05_repeatability/protocol.md.
   description: |
     Canonical protocol reference: `experiments/exp05_repeatability/protocol.md`.

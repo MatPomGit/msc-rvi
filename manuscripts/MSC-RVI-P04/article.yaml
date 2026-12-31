@@ -38,7 +38,7 @@ study:
       status: proposed
     design:
       type: Prospective protocol (not preregistered or frozen); see experiments/exp04_active_coverage/protocol.md.
-      unit_of_analysis: null
+      unit_of_analysis: The independent unit is a shape/occlusion instance, clustered by shape family
       population: null
       sample_size: null
     outcomes:
@@ -48,7 +48,8 @@ study:
         definition: The primary endpoint is budget-capped time to first reach the true valid-coverage threshold. Use elapsed acquisition and movement time, not a freely weighted cost. For runs that never reach the target, assign the full time budget and record failure. This capped measure is a resource endpoint; it is not uncensored completion time. Report success probability, accepted view count and travelled distan
       secondary: []
     analysis:
-      methods: []
+      methods:
+      - The independent unit is a shape/occlusion instance, clustered by shape family. Pair initial observations and noise streams across methods where causally compatible. Estimate paired capped-time differences with clustered intervals; give success and final coverage to interpret budget-capped failures. Before confirmation, check that hidden geometry cannot enter the planner, define physical reference-scan registration uncertainty, and validate stopping logic. Do not equate a heuristic score with epi
       validation: Independent family/unit-level validation; see experiments/exp04_active_coverage/protocol.md.
   description: |
     Canonical protocol reference: `experiments/exp04_active_coverage/protocol.md`.

@@ -38,7 +38,7 @@ study:
       status: proposed
     design:
       type: Prospective protocol (not preregistered or frozen); see experiments/exp07_transfer/protocol.md.
-      unit_of_analysis: null
+      unit_of_analysis: The independent unit is a physical object/session scenario
       population: null
       sample_size: null
     outcomes:
@@ -46,9 +46,13 @@ study:
         name: The primary endpoint is absolute error between predicted mean valid coverage and observed physical valid coverage, computed per held-out matched scenario
         unit: null
         definition: The primary endpoint is absolute error between predicted mean valid coverage and observed physical valid coverage, computed per held-out matched scenario. Report signed error, prediction-interval coverage and interval width as secondary endpoints. Also report physical success, localization and timing discrepancies. Good predictive agreement does not itself demonstrate acceptable physical performan
-      secondary: []
+      secondary:
+      - name: Secondary outcomes
+        unit: null
+        definition: Also report physical success, localization and timing discrepancies.
     analysis:
-      methods: []
+      methods:
+      - The independent unit is a physical object/session scenario. Simulated replicates estimate its prediction and do not increase the physical sample size. Compare paired absolute errors with intervals clustered by physical session and object as required by the design. Freeze parameter identifiability checks, bounds, budget and held-out partition before confirmation. Requires a validated simulator, authorized robot access and reference measurements; fixtures cannot test transfer.
       validation: Independent family/unit-level validation; see experiments/exp07_transfer/protocol.md.
   description: |
     Canonical protocol reference: `experiments/exp07_transfer/protocol.md`.

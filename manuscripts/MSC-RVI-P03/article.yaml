@@ -38,7 +38,7 @@ study:
       status: proposed
     design:
       type: Prospective protocol (not preregistered or frozen); see experiments/exp03_viewpoint_planning/protocol.md.
-      unit_of_analysis: null
+      unit_of_analysis: The independent unit is an object/environment instance, clustered by geometry family
       population: null
       sample_size: null
     outcomes:
@@ -48,7 +48,8 @@ study:
         definition: The primary endpoint is area-weighted valid coverage at the frozen mission deadline. A covered triangle must meet line-of-sight, distance, incidence and image-quality requirements. Count overlapping views once. Use the common surface definition in [the analysis plan](../analysis/README.md).
       secondary: []
     analysis:
-      methods: []
+      methods:
+      - The independent unit is an object/environment instance, clustered by geometry family. Estimate paired coverage differences; use family-clustered intervals. Cost-coverage curves are secondary and must use predeclared budgets. Freeze the camera model, collision margin, stability criterion, timing model and budget before confirmation. Validate each with analytic test scenes. Whole-body claims require a verified articulated model; planar fixtures are insufficient.
       validation: Independent family/unit-level validation; see experiments/exp03_viewpoint_planning/protocol.md.
   description: |
     Canonical protocol reference: `experiments/exp03_viewpoint_planning/protocol.md`.

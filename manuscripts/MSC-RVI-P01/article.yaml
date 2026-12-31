@@ -97,9 +97,13 @@ study:
         name: Define task success as correct target assignment, required valid coverage achieved, no collision or interlock violation, and completion within the frozen budget
         unit: null
         definition: Define task success as correct target assignment, required valid coverage achieved, no collision or interlock violation, and completion within the frozen budget. Freeze the coverage threshold, quality tests and budget after the pilot. Success degradation is nominal success proportion minus challenge success proportion, in percentage points. Negative values are possible and must be retained. Also r
-      secondary: []
+      secondary:
+      - name: Secondary outcomes
+        unit: null
+        definition: Also report each condition separately, route length, runtime and failure category.
     analysis:
-      methods: []
+      methods:
+      - The independent sampling and inference unit is the generated geometry family. Scene instances are nested within families; condition cells and paired seeds are within-family computational replicates, not independent families or physical objects. Weight independent families equally in the primary contrast. Estimate the paired difference in degradation with a family-clustered interval. Method-by-condition interactions and ranking changes are secondary analyses. If too few families support cluster i
       validation: Independent family/unit-level validation; see experiments/exp01_benchmark/protocol.md.
   description: |
     Canonical protocol reference: `experiments/exp01_benchmark/protocol.md`.
