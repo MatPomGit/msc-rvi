@@ -5,6 +5,7 @@ import tempfile
 import unittest
 
 from scripts.audit_public_site import audit
+from scripts.build_docs import DISCLOSURE, DISCLOSURE_PATH
 
 
 class PublicSiteTests(unittest.TestCase):
@@ -53,6 +54,39 @@ class PublicSiteTests(unittest.TestCase):
             index.write_text(json.dumps({"docs": [{"text": "ag"}, {"text": "ent"}]}),
                              encoding="utf-8")
             self.assertEqual(audit(root), [])
+
+    def test_reviewed_manuscript_disclosure_does_not_exempt_other_content(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "search").mkdir()
+            (root / "search" / "search_index.json").write_text('{"docs":[]}', encoding="utf-8")
+            (root / "index.html").write_text("<h1>Research</h1>", encoding="utf-8")
+            path = root / DISCLOSURE_PATH
+            path.parent.mkdir(parents=True)
+            path.write_text(DISCLOSURE, encoding="utf-8")
+            self.assertEqual(audit(root), [])
+            for content in (
+                DISCLOSURE + "Codex operational instructions",
+                DISCLOSURE + "agent workflow",
+                DISCLOSURE.replace("drafting", "configuration"),
+                DISCLOSURE.replace("ChatGPT", "%43hatGPT"),
+                DISCLOSURE + DISCLOSURE,
+            ):
+                with self.subTest(content=content):
+                    path.write_text(content, encoding="utf-8")
+                    self.assertTrue(any(DISCLOSURE_PATH in p for p in audit(root)))
+            path.write_text(DISCLOSURE, encoding="utf-8")
+            other = path.with_name("other.tex")
+            other.write_text(DISCLOSURE, encoding="utf-8")
+            self.assertTrue(any("other.tex" in p for p in audit(root)))
+            other.unlink()
+            (root / "index.html").write_text("<pre>" + DISCLOSURE + "</pre>", encoding="utf-8")
+            self.assertTrue(any("index.html" in p for p in audit(root)))
+            (root / "index.html").write_text("<h1>Research</h1>", encoding="utf-8")
+            (root / "search" / "search_index.json").write_text(
+                json.dumps({"docs": [{"text": DISCLOSURE}]}), encoding="utf-8"
+            )
+            self.assertTrue(any("search_index.json" in p for p in audit(root)))
 
     def test_stale_internal_route_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:

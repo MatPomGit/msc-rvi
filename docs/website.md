@@ -36,6 +36,14 @@ A rejected source must be reviewed and corrected before publishing. The
 rendered HTML, search index and text assets undergo an additional boundary
 check before upload. These lexical checks complement editorial review;
 they are not a proof of confidentiality or a classifier of all operational prose.
+The public P02 LaTeX source contains a reviewed scientific AI-use declaration.
+Both staging and rendered-file auditing allow only the two tool names within
+the exact reviewed disclosure paragraph, in its labelled final section and the
+explicit manuscript path. The original source is copied unchanged. Any other
+occurrence, altered or duplicated declaration, internal terminology, or use in
+other paths remains subject to the existing lexical controls. A revised
+statement or additional manuscript requires its own editorial review; this
+exception does not apply to HTML, search index fields or path names.
 The rendered audit preserves inline text adjacency and separates structural
 blocks, references and search records. Test common Polish inflections and
 formatted terms as negative cases.

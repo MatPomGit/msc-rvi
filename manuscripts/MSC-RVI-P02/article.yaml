@@ -23,7 +23,7 @@ overview: |
 
   Experimental source: `experiments/exp02_localization/protocol.md`.
 
-  This directory contains a manuscript **template**, not publishable findings.
+  The manuscript contains a prospective methods draft and a source-linked evidence inventory for civilian vehicle identity, not publishable findings or full part-to-parent grounding validation.
   Prepare only evidence-backed claims; cite prior work and clearly distinguish
   shared datasets from new hypotheses and analyses. Keep generated figures here
   only when cleared for public release.
@@ -32,7 +32,7 @@ study:
     schema_version: 1
     paper_id: MSC-RVI-P02
     study_type: methods
-    research_question: unimodal reference? Choose the reference using development data only.
+    research_question: Does spatial-visual fusion reduce wrong-instance selection compared with a frozen unimodal reference? Choose the reference using development data only.
     hypotheses:
     - id: H1
       statement: Fusion reduces wrong-instance selection while satisfying the frozen correct-selection requirement.
@@ -46,14 +46,33 @@ study:
       primary:
         name: The primary endpoint is wrong-instance selection count divided by all eligible target requests, including abstentions and absent-target requests
         unit: null
-        definition: The primary endpoint is wrong-instance selection count divided by all eligible target requests, including abstentions and absent-target requests. Correct rejection is not a wrong selection. Report abstention and correct-selection proportions alongside it, so a method that always abstains cannot be interpreted as successful localization. Freeze a minimum correct-selection requirement before confirm
-      secondary: []
+        definition: The primary endpoint is wrong-instance selection count divided by all eligible target requests, including abstentions and absent-target requests. Correct rejection is not a wrong selection. Distinguish an independently referenced absent vehicle from a present but unobserved vehicle. Record explicit abstentions, correct selections and rejections, and missing observations or failed acquisitions separately; missing evidence is not a correct rejection. Retain all eligible requests, disclose missing reference labels, and finalize their handling before confirmation, so a method that always abstains cannot be interpreted as successful localization. Freeze a minimum correct-selection requirement before confirmation.
+      secondary:
+      - name: Translation error for correct identity assignments
+        unit: m
+        definition: Conditional error against an independently measured pose reference; report the valid assignment denominator and never impute zero for failed requests or abstention.
+      - name: Orientation error for correct identity assignments
+        unit: degrees
+        definition: Conditional angular error against independently measured orientation; report the valid assignment denominator.
+      - name: Deadline compliance
+        unit: null
+        definition: Report compliance with prospectively fixed time limits, retaining failed or unavailable observations.
+      - name: Wrong-component attribution
+        unit: null
+        definition: Planned second-stage error for an instructed civilian vehicle part; operational definition and denominator remain to be frozen.
+      - name: Wrong-parent attribution
+        unit: null
+        definition: Planned second-stage error for assigning a component to the incorrect parent vehicle; operational definition and denominator remain to be frozen.
+      - name: Front or rear instruction misunderstanding
+        unit: null
+        definition: Planned separate instruction error in the vehicle's intrinsic frame; operational definition and denominator remain to be frozen.
     analysis:
       methods:
       - The independent unit is an object-set/session block. Requests and video frames are nested observations. Estimate paired wrong-selection risk differences with intervals clustered at the independent block; report absent/present strata separately. Freeze pose tolerances, deadlines and the abstention policy after the pilot. Before confirmation, verify identity scoring, coordinate transforms, timestamp alignment and independent ground truth. Synthetic localization alone supports simulation claims.
       validation: Independent family/unit-level validation; see experiments/exp02_localization/protocol.md.
   description: |
     Canonical protocol reference: `experiments/exp02_localization/protocol.md`.
+    The prospective 2026-10-28 extension addresses civilian vehicle-instance identity and component-to-parent association as two stages. The current manuscript draft operationalizes only the first stage. The component errors and human-clarification comparison remain planned. Independently referenced presence, candidate correspondence and pose need verified annotation and measurement provenance; reference-file separation alone is insufficient.
   provenance: |-
     # Created during ARC 2.0.0 standardization from existing main.tex, README.md, and ROADMAP.md.
     # Null fields are intentionally unpopulated; no facts, approvals, DOIs, or results were fabricated.
@@ -77,7 +96,10 @@ roadmap:
     | PUB2 | Final independent scientific/editorial review and target-formatted package | Reviewed PDF, declarations and evidence; author GO required | PUB1 and applicable scientific, safety and ethics gates | NOT_VERIFIED |
     | PUB3 | Author-approved submission and receipt | Verified submission identifier and date; record editor decision and revisions separately | PUB2 | NOT_VERIFIED |
 
-    Next: reconcile T01 with current Issue and evidence status; advance only the first eligible unfinished stage, preserving existing gate and protocol requirements; no parallel queue. No physical robot movement, human recruitment, submission or spending without separate authorization.
+    2027-01-01: T01 reconciliation completed in part: main.tex now contains a prospective methods draft, explicit outcome accounting, verified comparator citations and an inventory of historical PRs 47, 58, 60 and 91. E3.1 reconciles present-but-unobserved, absent, explicit abstention, valid rejection and failed acquisition; synchronizes secondary outcomes and identifies the still prospective component attribution stage. No new experiment or scientific freeze; progress remains 45% because the pilot and confirmation gate has not advanced.
+    2027-01-01: journal instructions and fee model verified; source metadata, abstract and declarations aligned prospectively. Publication HOLD because no confirmation evidence or applicable approval is established; no change to 45% or research status.
+    2027-01-01: documentary suitability and rights screen of three published civilian inspection-image resources. CarDD (4,000 photos, PIC Lab permission before research use; no redistribution without approval; source photographs from Flickr and Shutterstock subject to their underlying licence terms, noncommercial research/education only as reported by the authors, individual image rights not established; DOI 10.1109/TITS.2023.3258480, https://cardd-ustc.github.io/docs/CarDD_license.pdf, https://arxiv.org/html/2211.00945 section III-A); TartesiaDS (108 photos, appraisal context, academic no-fee access by request form, privacy restrictions, DOI 10.3390/app14209560, https://github.com/tartesia/TartesiaDS); AutoVI v1.0.0 (3,950 production-line images, intentionally introduced defects, CC BY-NC-SA 4.0, DOI 10.5281/zenodo.10459003). None has documented independent parked-vehicle request identity/presence and session references sufficient for the primary endpoint. TartesiaDS is closest in photographic context only; none selected for analysis and no files acquired. These are source-reported counts, not sample sizes or new empirical results. Publication and protocol gates remain open.
+    Next: complete T01 by reconciling outstanding Issues #23/#24/#92 and documenting the approved estimand, comparator, minimum correct-selection criterion, independent reference and split; the civilian evidence source must establish provenance and lawful use before eligibility can be confirmed. Existing experimental gates remain. No parallel queue. No physical robot movement, human recruitment, submission or spending without separate authorization.
   todo: null
   results_plan: null
 publication:
@@ -96,6 +118,10 @@ publication:
     - Machine Vision and Applications: ISSN/eISSN 0932-8092, 1432-1769; 100 points, AEEiTK (2.2) on 2024-01-05 list, p. 392 (https://piap.lukasiewicz.gov.pl/wp-content/uploads/2016/04/20240105_wykaz_czasopism_naukowych_2024_styczen_w_wersji_pdf.pdf#page=392).
     - Discipline: Automatyka, elektronika, elektrotechnika i technologie kosmiczne (AEEiTK, 2.2). Checked 2027-01-01 on the latest published list dated 2024-01-05 (https://www.gov.pl/web/nauka/komunikat-ministra-nauki-z-dnia-5-stycznia-2024-r-w-sprawie-wykazu-czasopism-naukowych-i-recenzowanych-materialow-z-konferencji-miedzynarodowych); historical points and discipline assignment are not a guarantee for 2027. Verify the applicable list again before submission and at publication.
     - Publisher scope checked 2027-01-01. Prefer the standard subscription route without mandatory publication APC; confirm current requirements, charges, indexing and Polish evaluation points before submission. No publication or spending without author approval.
+    - MVA author-instruction audit (2027-01-01): https://link.springer.com/journal/138/submission-guidelines . Original research requires substantial experimental validation, an abstract of 150-250 words, 4-6 keywords, corresponding-author affiliation and contact, editable manuscript source with compiled PDF, and data-availability and relevant author declarations. LaTeX Springer Nature iicol format recommended; actual final template conversion is deferred until evidence and target are confirmed. Confirm author-contribution and competing-interest information at submission; substantive generative writing assistance must be disclosed, not treated as copy-editing alone. The Methods section now explicitly references the full labelled end declaration; the original truthful tool names and contribution scope remain. The publication audit allows only this exact reviewed scientific statement in the P02 LaTeX source, while retaining internal-content controls on all other text and outputs. Funding and competing interests use the author's existing statements; recheck all declarations before submission.
+    - Publisher fee confirmation (2027-01-01): https://link.springer.com/journal/138/how-to-publish-with-us confirms standard subscription without APC; optional open access is paid. Verify any applicable charges again before submission; no payment authorized.
+    - Source audit: RoboEye arXiv:2509.14966 (2025) was the inspected version. The corresponding author lists ICRA 2026 at https://longkukuhi.github.io/; final published text/DOI not independently verified. Accordingly cite the preprint in prose, not as verified proceedings or an item in the numbered reference list, consistent with current MVA unpublished-reference guidance.
+    - Readiness for MVA remains HOLD: substantial validation and a defensible evidence-backed contribution are not established. The current source has a compliant-length abstract, six-or-fewer keywords, provisional author contact and draft declarations, plus a bounded data-availability statement. This does not satisfy PUB2; final author approval, verified dataset access or data-rights statement where applicable, final source/PDF and independent review remain mandatory.
     - Follow PUB1-PUB3 after applicable scientific gates. No duplicate submission, unsupported physical claims or invented results.
 evidence:
   study:

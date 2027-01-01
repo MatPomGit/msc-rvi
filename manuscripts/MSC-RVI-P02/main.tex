@@ -2,27 +2,182 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
 \geometry{margin=2.5cm}
 \title{Robust Instance-Level Object Localization in Multi-Object Environments for Humanoid Robots}
-\author{Mateusz Pomianek \\ ORCID: 0000-0001-7769-8919}
+\author{Mateusz Pomianek \\ Department of Computer and Control Engineering,\\ Rzeszow University of Technology, Rzeszow, Poland\\ \texttt{m.pomianek@prz.edu.pl}\\ ORCID: 0000-0001-7769-8919}
 \date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-Research question, method, baselines and measured evidence to be written after experiments.
+Documenting a particular parked vehicle or its component requires more than recognizing its semantic category. An image of the wrong vehicle can be technically excellent yet unusable as inspection evidence. A prospective evaluation is proposed for civilian vehicle inspection using distinct visual and spatial cues. The primary outcome is the proportion of wrong selections among all eligible requests, with correct-selection, abstention and observation-failure rates reported alongside it. The draft operationalizes vehicle identity, not complete vehicle-and-component instruction grounding. Its evidence inventory consists of exploratory synthetic observations, generated grayscale crops, and an offline image-ingestion contract. These artifacts establish preliminary software capabilities but not natural-image recognition accuracy, independently calibrated pose measurements or physical robot performance. The manuscript reconciles the documented artifacts with the prospective protocol and distinguishes absent vehicles, present but unobserved vehicles, and missing observations. Statistical confirmation remains contingent on an appropriate independent reference, clearly defined eligibility and missing-data rules, and a frozen analysis plan. No comparative effectiveness conclusion is made.
 \end{abstract}
-\noindent\textbf{Keywords:} instance-level localization, multi-object environments, robotic inspection, occlusion, perception
+\noindent\textbf{Keywords:} instance-level localization, civilian vehicle inspection, selective prediction, abstention, reproducibility
 
 \section{Introduction}
-\section{Related Work}
-\section{Research Questions and Hypotheses}
-\section{Methods}
-\section{Experimental Setup}
-\section{Results}
-\section{Discussion and Limitations}
-\section{Reproducibility and Data Availability}
-\section{Conclusion}
-\section{Ethics and regulatory status}
-No human-subjects data have been collected in this robotic inspection study. Any future operator or human-subjects evaluation will require institutional ethics approval, informed consent, and safety oversight.
+Visual documentation in vehicle maintenance, repair assessment and industrial inspection requires photographs to be associated with the correct physical object. Two cars of the same colour, make or model may be indistinguishable from a single view. A request to document a particular bumper therefore involves identity, the association of the component with its parent vehicle, and the suitability of the resulting photograph. These are separate questions; good exposure or low geometric error cannot compensate for a mistaken identity.
 
+The scope of this investigation is the referential and measurement problem for civilian inspection photographs, not physical robot control. The prospective question is whether combining appearance and spatial evidence improves the error--abstention balance relative to an appropriate unimodal reference. The latter must be selected independently of the final evaluation. This distinction between recognition and evaluation is important because a method that declines every request can achieve zero incorrect selections without being useful.
+
+\section{Related Work}
+Object-oriented mapping predates this study. Fusion++ \cite{mccormac2018} combines object-level reconstruction and instance segmentation in RGB-D SLAM. Its reported evaluations concern trajectory estimation and object reconstruction rather than the specific inspection-request error denominator considered here. The work rules out a claim that the combination of spatial and visual evidence is unprecedented.
+
+For warehouse identification, RoboEye (X. Zhang, G. Li, Z. Zhang and Z. Long, \href{https://arxiv.org/abs/2509.14966}{arXiv:2509.14966}, 2025) uses selective geometric information in addition to two-dimensional appearances. The version inspected is the preprint; the corresponding author's publication list associates this work with the 2026 International Conference on Robotics and Automation, but the final published version was not inspected. Its object-retrieval task and reported Recall@1 are not directly interchangeable with an inspection protocol containing absent objects and a separate abstention outcome. A claim of general superiority over this system would require matched experimental evidence, which is not yet available.
+
+In industrial surface inspection, Gospodneti\'c et al.\ \cite{gospodnetic2022} compared automatically generated and manually prepared viewpoints. Their analysis identifies practical differences between geometric coverage and the suitability of a plan for implementation. It motivates keeping inspection-image validity distinct from the ability to identify the intended object. This draft addresses the vehicle-identity stage of P02; the full P02 protocol also includes component attribution, while viewpoint and coverage evaluation belong to other studies in the same programme.
+
+The proposed contribution is a bounded assessment of the error--abstention tradeoff on independently referenced civilian inspection requests. The contribution remains a hypothesis about the protocol and its evidence, not a claim that a new recognition algorithm is already validated.
+
+\section{Research Question and Hypothesis}
+The existing prospective protocol (version 1.1.0) asks whether spatial-visual fusion reduces wrong-instance selection relative to a development-selected unimodal reference. The proposed hypothesis is that fusion reduces this outcome while satisfying a predefined minimum correct-selection requirement. The protocol is not frozen or preregistered. The minimum, eligible request rules and reference selection must be fixed before confirmation, not selected after observing final results.
+
+\section{Methods}
+The assistance used to prepare and revise this prospective manuscript is documented in Section~\ref{sec:ai-disclosure}; this editorial work did not generate experimental data or confirmatory findings.
+
+\subsection{Observational unit and outcome definitions}
+The independent unit is an object-set/session block, not a video frame. The evaluator's separate reference must establish whether the requested vehicle was present and, if observed, which recorded candidate corresponds to it. It is not the algorithm's output or an annotation inferred from that output. The current offline contract explicitly distinguishes a present but unobserved vehicle (\texttt{target\_present=true} with a null candidate identifier) from an absent vehicle (\texttt{target\_present=false}). A missing observation or failed acquisition is an additional record of data availability, not evidence that the vehicle was absent.
+
+For each eligible request \(q\), let \(p_q\) denote reference presence, \(y_q\) the reference candidate identifier when available, and \(\widehat y_q\) a candidate selected by the method, where \(\varnothing\) denotes a missing selection. Let \(D_q\) distinguish a recorded selection, an explicit abstention based on a usable observation, and unavailable or failed evidence without a valid decision. For requests with an established reference, a provisional bookkeeping indicator consistent with the prospective wrong-selection endpoint is
+\[
+W_q=\mathbf{1}\{D_q=\mathrm{selection}\}
+     \mathbf{1}\{p_q=0\ \text{or}\ y_q=\varnothing\
+                 \text{or}\ \widehat y_q\ne y_q\}.
+\]
+An explicit abstention for a present vehicle remains unresolved even when it was not observed. A recorded non-selection can count as a correct rejection only when absence is independently established and a valid observation-based decision supports rejection. Correct rejection is thus a subset of the explicit abstention outcomes, not a separate type of recorded method action. Failure to acquire data is not a correct rejection. When a recorded selection is scorable despite an acquisition-quality flag, its identity error is retained and the acquisition flag is reported separately.
+
+For \(N\) eligible requests with an established reference, the proposed accounting is
+\[
+R_W=\frac{1}{N}\sum_{q=1}^N W_q,\qquad
+R_A=\frac{1}{N}\sum_{q=1}^N\mathbf{1}\{D_q=\mathrm{abstention}\},
+\quad
+R_F=\frac{1}{N}\sum_{q=1}^N\mathbf{1}\{D_q=\mathrm{failure}\}.
+\]
+These rates are descriptive for reference-complete records; they equal all-eligible-request rates only when every eligible reference is established. The correct-selection proportion should additionally be reported among all present-vehicle requests, and the correct-rejection proportion among all absent-vehicle requests, not merely among usable observations. Unreferenced or inconsistently annotated eligible requests must be retained and reported separately; a wrong-selection risk over all eligible requests is not identifiable from those data alone. The prospective missing-reference handling and valid-decision rules must be frozen before confirmation. Existing exploratory reports can record missing frames with an abstention reason; the final analysis must reconcile that representation with the separately reported failure count, without silently treating it as valid rejection. These definitions are an explanatory draft, not an approved change to the protocol.
+
+Table~\ref{tab:outcomes} makes the distinctions explicit. The examples describe outcome categories, not measured frequencies.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Provisional classification of civilian inspection requests with an independent reference.}
+\label{tab:outcomes}
+\begin{tabularx}{\linewidth}{@{}p{0.25\linewidth} p{0.29\linewidth} X@{}}
+\toprule
+Reference & Decision or observation & Evaluation \\
+\midrule
+Present, observed & Correct identity & Correct selection \\
+Present, observed & Different identity & Wrong selection \\
+Present, unobserved & Any candidate selected & Wrong selection \\
+Present, observed or unobserved & Explicit abstention & Unresolved request \\
+Absent & Any candidate selected & Wrong selection \\
+Absent & Valid decision rejecting a match & Correct rejection \\
+Absent & Explicit abstention without established rejection & Unresolved request \\
+Present or absent & Failed or missing observation; no valid decision & Acquisition failure, not correct rejection \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The existing design requires paired comparisons on common observations. In the future confirmation analysis, the uncertainty interval for the paired risk difference must account for the object-set/session grouping. The exploratory synthetic repetitions are not independent physical objects or repeated measurements of a deployed robot. Translation error (metres) and orientation error (degrees), when valid measurements are available, are secondary outcomes conditional on correct assignment; neither is imputed as zero when a request fails. Report the assignment denominator, separate deadline compliance and record failure or missing-observation causes.
+
+\subsection{Prospective design and evidence boundary}
+The current protocol defines visual-only, spatial-only and fused comparison conditions, with controlled absent-object and ambiguity cases. Its 28 October 2026 extension specifies a two-stage civilian photography task: identifying the intended parked vehicle and attributing an instructed component to the same parent vehicle. Front and rear refer to the vehicle's intrinsic frame. The present draft and the existing exploratory software evidence address only the first stage. Wrong-component, wrong-parent and front/rear misunderstanding are separate planned errors; their operational definitions, denominators and validation remain open. The extended protocol additionally includes a human-clarification comparator. The draft does not claim that component validation or the complete instruction task has been implemented. No operating thresholds have been approved for confirmation. A physically meaningful pose measurement would require a calibrated reference and a known correspondence between the image, the object and the session. A separately supplied reference is an isolation mechanism, not proof of an independently measured identity or pose: its source, correspondence to the actual civilian vehicle or part, annotation process and measurement uncertainty require external verification. The source of a supplied crop or annotation must not be inferred from its file format or hash.
+
+The applicable protocol and the retained project documentation must determine the final sampling plan, independence criteria, exclusion rules and tolerances. The evaluation does not authorize hardware operation, deployment or any use outside civilian visual documentation.
+
+\section{Existing Evidence and Unresolved Validation}
+The repository contains three successive exploratory software increments and a separate colour-cue fixture for civilian photography. Table~\ref{tab:evidence} distinguishes their supported claims from the question that still requires evidence. The archived pull requests document earlier software development; no new replay or test result is claimed for this manuscript.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Evidence inventory from the existing repository.}
+\label{tab:evidence}
+\begin{tabularx}{\linewidth}{@{}p{0.22\linewidth} p{0.34\linewidth} X@{}}
+\toprule
+Artifact & What is documented & What remains unsupported \\
+\midrule
+PR 47 & Generated anonymous planar observations; retained evaluator reference & Camera imagery and physical pose accuracy \\
+PR 58 & Synthetic 8-by-8 pixel crops with grouped model families & Natural-image performance and independent physical samples \\
+PR 60 & Offline PGM crop ingestion and separate reference records & Actual measured images, calibrated reference and scientific confirmation \\
+PR 91 & Externally masked synthetic car colour example & Automatic recognition of the intended vehicle or its component \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The repository's example family specification separates development, pilot and holdout groups, but the holdout is publicly generated and is not independently blinded. The grouping demonstrates a prospective structure for separating observations. It does not show generalization to real cars. Although the ingestion contract can retain separate image and evaluator files, no collected dataset or camera calibration is documented by the associated issues. It would therefore be misleading to estimate a real-world effect from the software tests alone.
+
+\subsection{External civilian photographic evidence: availability and provenance}
+A focused documentary appraisal considered three published automotive inspection resources as potential secondary evidence for the civilian parked-vehicle study. The appraisal used the dataset creators' specifications, publications and stated licensing conditions; no image files, annotations or models were downloaded or inspected. Eligibility for the primary endpoint requires independent evidence linking a particular request to the intended vehicle and its presence, together with the corresponding observation and session. A damage annotation, however accurate, does not by itself establish that relation. The following descriptions are reported by the respective sources, not measurements obtained in this study.
+
+CarDD \cite{wang2023cardd} is a collection of 4,000 high-resolution damage photographs with more than 9,000 annotations across six types of damage. The authors describe image screening, privacy treatment of faces and registration plates, and insurance-expert involvement in annotation quality control. The \href{https://cardd-ustc.github.io/docs/CarDD_license.pdf}{dataset licence} permits scientific research only following prior consent; redistribution also requires authorization. Moreover, the authors' \href{https://arxiv.org/html/2211.00945}{description of image provenance} (Section III-A) identifies Flickr and Shutterstock as the sources of the photographs and limits use to noncommercial research and education under the applicable source-platform licence terms. Permission from PIC Lab therefore does not by itself establish the rights to each original image. The project is a publicly documented, permission-dependent resource, not unrestricted public-domain imagery. Its documented annotations concern damage, not the identity of a particular requested vehicle in an independently referenced parking session.
+
+TartesiaDS \cite{perez2024tartesia} is closer in photographic context: its 108 images (84 depicting damage, 24 without) were acquired under an insurer's appraisal standard, as described in Section 4.1.3 of the paper. Its \href{https://github.com/tartesia/TartesiaDS}{creator repository} describes academic use without a fee, subject to attribution, with access through a request form. The paper's data-availability section qualifies availability on privacy grounds. These sources establish neither receipt of the dataset nor permission to redistribute photographs. Moreover, a photograph without damage is not a request in which the intended vehicle is absent. The public description does not establish independent request-to-vehicle references or session-level identity records.
+
+AutoVI \cite{carvalho2024autovi} contains 3,950 images from a production line (version 1.0.0). Its creators identify expert-labeled, deliberately introduced and subsequently corrected defects, rather than a naturally occurring damage population. The archived release is distributed under CC BY-NC-SA 4.0; its noncommercial conditions and the status of any publication materials still require attention. Production-line component images offer evidence of a genuine industrial inspection setting but are not evidence of parked-vehicle request attribution. The record does not establish the independent references and request/session information necessary for the prospective P02 endpoint.
+
+None of these three documented resources can currently be judged sufficient for the primary comparison. This is a finding about documentation and evidence suitability, not a finding about the quality of their images or the performance of any method. TartesiaDS provides the closest photographic application context, but all three remain unselected for analysis. Independent request references, session provenance, lawful access, privacy clearance and the previously defined scientific approval gates remain unresolved; the number of images in any source must not be interpreted as the number of independent P02 observations.
+
+\section{Discussion and Limitations}
+These artifacts establish that a preliminary computational study exists. They do not establish the proposed scientific comparison. In particular, an absent object, ambiguous evidence about a present object and an unavailable observation are different circumstances. Only an independently established absence with a valid rejection decision qualifies as a correct rejection under the provisional accounting; ambiguous or missing evidence must remain visible. A statement that the method has a low wrong-selection rate would be incomplete without correct-selection and abstention outcomes, even if the estimates eventually become precise.
+
+An inspection image also has a different purpose from a semantic recognition test. Its value depends on correct referential attribution to the object requested for documentation, independently checked image suitability and valid provenance. The study treats those as distinct matters rather than assuming success at one stage implies success at the others. Claims about real vehicles, physical pose measurements, repeatability or functioning of a humanoid device remain outside the current evidence.
+
+The shortest scientifically defensible route is to finish the existing prospective evaluation and independently reference its observations before deciding whether a simulation-only article is justified. The publisher's requirement for a substantial validation component must be reassessed against the eventual data. No conclusion of superiority is made in this manuscript.
+
+\section{Reproducibility and Data Availability}
+The prospective protocol is maintained in \texttt{experiments/exp02\_localization/protocol.md}. The documented evidence sources are \texttt{docs/localization.md}, \texttt{docs/vehicle-colour-cues.md} and the repository's \href{https://github.com/MatPomGit/msc-rvi/issues/23}{Issue 23}, \href{https://github.com/MatPomGit/msc-rvi/issues/24}{Issue 24} and \href{https://github.com/MatPomGit/msc-rvi/issues/92}{Issue 92}. Their historical implementation records are \href{https://github.com/MatPomGit/msc-rvi/pull/47}{PR 47}, \href{https://github.com/MatPomGit/msc-rvi/pull/58}{PR 58}, \href{https://github.com/MatPomGit/msc-rvi/pull/60}{PR 60} and \href{https://github.com/MatPomGit/msc-rvi/pull/91}{PR 91}. This editorial increment does not generate or modify experimental outputs. No participant or independently collected vehicle-image dataset is asserted to be available.
+
+\subsection{Data availability}
+No independently collected vehicle-image dataset or confirmatory results were generated for this draft. The publicly accessible repository contains exploratory source artifacts and the prospective protocol described above; these are not a physical validation dataset. The external resource appraisal used publicly available descriptive publications and terms of use only. No external dataset was received or analyzed. A future empirical article must identify the specific data supporting its analyses and disclose any access restrictions attributable to privacy, licensing or institutional requirements.
+
+\section{Conclusion}
+The manuscript articulates an inspection-specific evaluation question, provides interpretable outcome accounting and reconciles the scope of existing exploratory artifacts. Quantitative confirmation, independent data and a final publication decision remain future work.
+
+\section{Statements and Declarations}
+\subsection{Funding}
+No external funding was received for this work.
+
+\subsection{Competing interests}
+The author declares no competing interests relevant to this manuscript.
+
+\subsection{Ethics and regulatory status}
+No human-subjects data have been collected in this robotic inspection study. Any future operator or human-subjects evaluation will require institutional ethics approval, informed consent, and safety oversight. This manuscript neither authorizes physical device movement nor documents a physical validation.
+
+\subsection{Use of AI tools}
+\label{sec:ai-disclosure}
+ChatGPT and Codex (OpenAI) assisted with the organization, drafting and editorial revision of this prospective manuscript and its documentation. No experimental data or confirmatory findings were generated by this editorial work. The author remains responsible for the manuscript and will review the final version before submission.
+
+\begin{thebibliography}{9}
+\bibitem{mccormac2018}
+J. McCormac, R. Clark, M. Bloesch, A. J. Davison, and S. Leutenegger.
+Fusion++: Volumetric Object-Level SLAM.
+In \emph{2018 International Conference on 3D Vision (3DV)}, pp.~32--41, 2018.
+\href{https://doi.org/10.1109/3DV.2018.00015}{doi:10.1109/3DV.2018.00015}.
+
+\bibitem{gospodnetic2022}
+P. Gospodneti\'c, D. Mosbach, M. Rauhut, and H. Hagen.
+Viewpoint placement for inspection planning.
+\emph{Machine Vision and Applications}, 33, article 2, 2022.
+\href{https://doi.org/10.1007/s00138-021-01252-z}{doi:10.1007/s00138-021-01252-z}.
+
+\bibitem{wang2023cardd}
+X. Wang, W. Li, and Z. Wu.
+CarDD: A New Dataset for Vision-Based Car Damage Detection.
+\emph{IEEE Transactions on Intelligent Transportation Systems}, 24(7), 7202--7214, 2023.
+\href{https://doi.org/10.1109/TITS.2023.3258480}{doi:10.1109/TITS.2023.3258480}.
+
+\bibitem{perez2024tartesia}
+S. A. P\'erez-Zarate, D. Corzo-Garc\'ia, J. L. Pro-Mart\'in, J. A. \'Alvarez-Garc\'ia, M. A. Mart\'inez-del-Amor, and D. Fern\'andez-Cabrera.
+Automated Car Damage Assessment Using Computer Vision: Insurance Company Use Case.
+\emph{Applied Sciences}, 14(20), 9560, 2024.
+\href{https://doi.org/10.3390/app14209560}{doi:10.3390/app14209560}.
+
+\bibitem{carvalho2024autovi}
+P. Carvalho, M. Lafou, A. Durupt, A. Leblanc, and Y. Grandvalet.
+The Automotive Visual Inspection Dataset (AutoVI): A Genuine Industrial Production Dataset for Unsupervised Anomaly Detection.
+Version 1.0.0, Zenodo [Dataset], 2024.
+\href{https://doi.org/10.5281/zenodo.10459003}{doi:10.5281/zenodo.10459003}.
+\end{thebibliography}
 \end{document}

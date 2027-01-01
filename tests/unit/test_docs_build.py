@@ -58,6 +58,32 @@ class DocsBuildTests(unittest.TestCase):
             page.write_text("Research on reagents and reagent mixtures.", encoding="utf-8")
             self.assertIn("reagents", build_docs.checked_content(root, "guide.md"))
 
+    def test_reviewed_ai_disclosure_is_narrow_and_copied_unchanged(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / build_docs.DISCLOSURE_PATH
+            path.parent.mkdir(parents=True)
+            declaration = build_docs.DISCLOSURE
+            approved = "\\section{Statements and Declarations}\n" + declaration
+            path.write_text(approved, encoding="utf-8")
+            self.assertEqual(build_docs.checked_content(root, build_docs.DISCLOSURE_PATH), approved)
+            for unsafe in (
+                approved + "ChatGPT instructions",
+                approved + "Codex instructions",
+                approved + "Internal agent workflow",
+                approved.replace("organization", "operational configuration"),
+                approved.replace("\\label{sec:ai-disclosure}", "\\label{other}"),
+                approved + declaration,
+            ):
+                with self.subTest(unsafe=unsafe), self.assertRaisesRegex(ValueError, "Non-public operational"):
+                    path.write_text(unsafe, encoding="utf-8")
+                    build_docs.checked_content(root, build_docs.DISCLOSURE_PATH)
+            path.write_text(approved, encoding="utf-8")
+            other = path.with_name("other.tex")
+            other.write_text(approved, encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Non-public operational"):
+                build_docs.checked_content(root, other.relative_to(root).as_posix())
+
     def test_public_reproducibility_uses_editorial_source(self):
         root = Path(__file__).resolve().parents[2]
         sources = build_docs.publication_sources(root)
