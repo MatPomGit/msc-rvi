@@ -108,6 +108,17 @@ PR 91 & Externally masked synthetic car colour example & Automatic recognition o
 
 The repository's example family specification separates development, pilot and holdout groups, but the holdout is publicly generated and is not independently blinded. The grouping demonstrates a prospective structure for separating observations. It does not show generalization to real cars. Although the ingestion contract can retain separate image and evaluator files, no collected dataset or camera calibration is documented by the associated issues. It would therefore be misleading to estimate a real-world effect from the software tests alone.
 
+\subsection{External civilian photographic evidence: availability and provenance}
+A focused documentary appraisal considered three published automotive inspection resources as potential secondary evidence for the civilian parked-vehicle study. The appraisal used the dataset creators' specifications, publications and stated licensing conditions; no image files, annotations or models were downloaded or inspected. Eligibility for the primary endpoint requires independent evidence linking a particular request to the intended vehicle and its presence, together with the corresponding observation and session. A damage annotation, however accurate, does not by itself establish that relation. The following descriptions are reported by the respective sources, not measurements obtained in this study.
+
+CarDD \cite{wang2023cardd} is a collection of 4,000 high-resolution damage photographs with more than 9,000 annotations across six types of damage. The authors describe image screening, privacy treatment of faces and registration plates, and insurance-expert involvement in annotation quality control. The \href{https://cardd-ustc.github.io/docs/CarDD_license.pdf}{dataset licence} permits scientific research only following prior consent; redistribution also requires authorization. The project is therefore a publicly documented, permission-dependent resource, not unrestricted public-domain imagery. Its documented annotations concern damage, not the identity of a particular requested vehicle in an independently referenced parking session.
+
+TartesiaDS \cite{perez2024tartesia} is closer in photographic context: its 108 images (84 depicting damage, 24 without) were acquired under an insurer's appraisal standard, as described in Section 4.1.3 of the paper. Its \href{https://github.com/tartesia/TartesiaDS}{creator repository} describes academic use without a fee, subject to attribution, with access through a request form. The paper's data-availability section qualifies availability on privacy grounds. These sources establish neither receipt of the dataset nor permission to redistribute photographs. Moreover, a photograph without damage is not a request in which the intended vehicle is absent. The public description does not establish independent request-to-vehicle references or session-level identity records.
+
+The Automotive Visual Inspection Dataset (AutoVI), version 1.0.0 \cite{carvalho2024autovi}, provides 3,950 production-line images. Its creators identify expert-labeled, deliberately introduced and subsequently corrected defects, rather than a naturally occurring damage population. The archived release is distributed under CC BY-NC-SA 4.0; its noncommercial conditions and the status of any publication materials still require attention. Production-line component images offer evidence of a genuine industrial inspection setting but are not evidence of parked-vehicle request attribution. The record does not establish the independent references and request/session information necessary for the prospective P02 endpoint.
+
+None of these three documented resources can currently be judged sufficient for the primary comparison. This is a finding about documentation and evidence suitability, not a finding about the quality of their images or the performance of any method. TartesiaDS provides the closest photographic application context, but all three remain unselected for analysis. Independent request references, session provenance, lawful access, privacy clearance and the previously defined scientific approval gates remain unresolved; the number of images in any source must not be interpreted as the number of independent P02 observations.
+
 \section{Discussion and Limitations}
 These artifacts establish that a preliminary computational study exists. They do not establish the proposed scientific comparison. In particular, an absent object, ambiguous evidence about a present object and an unavailable observation are different circumstances. Only an independently established absence with a valid rejection decision qualifies as a correct rejection under the provisional accounting; ambiguous or missing evidence must remain visible. A statement that the method has a low wrong-selection rate would be incomplete without correct-selection and abstention outcomes, even if the estimates eventually become precise.
 
@@ -119,7 +130,7 @@ The shortest scientifically defensible route is to finish the existing prospecti
 The prospective protocol is maintained in \texttt{experiments/exp02\_localization/protocol.md}. The documented evidence sources are \texttt{docs/localization.md}, \texttt{docs/vehicle-colour-cues.md} and the repository's \href{https://github.com/MatPomGit/msc-rvi/issues/23}{Issue 23}, \href{https://github.com/MatPomGit/msc-rvi/issues/24}{Issue 24} and \href{https://github.com/MatPomGit/msc-rvi/issues/92}{Issue 92}. Their historical implementation records are \href{https://github.com/MatPomGit/msc-rvi/pull/47}{PR 47}, \href{https://github.com/MatPomGit/msc-rvi/pull/58}{PR 58}, \href{https://github.com/MatPomGit/msc-rvi/pull/60}{PR 60} and \href{https://github.com/MatPomGit/msc-rvi/pull/91}{PR 91}. This editorial increment does not generate or modify experimental outputs. No participant or independently collected vehicle-image dataset is asserted to be available.
 
 \subsection{Data availability}
-No independently collected vehicle-image dataset or confirmatory results were generated for this draft. The publicly accessible repository contains exploratory source artifacts and the prospective protocol described above; these are not a physical validation dataset. A future empirical article must identify the specific data supporting its analyses and disclose any access restrictions attributable to privacy, licensing or institutional requirements.
+No independently collected vehicle-image dataset or confirmatory results were generated for this draft. The publicly accessible repository contains exploratory source artifacts and the prospective protocol described above; these are not a physical validation dataset. The external resource appraisal used publicly available descriptive publications and terms of use only. No external dataset was received or analyzed. A future empirical article must identify the specific data supporting its analyses and disclose any access restrictions attributable to privacy, licensing or institutional requirements.
 
 \section{Conclusion}
 The manuscript articulates an inspection-specific evaluation question, provides interpretable outcome accounting and reconciles the scope of existing exploratory artifacts. Quantitative confirmation, independent data and a final publication decision remain future work.
@@ -150,5 +161,23 @@ P. Gospodneti\'c, D. Mosbach, M. Rauhut, and H. Hagen.
 Viewpoint placement for inspection planning.
 \emph{Machine Vision and Applications}, 33, article 2, 2022.
 \href{https://doi.org/10.1007/s00138-021-01252-z}{doi:10.1007/s00138-021-01252-z}.
+
+\bibitem{wang2023cardd}
+X. Wang, W. Li, and Z. Wu.
+CarDD: A New Dataset for Vision-Based Car Damage Detection.
+\emph{IEEE Transactions on Intelligent Transportation Systems}, 24(7), 7202--7214, 2023.
+\href{https://doi.org/10.1109/TITS.2023.3258480}{doi:10.1109/TITS.2023.3258480}.
+
+\bibitem{perez2024tartesia}
+S. A. P\'erez-Zarate, D. Corzo-Garc\'ia, J. L. Pro-Mart\'in, J. A. \'Alvarez-Garc\'ia, M. A. Mart\'inez-del-Amor, and D. Fern\'andez-Cabrera.
+Automated Car Damage Assessment Using Computer Vision: Insurance Company Use Case.
+\emph{Applied Sciences}, 14(20), 9560, 2024.
+\href{https://doi.org/10.3390/app14209560}{doi:10.3390/app14209560}.
+
+\bibitem{carvalho2024autovi}
+P. Carvalho, M. Lafou, A. Durupt, A. Leblanc, and Y. Grandvalet.
+The Automotive Visual Inspection Dataset (AutoVI): A Genuine Industrial Production Dataset for Unsupervised Anomaly Detection.
+Version 1.0.0, Zenodo [Dataset], 2024.
+\href{https://doi.org/10.5281/zenodo.10459003}{doi:10.5281/zenodo.10459003}.
 \end{thebibliography}
 \end{document}
