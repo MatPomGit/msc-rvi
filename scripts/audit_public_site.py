@@ -8,9 +8,9 @@ import sys
 from urllib.parse import unquote
 
 try:
-    from scripts.build_docs import INTERNAL, ROOT
+    from scripts.build_docs import INTERNAL, ROOT, publication_scan_text
 except ModuleNotFoundError:
-    from build_docs import INTERNAL, ROOT
+    from build_docs import INTERNAL, ROOT, publication_scan_text
 
 
 # Structural boundaries separate words; inline markup must not split them.
@@ -95,7 +95,7 @@ def audit(site: Path) -> list[str]:
         elif path == index:
             fields = search_fields(json.loads(path.read_text(encoding="utf-8")))
         elif path.suffix in {".tex", ".md", ".css"}:
-            fields = [path.read_text(encoding="utf-8")]
+            fields = [publication_scan_text(relative, path.read_text(encoding="utf-8"))]
         else:
             continue
         if any(INTERNAL.search(unquote(field)) for field in fields):
