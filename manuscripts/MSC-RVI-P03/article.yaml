@@ -2,6 +2,7 @@ schema_version: 1
 metadata:
   schema_version: 3
   id: MSC-RVI-P03
+  completion_percent: 35
   title: Whole-Body-Aware Viewpoint and Path Planning for Humanoid Visual Inspection
   scientific_owner: Mateusz Pomianek (MatPomGit)
   research_state: planned

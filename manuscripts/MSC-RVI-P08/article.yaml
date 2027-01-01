@@ -2,6 +2,7 @@ schema_version: 1
 metadata:
   schema_version: 3
   id: MSC-RVI-P08
+  completion_percent: 25
   title: Experimental Evaluation of Autonomous Humanoid Robots for Standardized Visual Documentation
   scientific_owner: Mateusz Pomianek (MatPomGit)
   research_state: planned

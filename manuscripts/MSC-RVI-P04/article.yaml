@@ -2,6 +2,7 @@ schema_version: 1
 metadata:
   schema_version: 3
   id: MSC-RVI-P04
+  completion_percent: 25
   title: Uncertainty-Aware Active Visual Coverage of Partially Unknown Objects
   scientific_owner: Mateusz Pomianek (MatPomGit)
   research_state: planned

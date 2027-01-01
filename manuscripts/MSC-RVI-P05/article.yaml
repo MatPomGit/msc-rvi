@@ -2,6 +2,7 @@ schema_version: 1
 metadata:
   schema_version: 3
   id: MSC-RVI-P05
+  completion_percent: 20
   title: Influence of Humanoid Locomotion and Camera Pose on Visual Acquisition Repeatability
   scientific_owner: Mateusz Pomianek (MatPomGit)
   research_state: planned

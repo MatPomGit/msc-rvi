@@ -2,6 +2,7 @@ schema_version: 1
 metadata:
   schema_version: 3
   id: MSC-RVI-P01
+  completion_percent: 90
   title: Reproducible Simulation Benchmark for Autonomous Robotic Visual Inspection
   scientific_owner: Mateusz Pomianek (MatPomGit)
   research_state: planned

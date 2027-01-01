@@ -2,6 +2,7 @@ schema_version: 1
 metadata:
   schema_version: 3
   id: MSC-RVI-P07
+  completion_percent: 20
   title: Closing the Sim-to-Real Gap in Autonomous Humanoid Visual Inspection
   scientific_owner: Mateusz Pomianek (MatPomGit)
   research_state: planned

@@ -2,6 +2,7 @@ schema_version: 1
 metadata:
   schema_version: 3
   id: MSC-RVI-P02
+  completion_percent: 45
   title: Robust Instance-Level Object Localization in Multi-Object Environments for Humanoid Robots
   scientific_owner: Mateusz Pomianek (MatPomGit)
   research_state: planned
