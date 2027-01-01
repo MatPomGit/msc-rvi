@@ -2,6 +2,9 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
 \geometry{margin=2.5cm}
 \title{Robust Instance-Level Object Localization in Multi-Object Environments for Humanoid Robots}
 \author{Mateusz Pomianek \\ ORCID: 0000-0001-7769-8919}
@@ -9,20 +12,121 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Research question, method, baselines and measured evidence to be written after experiments.
+Documenting the condition of a particular parked vehicle or its component requires more than recognizing its semantic category. An image of the wrong vehicle can be technically excellent yet unusable as inspection evidence. This manuscript outlines a prospective evaluation of independent visual and spatial cues for instance-level association in civilian vehicle inspection. The primary outcome is the proportion of wrong selections among all eligible requests, with correct-selection and abstention rates reported alongside it. Existing evidence consists of exploratory synthetic observations, generated grayscale crops, and an offline image-ingestion contract; it does not establish natural-image recognition accuracy or physical robot performance. The manuscript reconciles these artifacts with the prospective protocol and identifies the still unresolved confirmation requirements.
 \end{abstract}
-\noindent\textbf{Keywords:} instance-level localization, multi-object environments, robotic inspection, occlusion, perception
+\noindent\textbf{Keywords:} instance-level localization, civilian vehicle inspection, selective prediction, abstention, reproducibility
 
 \section{Introduction}
-\section{Related Work}
-\section{Research Questions and Hypotheses}
-\section{Methods}
-\section{Experimental Setup}
-\section{Results}
-\section{Discussion and Limitations}
-\section{Reproducibility and Data Availability}
-\section{Conclusion}
-\section{Ethics and regulatory status}
-No human-subjects data have been collected in this robotic inspection study. Any future operator or human-subjects evaluation will require institutional ethics approval, informed consent, and safety oversight.
+Visual documentation in vehicle maintenance, repair assessment and industrial inspection requires photographs to be associated with the correct physical object. Two cars of the same colour, make or model may be indistinguishable from a single view. A request to document a particular bumper therefore involves identity, the association of the component with its parent vehicle, and the suitability of the resulting photograph. These are separate questions; good exposure or low geometric error cannot compensate for a mistaken identity.
 
+The scope of this investigation is the referential and measurement problem for civilian inspection photographs, not physical robot control. The prospective question is whether combining appearance and spatial evidence improves the error--abstention balance relative to an appropriate unimodal reference. The latter must be selected independently of the final evaluation. This distinction between recognition and evaluation is important because a method that declines every request can achieve zero incorrect selections without being useful.
+
+\section{Related Work}
+Object-oriented mapping predates this study. Fusion++ \cite{mccormac2018} combines object-level reconstruction and instance segmentation in RGB-D SLAM. Its reported evaluations concern trajectory estimation and object reconstruction rather than the specific inspection-request error denominator considered here. The work rules out a claim that the combination of spatial and visual evidence is unprecedented.
+
+For warehouse identification, RoboEye \cite{zhang2025} uses selective geometric information in addition to two-dimensional appearances. The available version is an arXiv preprint. Its object-retrieval task and reported Recall@1 are not directly interchangeable with an inspection protocol containing absent objects and a separate abstention outcome. A claim of general superiority over this system would require matched experimental evidence, which is not yet available.
+
+In industrial surface inspection, Gospodneti\'c et al.\ \cite{gospodnetic2022} compared automatically generated and manually prepared viewpoints. Their analysis identifies practical differences between geometric coverage and the suitability of a plan for implementation. It motivates keeping inspection-image validity distinct from the ability to identify the intended object. The present P02 study addresses the identity stage; viewpoint and coverage evaluation belong to other studies in the same programme.
+
+The proposed contribution is a bounded assessment of the error--abstention tradeoff on independently referenced civilian inspection requests. The contribution remains a hypothesis about the protocol and its evidence, not a claim that a new recognition algorithm is already validated.
+
+\section{Research Question and Hypothesis}
+The existing prospective protocol (version 1.1.0) asks whether spatial-visual fusion reduces wrong-instance selection relative to a development-selected unimodal reference. The proposed hypothesis is that fusion reduces this outcome while satisfying a predefined minimum correct-selection requirement. The protocol is not frozen or preregistered. The minimum, eligible request rules and reference selection must be fixed before confirmation, not selected after observing final results.
+
+\section{Methods}
+\subsection{Observational unit and outcome definitions}
+The independent unit is an object-set/session block, not a video frame. For an eligible request \(q\), let \(y_q\) denote the independent reference object or \(\varnothing\) when the requested object is absent. Let \(\widehat y_q\) represent a recorded decision, with \(\varnothing\) indicating abstention. The primary descriptive error indicator is
+\[
+W_q=\mathbf{1}\{\widehat y_q\ne\varnothing,\ \widehat y_q\ne y_q\}.
+\]
+Thus every nonempty decision for an absent object is incorrect, while abstention is not itself a wrong selection. For \(N\) eligible requests,
+\[
+R_W=\frac{1}{N}\sum_{q=1}^N W_q,\qquad
+R_A=\frac{1}{N}\sum_{q=1}^N\mathbf{1}\{\widehat y_q=\varnothing\}.
+\]
+The corresponding correct-selection proportion should be reported together with the present-object denominator and the correct-rejection proportion among absent-object requests. The unconditional wrong-selection denominator must not be restricted to confident outputs. Missing observations and failed requests remain represented, and their cause should be reported separately.
+
+Table~\ref{tab:outcomes} makes the bookkeeping explicit. The table defines outcomes; it contains no measured frequencies.
+
+\begin{table}[htbp]
+\centering
+\caption{Logical classification of inspection-request outcomes.}
+\label{tab:outcomes}
+\begin{tabularx}{\linewidth}{l l X}
+\toprule
+Reference & Decision & Evaluation \\
+\midrule
+Present & Correct identity & Correct selection \\
+Present & Different identity & Wrong selection \\
+Present & Abstention & Unresolved request \\
+Absent & Any identity & Wrong selection \\
+Absent & Abstention & Correct rejection \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The existing design requires paired comparisons on common observations. In the future confirmation analysis, the uncertainty interval for the paired risk difference must account for the object-set/session grouping. The exploratory synthetic repetitions are not independent physical objects or repeated measurements of a deployed robot. Pose error, when valid measurements are available, is a separate secondary outcome conditional on correct assignment; it is not imputed as zero when a request fails.
+
+\subsection{Prospective design and evidence boundary}
+The current protocol defines visual-only, spatial-only and fused comparison conditions, with controlled absent-object and ambiguity cases. No operating thresholds have been approved for confirmation. A physically meaningful pose measurement would require a calibrated reference and a known correspondence between the image, the object and the session. The source of a supplied crop or annotation must not be inferred from its file format or hash.
+
+The applicable protocol and the retained project documentation must determine the final sampling plan, independence criteria, exclusion rules and tolerances. The evaluation does not authorize hardware operation, deployment or any use outside civilian visual documentation.
+
+\section{Existing Evidence and Unresolved Validation}
+The repository contains three successive exploratory software increments and a separate colour-cue fixture for civilian photography. Table~\ref{tab:evidence} distinguishes their supported claims from the question that still requires evidence. The archived pull requests document historical verification; their test totals are not the results of a new replay for this manuscript.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Evidence inventory from the existing repository.}
+\label{tab:evidence}
+\begin{tabularx}{\linewidth}{@{}p{0.22\linewidth} p{0.34\linewidth} X@{}}
+\toprule
+Artifact & What is documented & What remains unsupported \\
+\midrule
+PR 47 & Generated anonymous planar observations; retained evaluator reference (117 historical software tests) & Camera imagery and physical pose accuracy \\
+PR 58 & Synthetic 8-by-8 pixel crops with grouped model families (153 historical software tests) & Natural-image performance and independent physical samples \\
+PR 60 & Offline PGM crop ingestion and separate reference records (163 historical software tests) & Actual measured images, calibrated reference and scientific confirmation \\
+PR 91 & Externally masked synthetic car colour example & Automatic recognition of the intended vehicle or its component \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The repository's example family specification separates development, pilot and holdout groups, but the holdout is publicly generated and is not independently blinded. The grouping demonstrates a prospective structure for separating observations. It does not show generalization to real cars. Although the ingestion contract can retain separate image and evaluator files, no collected dataset or camera calibration is documented by the associated issues. It would therefore be misleading to estimate a real-world effect from the software tests alone.
+
+\section{Discussion and Limitations}
+These artifacts establish that a preliminary computational study exists. They do not establish the proposed scientific comparison. In particular, the distinction between an absent object and an ambiguous observation matters: both may produce an abstention, but only the former permits a correct rejection. A statement that the method has a low wrong-selection rate would be incomplete without correct-selection and abstention outcomes, even if the estimates eventually become precise.
+
+An inspection image also has a different purpose from a semantic recognition test. Its value depends on correct referential attribution to the object requested for documentation, independently checked image suitability and valid provenance. The study treats those as distinct matters rather than assuming success at one stage implies success at the others. Claims about real vehicles, physical pose measurements, repeatability or functioning of a humanoid device remain outside the current evidence.
+
+The shortest scientifically defensible route is to finish the existing prospective evaluation and independently reference its observations before deciding whether a simulation-only article is justified. The publisher's requirement for a substantial validation component must be reassessed against the eventual data. No conclusion of superiority is made in this manuscript.
+
+\section{Reproducibility and Data Availability}
+The prospective protocol is maintained in \texttt{experiments/exp02\_localization/protocol.md}. The documented evidence sources are \texttt{docs/localization.md}, \texttt{docs/vehicle-colour-cues.md} and the repository's \href{https://github.com/MatPomGit/msc-rvi/issues/23}{Issue 23}, \href{https://github.com/MatPomGit/msc-rvi/issues/24}{Issue 24} and \href{https://github.com/MatPomGit/msc-rvi/issues/92}{Issue 92}. Their historical implementation records are \href{https://github.com/MatPomGit/msc-rvi/pull/47}{PR 47}, \href{https://github.com/MatPomGit/msc-rvi/pull/58}{PR 58}, \href{https://github.com/MatPomGit/msc-rvi/pull/60}{PR 60} and \href{https://github.com/MatPomGit/msc-rvi/pull/91}{PR 91}. This editorial increment does not generate or modify experimental outputs. No participant or independently collected vehicle-image dataset is asserted to be available.
+
+\section{Conclusion}
+The manuscript articulates an inspection-specific evaluation question, provides interpretable outcome accounting and reconciles the scope of existing exploratory artifacts. Quantitative confirmation, independent data and a final publication decision remain future work.
+
+\section{Ethics and regulatory status}
+No human-subjects data have been collected in this robotic inspection study. Any future operator or human-subjects evaluation will require institutional ethics approval, informed consent, and safety oversight. This manuscript neither authorizes physical device movement nor documents a physical validation.
+
+\begin{thebibliography}{9}
+\bibitem{mccormac2018}
+J. McCormac, R. Clark, M. Bloesch, A. J. Davison, and S. Leutenegger.
+Fusion++: Volumetric Object-Level SLAM.
+In \emph{2018 International Conference on 3D Vision (3DV)}, pp.~32--41, 2018.
+\href{https://doi.org/10.1109/3DV.2018.00015}{doi:10.1109/3DV.2018.00015}.
+
+\bibitem{zhang2025}
+X. Zhang, G. Li, Z. Zhang, and Z. Long.
+RoboEye: Enhancing 2D Robotic Object Identification with Selective 3D Geometric Keypoint Matching.
+\emph{arXiv preprint}, 2509.14966, 2025.
+\href{https://arxiv.org/abs/2509.14966}{arXiv:2509.14966}.
+
+\bibitem{gospodnetic2022}
+P. Gospodneti\'c, D. Mosbach, M. Rauhut, and H. Hagen.
+Viewpoint placement for inspection planning.
+\emph{Machine Vision and Applications}, 33, article 2, 2022.
+\href{https://doi.org/10.1007/s00138-021-01252-z}{doi:10.1007/s00138-021-01252-z}.
+\end{thebibliography}
 \end{document}

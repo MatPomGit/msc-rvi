@@ -23,7 +23,7 @@ overview: |
 
   Experimental source: `experiments/exp02_localization/protocol.md`.
 
-  This directory contains a manuscript **template**, not publishable findings.
+  The manuscript contains a prospective methods draft and a source-linked evidence inventory, not publishable experimental findings.
   Prepare only evidence-backed claims; cite prior work and clearly distinguish
   shared datasets from new hypotheses and analyses. Keep generated figures here
   only when cleared for public release.
@@ -32,7 +32,7 @@ study:
     schema_version: 1
     paper_id: MSC-RVI-P02
     study_type: methods
-    research_question: unimodal reference? Choose the reference using development data only.
+    research_question: Does spatial-visual fusion reduce wrong-instance selection compared with a frozen unimodal reference? Choose the reference using development data only.
     hypotheses:
     - id: H1
       statement: Fusion reduces wrong-instance selection while satisfying the frozen correct-selection requirement.
@@ -46,7 +46,7 @@ study:
       primary:
         name: The primary endpoint is wrong-instance selection count divided by all eligible target requests, including abstentions and absent-target requests
         unit: null
-        definition: The primary endpoint is wrong-instance selection count divided by all eligible target requests, including abstentions and absent-target requests. Correct rejection is not a wrong selection. Report abstention and correct-selection proportions alongside it, so a method that always abstains cannot be interpreted as successful localization. Freeze a minimum correct-selection requirement before confirm
+        definition: The primary endpoint is wrong-instance selection count divided by all eligible target requests, including abstentions and absent-target requests. Correct rejection is not a wrong selection. Report abstention and correct-selection proportions alongside it, so a method that always abstains cannot be interpreted as successful localization. Freeze a minimum correct-selection requirement before confirmation.
       secondary: []
     analysis:
       methods:
@@ -77,7 +77,8 @@ roadmap:
     | PUB2 | Final independent scientific/editorial review and target-formatted package | Reviewed PDF, declarations and evidence; author GO required | PUB1 and applicable scientific, safety and ethics gates | NOT_VERIFIED |
     | PUB3 | Author-approved submission and receipt | Verified submission identifier and date; record editor decision and revisions separately | PUB2 | NOT_VERIFIED |
 
-    Next: reconcile T01 with current Issue and evidence status; advance only the first eligible unfinished stage, preserving existing gate and protocol requirements; no parallel queue. No physical robot movement, human recruitment, submission or spending without separate authorization.
+    2027-01-01: T01 reconciliation completed in part: main.tex now contains a prospective methods draft, explicit outcome accounting, verified comparator citations and an inventory of historical PRs 47, 58, 60 and 91. No new experiment or scientific freeze; progress remains 45% because the pilot and confirmation gate has not advanced.
+    Next: complete T01 by reconciling outstanding Issues #23/#24/#92 and documenting the approved estimand, comparator, minimum correct-selection criterion, independent reference and split; existing experimental gates remain. No parallel queue. No physical robot movement, human recruitment, submission or spending without separate authorization.
   todo: null
   results_plan: null
 publication:
