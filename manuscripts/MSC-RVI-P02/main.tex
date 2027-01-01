@@ -7,12 +7,12 @@
 \usepackage[hidelinks]{hyperref}
 \geometry{margin=2.5cm}
 \title{Robust Instance-Level Object Localization in Multi-Object Environments for Humanoid Robots}
-\author{Mateusz Pomianek \\ ORCID: 0000-0001-7769-8919}
+\author{Mateusz Pomianek \\ Department of Computer and Control Engineering,\\ Rzeszow University of Technology, Rzeszow, Poland\\ \texttt{m.pomianek@prz.edu.pl}\\ ORCID: 0000-0001-7769-8919}
 \date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-Documenting the condition of a particular parked vehicle or its component requires more than recognizing its semantic category. An image of the wrong vehicle can be technically excellent yet unusable as inspection evidence. This manuscript outlines a prospective evaluation of distinct visual and spatial cues for instance-level association in civilian vehicle inspection. The primary outcome is the proportion of wrong selections among all eligible requests, with correct-selection, abstention and observation-failure rates reported alongside it. The draft operationalizes vehicle identity, not complete vehicle-and-component instruction grounding. Existing evidence consists of exploratory synthetic observations, generated grayscale crops, and an offline image-ingestion contract; it does not establish natural-image recognition accuracy or physical robot performance. The manuscript reconciles these artifacts with the prospective protocol and identifies the still unresolved confirmation requirements.
+Documenting a particular parked vehicle or its component requires more than recognizing its semantic category. An image of the wrong vehicle can be technically excellent yet unusable as inspection evidence. A prospective evaluation is proposed for civilian vehicle inspection using distinct visual and spatial cues. The primary outcome is the proportion of wrong selections among all eligible requests, with correct-selection, abstention and observation-failure rates reported alongside it. The draft operationalizes vehicle identity, not complete vehicle-and-component instruction grounding. Its evidence inventory consists of exploratory synthetic observations, generated grayscale crops, and an offline image-ingestion contract. These artifacts establish preliminary software capabilities but not natural-image recognition accuracy, independently calibrated pose measurements or physical robot performance. The manuscript reconciles the documented artifacts with the prospective protocol and distinguishes absent vehicles, present but unobserved vehicles, and missing observations. Statistical confirmation remains contingent on an appropriate independent reference, clearly defined eligibility and missing-data rules, and a frozen analysis plan. No comparative effectiveness conclusion is made.
 \end{abstract}
 \noindent\textbf{Keywords:} instance-level localization, civilian vehicle inspection, selective prediction, abstention, reproducibility
 
@@ -24,7 +24,7 @@ The scope of this investigation is the referential and measurement problem for c
 \section{Related Work}
 Object-oriented mapping predates this study. Fusion++ \cite{mccormac2018} combines object-level reconstruction and instance segmentation in RGB-D SLAM. Its reported evaluations concern trajectory estimation and object reconstruction rather than the specific inspection-request error denominator considered here. The work rules out a claim that the combination of spatial and visual evidence is unprecedented.
 
-For warehouse identification, RoboEye \cite{zhang2025} uses selective geometric information in addition to two-dimensional appearances. The available version is an arXiv preprint. Its object-retrieval task and reported Recall@1 are not directly interchangeable with an inspection protocol containing absent objects and a separate abstention outcome. A claim of general superiority over this system would require matched experimental evidence, which is not yet available.
+For warehouse identification, RoboEye (X. Zhang, G. Li, Z. Zhang and Z. Long, \href{https://arxiv.org/abs/2509.14966}{arXiv:2509.14966}, 2025) uses selective geometric information in addition to two-dimensional appearances. The version inspected is the preprint; the corresponding author's publication list associates this work with the 2026 International Conference on Robotics and Automation, but the final published version was not inspected. Its object-retrieval task and reported Recall@1 are not directly interchangeable with an inspection protocol containing absent objects and a separate abstention outcome. A claim of general superiority over this system would require matched experimental evidence, which is not yet available.
 
 In industrial surface inspection, Gospodneti\'c et al.\ \cite{gospodnetic2022} compared automatically generated and manually prepared viewpoints. Their analysis identifies practical differences between geometric coverage and the suitability of a plan for implementation. It motivates keeping inspection-image validity distinct from the ability to identify the intended object. This draft addresses the vehicle-identity stage of P02; the full P02 protocol also includes component attribution, while viewpoint and coverage evaluation belong to other studies in the same programme.
 
@@ -116,11 +116,24 @@ The shortest scientifically defensible route is to finish the existing prospecti
 \section{Reproducibility and Data Availability}
 The prospective protocol is maintained in \texttt{experiments/exp02\_localization/protocol.md}. The documented evidence sources are \texttt{docs/localization.md}, \texttt{docs/vehicle-colour-cues.md} and the repository's \href{https://github.com/MatPomGit/msc-rvi/issues/23}{Issue 23}, \href{https://github.com/MatPomGit/msc-rvi/issues/24}{Issue 24} and \href{https://github.com/MatPomGit/msc-rvi/issues/92}{Issue 92}. Their historical implementation records are \href{https://github.com/MatPomGit/msc-rvi/pull/47}{PR 47}, \href{https://github.com/MatPomGit/msc-rvi/pull/58}{PR 58}, \href{https://github.com/MatPomGit/msc-rvi/pull/60}{PR 60} and \href{https://github.com/MatPomGit/msc-rvi/pull/91}{PR 91}. This editorial increment does not generate or modify experimental outputs. No participant or independently collected vehicle-image dataset is asserted to be available.
 
+\subsection{Data availability}
+No independently collected vehicle-image dataset or confirmatory results were generated for this draft. The publicly accessible repository contains exploratory source artifacts and the prospective protocol described above; these are not a physical validation dataset. A future empirical article must identify the specific data supporting its analyses and disclose any access restrictions attributable to privacy, licensing or institutional requirements.
+
 \section{Conclusion}
 The manuscript articulates an inspection-specific evaluation question, provides interpretable outcome accounting and reconciles the scope of existing exploratory artifacts. Quantitative confirmation, independent data and a final publication decision remain future work.
 
-\section{Ethics and regulatory status}
+\section{Statements and Declarations}
+\subsection{Funding}
+No external funding was received for this work.
+
+\subsection{Competing interests}
+The author declares no competing interests relevant to this manuscript.
+
+\subsection{Ethics and regulatory status}
 No human-subjects data have been collected in this robotic inspection study. Any future operator or human-subjects evaluation will require institutional ethics approval, informed consent, and safety oversight. This manuscript neither authorizes physical device movement nor documents a physical validation.
+
+\subsection{Use of AI tools}
+ChatGPT and Codex (OpenAI) assisted with the organization, drafting and editorial revision of this prospective manuscript and its documentation. No experimental data or confirmatory findings were generated by this editorial work. The author remains responsible for the manuscript and will review the final version before submission.
 
 \begin{thebibliography}{9}
 \bibitem{mccormac2018}
@@ -128,12 +141,6 @@ J. McCormac, R. Clark, M. Bloesch, A. J. Davison, and S. Leutenegger.
 Fusion++: Volumetric Object-Level SLAM.
 In \emph{2018 International Conference on 3D Vision (3DV)}, pp.~32--41, 2018.
 \href{https://doi.org/10.1109/3DV.2018.00015}{doi:10.1109/3DV.2018.00015}.
-
-\bibitem{zhang2025}
-X. Zhang, G. Li, Z. Zhang, and Z. Long.
-RoboEye: Enhancing 2D Robotic Object Identification with Selective 3D Geometric Keypoint Matching.
-\emph{arXiv preprint}, 2509.14966, 2025.
-\href{https://arxiv.org/abs/2509.14966}{arXiv:2509.14966}.
 
 \bibitem{gospodnetic2022}
 P. Gospodneti\'c, D. Mosbach, M. Rauhut, and H. Hagen.
