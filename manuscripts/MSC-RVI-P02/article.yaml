@@ -23,7 +23,7 @@ overview: |
 
   Experimental source: `experiments/exp02_localization/protocol.md`.
 
-  The manuscript contains a prospective methods draft and a source-linked evidence inventory, not publishable experimental findings.
+  The manuscript contains a prospective methods draft and a source-linked evidence inventory for civilian vehicle identity, not publishable findings or full part-to-parent grounding validation.
   Prepare only evidence-backed claims; cite prior work and clearly distinguish
   shared datasets from new hypotheses and analyses. Keep generated figures here
   only when cleared for public release.
@@ -46,14 +46,33 @@ study:
       primary:
         name: The primary endpoint is wrong-instance selection count divided by all eligible target requests, including abstentions and absent-target requests
         unit: null
-        definition: The primary endpoint is wrong-instance selection count divided by all eligible target requests, including abstentions and absent-target requests. Correct rejection is not a wrong selection. Report abstention and correct-selection proportions alongside it, so a method that always abstains cannot be interpreted as successful localization. Freeze a minimum correct-selection requirement before confirmation.
-      secondary: []
+        definition: The primary endpoint is wrong-instance selection count divided by all eligible target requests, including abstentions and absent-target requests. Correct rejection is not a wrong selection. Distinguish an independently referenced absent vehicle from a present but unobserved vehicle. Record explicit abstentions, correct selections and rejections, and missing observations or failed acquisitions separately; missing evidence is not a correct rejection. Retain all eligible requests, disclose missing reference labels, and finalize their handling before confirmation, so a method that always abstains cannot be interpreted as successful localization. Freeze a minimum correct-selection requirement before confirmation.
+      secondary:
+      - name: Translation error for correct identity assignments
+        unit: m
+        definition: Conditional error against an independently measured pose reference; report the valid assignment denominator and never impute zero for failed requests or abstention.
+      - name: Orientation error for correct identity assignments
+        unit: degrees
+        definition: Conditional angular error against independently measured orientation; report the valid assignment denominator.
+      - name: Deadline compliance
+        unit: null
+        definition: Report compliance with prospectively fixed time limits, retaining failed or unavailable observations.
+      - name: Wrong-component attribution
+        unit: null
+        definition: Planned second-stage error for an instructed civilian vehicle part; operational definition and denominator remain to be frozen.
+      - name: Wrong-parent attribution
+        unit: null
+        definition: Planned second-stage error for assigning a component to the incorrect parent vehicle; operational definition and denominator remain to be frozen.
+      - name: Front or rear instruction misunderstanding
+        unit: null
+        definition: Planned separate instruction error in the vehicle's intrinsic frame; operational definition and denominator remain to be frozen.
     analysis:
       methods:
       - The independent unit is an object-set/session block. Requests and video frames are nested observations. Estimate paired wrong-selection risk differences with intervals clustered at the independent block; report absent/present strata separately. Freeze pose tolerances, deadlines and the abstention policy after the pilot. Before confirmation, verify identity scoring, coordinate transforms, timestamp alignment and independent ground truth. Synthetic localization alone supports simulation claims.
       validation: Independent family/unit-level validation; see experiments/exp02_localization/protocol.md.
   description: |
     Canonical protocol reference: `experiments/exp02_localization/protocol.md`.
+    The prospective 2026-10-28 extension addresses civilian vehicle-instance identity and component-to-parent association as two stages. The current manuscript draft operationalizes only the first stage. The component errors and human-clarification comparison remain planned. Independently referenced presence, candidate correspondence and pose need verified annotation and measurement provenance; reference-file separation alone is insufficient.
   provenance: |-
     # Created during ARC 2.0.0 standardization from existing main.tex, README.md, and ROADMAP.md.
     # Null fields are intentionally unpopulated; no facts, approvals, DOIs, or results were fabricated.
@@ -77,7 +96,7 @@ roadmap:
     | PUB2 | Final independent scientific/editorial review and target-formatted package | Reviewed PDF, declarations and evidence; author GO required | PUB1 and applicable scientific, safety and ethics gates | NOT_VERIFIED |
     | PUB3 | Author-approved submission and receipt | Verified submission identifier and date; record editor decision and revisions separately | PUB2 | NOT_VERIFIED |
 
-    2027-01-01: T01 reconciliation completed in part: main.tex now contains a prospective methods draft, explicit outcome accounting, verified comparator citations and an inventory of historical PRs 47, 58, 60 and 91. No new experiment or scientific freeze; progress remains 45% because the pilot and confirmation gate has not advanced.
+    2027-01-01: T01 reconciliation completed in part: main.tex now contains a prospective methods draft, explicit outcome accounting, verified comparator citations and an inventory of historical PRs 47, 58, 60 and 91. E3.1 reconciles present-but-unobserved, absent, explicit abstention, valid rejection and failed acquisition; synchronizes secondary outcomes and identifies the still prospective component attribution stage. No new experiment or scientific freeze; progress remains 45% because the pilot and confirmation gate has not advanced.
     Next: complete T01 by reconciling outstanding Issues #23/#24/#92 and documenting the approved estimand, comparator, minimum correct-selection criterion, independent reference and split; existing experimental gates remain. No parallel queue. No physical robot movement, human recruitment, submission or spending without separate authorization.
   todo: null
   results_plan: null
