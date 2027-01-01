@@ -2,6 +2,7 @@ schema_version: 1
 metadata:
   schema_version: 3
   id: MSC-RVI-P08
+  completion_percent: 25
   title: Experimental Evaluation of Autonomous Humanoid Robots for Standardized Visual Documentation
   scientific_owner: Mateusz Pomianek (MatPomGit)
   research_state: planned
@@ -72,8 +73,11 @@ roadmap:
     | T02 | Digital dry run first; authorized randomized crossover, independent blinded assessment and duplicate-rating agreement. | Versioned fixture/manifest, independent oracle and tests | T01 and relevant gates | NOT_VERIFIED |
     | T03 | Report paired coverage CI against margin, secondary effort/time separately; no physical inference from dry run. | Immutable outputs, uncertainty and failure ledger | T02, frozen protocol and applicable approvals | NOT_VERIFIED |
     | T04 | Reconcile evidence package and manuscript with #39/#40 | Reproducible PDF and owner decision | T03 | NOT_VERIFIED |
+    | PUB1 | Confirm journal fit, author instructions, no-cost route, overlap and current AEEiTK (2.2) classification and points | Documented target and fallback; no spending approval implied | T04 | NOT_VERIFIED |
+    | PUB2 | Final independent scientific/editorial review and target-formatted package | Reviewed PDF, declarations and evidence; author GO required | PUB1 and applicable scientific, safety and ethics gates | NOT_VERIFIED |
+    | PUB3 | Author-approved submission and receipt | Verified submission identifier and date; record editor decision and revisions separately | PUB2 | NOT_VERIFIED |
 
-    Next: select first eligible unfinished Issue after checking current evidence; no parallel queue. No physical robot movement, human recruitment, submission or spending without separate authorization.
+    Next: reconcile T01 with current Issue and evidence status; advance only the first eligible unfinished stage, preserving existing gate and protocol requirements; no parallel queue. No physical robot movement, human recruitment, submission or spending without separate authorization.
   todo: null
   results_plan: null
 publication:
@@ -85,7 +89,14 @@ publication:
     preprint_url: null
     preregistration_url: null
     publication_url: null
-  strategy: ''
+  strategy: |
+    - Provisional primary journal: Robotics and Autonomous Systems (https://www.sciencedirect.com/journal/robotics-and-autonomous-systems); experimental civilian inspection documentation; physical and participant authorizations remain separate.
+    - Alternative: Machine Vision and Applications (https://link.springer.com/journal/138/aims-and-scope), only if the contribution is primarily machine vision and substantial experimental validation exists.
+    - Robotics and Autonomous Systems: ISSN/eISSN 0921-8890, 1872-793X; 140 points, AEEiTK (2.2) on 2024-01-05 list, p. 506 (https://piap.lukasiewicz.gov.pl/wp-content/uploads/2016/04/20240105_wykaz_czasopism_naukowych_2024_styczen_w_wersji_pdf.pdf#page=506).
+    - Machine Vision and Applications: ISSN/eISSN 0932-8092, 1432-1769; 100 points, AEEiTK (2.2) on 2024-01-05 list, p. 392 (https://piap.lukasiewicz.gov.pl/wp-content/uploads/2016/04/20240105_wykaz_czasopism_naukowych_2024_styczen_w_wersji_pdf.pdf#page=392).
+    - Discipline: Automatyka, elektronika, elektrotechnika i technologie kosmiczne (AEEiTK, 2.2). Checked 2027-01-01 on the latest published list dated 2024-01-05 (https://www.gov.pl/web/nauka/komunikat-ministra-nauki-z-dnia-5-stycznia-2024-r-w-sprawie-wykazu-czasopism-naukowych-i-recenzowanych-materialow-z-konferencji-miedzynarodowych); historical points and discipline assignment are not a guarantee for 2027. Verify the applicable list again before submission and at publication.
+    - Publisher scope checked 2027-01-01. Prefer the standard subscription route without mandatory publication APC; confirm current requirements, charges, indexing and Polish evaluation points before submission. No publication or spending without author approval.
+    - Follow PUB1-PUB3 after applicable scientific gates. No duplicate submission, unsupported physical claims or invented results.
 evidence:
   study:
     empirical_results: not_available
